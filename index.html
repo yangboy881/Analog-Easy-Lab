@@ -237,7 +237,7 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 }
 .overlay[hidden] { display: none; }
 .card {
-  width: 100%; max-width: 460px; margin: auto; padding: 20px 20px 22px; background: var(--paper); border: 1px solid var(--cyan);
+  width: 100%; max-width: 460px; min-width: 0; margin: auto; padding: 20px 20px 22px; background: var(--paper); border: 1px solid var(--cyan);
   box-shadow: 0 0 0 4px rgba(111, 216, 255, .1), 0 18px 50px rgba(0, 0, 0, .45);
 }
 .card h2 { margin: 2px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 34px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.05; }
@@ -477,7 +477,7 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 .lb-tab .c { margin-left: 4px; opacity: .55; }
 .lb-sum { margin: 10px 0 0; font-size: 11.5px; letter-spacing: .04em; color: var(--ink-dim); }
 .lb-sum b { font-size: 13px; color: var(--amber); }
-.lb-wrap { margin-top: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); }
+.lb-wrap { margin-top: 6px; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); }
 .lb-wrap .lb-table { width: 100%; min-width: 0; margin-top: 0; font-size: 11.5px; }
 .lb-wrap .lb-table th { padding: 7px 6px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
 .lb-wrap .lb-table td { padding: 7px 6px; white-space: nowrap; }
@@ -666,6 +666,73 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 .pips i.on { background: var(--green); }
 .lab-hint { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ink-dim); }
 .lab-hint b { color: var(--ink); }
+
+/* ===== 進階練習滑桿（手機優先：標題/數值在上、滑桿在中、範圍/數值輸入在下） ===== */
+.adl { margin: 10px 0 0; min-width: 0; }
+.adl + .adl { margin-top: 12px; }
+.adl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.adl-name { min-width: 0; font-size: 11px; letter-spacing: .1em; color: var(--ink-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adl-val { flex: 0 0 auto; font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--amber); white-space: nowrap; }
+.adl-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.adl-row input[type=range] { width: 100%; min-width: 0; display: block; }
+.adl-step {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--edge); background: transparent; color: var(--ink);
+  font: 600 20px/1 var(--font-mono); cursor: pointer; border-radius: var(--r-s);
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.adl-step:active, .adl-step.held { background: rgba(255, 200, 87, .18); border-color: var(--amber); color: var(--amber); }
+.adl-step[disabled] { opacity: .35; cursor: not-allowed; }
+.adl-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; margin-top: 1px; }
+.adl-range { min-width: 0; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .03em; color: var(--ink-dim); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adl-num { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.adl-num input {
+  width: 78px; height: 32px; padding: 0 8px; text-align: right;
+  font-family: var(--font-mono); font-size: 13px; color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--edge); border-radius: var(--r-s);
+  -moz-appearance: textfield; appearance: textfield;
+}
+.adl-num input::-webkit-outer-spin-button, .adl-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.adl-num input:focus { border-color: var(--amber); outline: none; box-shadow: 0 0 0 1px rgba(255, 200, 87, .4); }
+.adl-num input[disabled] { opacity: .35; }
+.adl-num span { font-size: 10.5px; color: var(--ink-dim); }
+.adl.locked .adl-name, .adl.locked .adl-val { opacity: .55; }
+.adl.locked .adl-val::after { content: ' 🔒'; font-size: 11px; }
+.adl.locked .adl-range { visibility: hidden; }
+@media (max-width: 560px) {
+  .adl-row { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; }
+  .adl-step { width: 40px; height: 40px; font-size: 18px; }
+  .adl-foot { flex-wrap: wrap; row-gap: 4px; }
+  .adl-num { margin-left: auto; }
+  .adl-num input { width: 72px; height: 34px; }
+}
+
+/* 手機即時規格條：滑桿拖到哪都看得到「即時計算」 */
+.adl-spec {
+  position: sticky; top: 0; z-index: 8; margin: 10px 0 0; padding: 7px 10px 8px;
+  border: 1px solid var(--edge); border-left: 3px solid var(--amber);
+  background: rgba(5, 22, 46, .97); box-shadow: 0 8px 20px rgba(2, 10, 20, .55);
+  max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.adl-spec[hidden] { display: none; }
+.adl-spec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; font-size: 9.5px; letter-spacing: .16em; color: var(--cyan); text-transform: uppercase; }
+.adl-spec-h b { color: var(--amber); letter-spacing: .02em; font-weight: 600; }
+.adl-spec .readout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 14px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.68; color: var(--ink); }
+.adl-spec .readout .row { display: flex; justify-content: space-between; gap: 8px; min-width: 0; border-bottom: 1px dashed rgba(255, 255, 255, .07); }
+.adl-spec .readout .row:last-child { border-bottom: 0; }
+.adl-spec .readout .row > span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-dim); }
+.adl-spec .readout .row > b { flex: 0 0 auto; color: var(--amber); font-weight: 600; white-space: nowrap; }
+@media (min-width: 620px) {
+  .adl-spec .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 619px) {
+  .adl-spec { padding: 6px 9px 7px; }
+  .adl-spec-h { margin-bottom: 2px; font-size: 9px; }
+  .adl-spec .readout { font-size: 11px; line-height: 1.5; }
+}
+.adl-spec .readout .ok { color: var(--green); }
+.adl-spec .readout .bad { color: var(--red); }
 @media (max-width: 720px) {
   .lab-grid, .lab-grid.wide { grid-template-columns: minmax(0, 1fr); }
   .field { grid-template-columns: 78px minmax(0, 1fr) 76px; }
@@ -2067,7 +2134,14 @@ function lbAdd(rec) {
   const sorted = lbSort(list);
   lbWrite(sorted);
   const rank = sorted.filter(r => lbKeyOf(r) === k).findIndex(r => String(r.name || '') === name) + 1;
-  return { list: sorted, rank: rank };
+  // 雲端同步：背景送出。本機已經寫完了，所以就算離線／失敗，成績也不會不見。
+  const cloud = lbCloudOn()
+    ? lbCloudSubmit(row).then(r => {
+        if (r && r.rank) toast('☁️ 已同步到雲端榜 · 第 ' + r.rank + ' 名', 'ok');
+        return r;
+      }).catch(e => { console.warn('[LB] 雲端同步失敗：', (e && e.message) || e); return null; })
+    : Promise.resolve(null);
+  return { list: sorted, rank: rank, cloud: cloud };
 }
 function lbEncode(list) {
   const slim = list.slice(0, 10).map(r => ({
@@ -2093,21 +2167,246 @@ function lbDecode(code) {
     fr: 1
   }));
 }
+/* ================= 雲端排行榜（Firebase Firestore，可選） =================
+   留空 LB_FB_CFG = 完全維持原本的本機排行榜，一行都不會連外。
+   填好設定之後：
+     · 結算按「儲存至排行榜」→ 先寫本機（一定成功）→ 背景再送一份上雲端
+     · 排行榜頁改顯示雲端前 10 名；抓不到就自動退回本機資料
+     · 每台裝置在每張榜只佔一格 →「前 10」= 10 個人，不會被一人霸榜
+   資料形狀（單一文件，約 8 KB，永遠不會長大）：
+     lb/main = { boards: { sprint:[{n,s,lv,d,t} ≤10], opa:[…], two, cs, ldo, rand }, n: 累計提交數, upd: 毫秒 }
+   安全規則與上線步驟請看 firebase/README.md。 */
+const LB_FB_CFG = {
+  apiKey: '',              // ← 貼上 Firebase 專案設定後就會自動啟用（留空＝離線模式）
+  authDomain: '',
+  projectId: '',
+  storageBucket: '',
+  messagingSenderId: '',
+  appId: ''
+};
+const LB_FB_VER = '11.6.0';   // 固定版本，避免 CDN 更新悄悄改變行為
+const LB_DOC = 'lb/main';     // 一個文件裝下所有榜（7 榜 × 10 筆）
+const LB_TOP = 10;            // 每張榜只保留前 N 名 ← 這就是「不會爆掉」的關鍵
+const LB_BOARD_KEYS = ['sprint', 'opa', 'two', 'cs', 'ldo', 'rand'];
+const LB_SCORE_MAX = 99999;
+const LB_DEV_KEY = 'ota-tuner:devid';
+const LB_OPT_KEY = 'ota-tuner:lb-cloud';
+const LB_CACHE_MS = 60000;    // 雲端榜快取 60 秒，避免每次開頁都讀一次（省配額）
+
+const LBC = { state: 'idle', err: '', db: null, loading: null, fetching: null, boards: null, at: 0, total: 0, lastRank: 0, force: false };
+
+function lbCloudConfigured() { return !!(LB_FB_CFG.apiKey && LB_FB_CFG.projectId); }
+function lbCloudOn() {
+  if (!lbCloudConfigured()) return false;
+  try { return localStorage.getItem(LB_OPT_KEY) !== '0'; } catch (e) { return true; }
+}
+function lbCloudSetOn(on) { try { localStorage.setItem(LB_OPT_KEY, on ? '1' : '0'); } catch (e) {} }
+// UI 是否該顯示雲端資料（LBC.force 只給測試注入用）
+function lbCloudUI() { return LBC.force || lbCloudOn(); }
+// 裝置識別碼：只存在本機 localStorage，不認人、不追蹤，用途是「一台機器在一張榜只佔一格」
+function lbDevId() {
+  let v = '';
+  try { v = localStorage.getItem(LB_DEV_KEY) || ''; } catch (e) {}
+  if (/^[0-9a-f]{16}$/.test(v)) return v;
+  const a = new Uint8Array(8);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for (let i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+  v = Array.prototype.map.call(a, b => ('0' + b.toString(16)).slice(-2)).join('');
+  try { localStorage.setItem(LB_DEV_KEY, v); } catch (e) {}
+  return v;
+}
+function lbCleanName(s) {
+  const t = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return Array.from(t).slice(0, 16).join('') || '無名工程師';
+}
+function lbFmtTs(t) {
+  const d = new Date(+t || 0);
+  if (!(+t > 0) || isNaN(d.getTime())) return '';
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function lbRowOk(r) { return !!r && typeof r === 'object' && typeof r.n === 'string' && isFinite(+r.s); }
+// 把任何來源（雲端、壞資料、被人亂塞）洗成乾淨的 { 榜: [列 × ≤10] }
+function lbSanitizeBoards(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  LB_BOARD_KEYS.forEach(k => {
+    const arr = Array.isArray(raw[k]) ? raw[k] : [];
+    out[k] = arr.filter(lbRowOk).map(r => ({
+      n: lbCleanName(r.n),
+      s: Math.max(0, Math.min(LB_SCORE_MAX, Math.round(+r.s || 0))),
+      lv: Math.max(0, Math.min(99, Math.round(+r.lv || 0))),
+      d: String(r.d || '').slice(0, 64),
+      t: +r.t || 0
+    })).sort((a, b) => b.s - a.s).slice(0, LB_TOP);
+  });
+  return out;
+}
+// 純函式：插入一筆 → 同裝置只留最高分 → 排序 → 只留前 10
+// （transaction 會自動重試，所以這段不能有副作用）
+function lbMergeRow(boards, k, row) {
+  const out = lbSanitizeBoards(boards);
+  if (!k || LB_BOARD_KEYS.indexOf(k) < 0) return out;
+  const arr = (out[k] || []).slice();
+  const i = row.d ? arr.findIndex(r => r.d === row.d) : -1;
+  if (i >= 0) { if (row.s >= arr[i].s) arr[i] = row; }
+  else arr.push(row);
+  arr.sort((a, b) => b.s - a.s);
+  out[k] = arr.slice(0, LB_TOP);
+  return out;
+}
+
+
+// 需要時才注入 SDK：首次開排行榜或存分才下載，不拖慢開頁、離線也照樣玩
+function lbLoadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => res();
+    s.onerror = () => rej(new Error('載入失敗（離線或被阻擋）：' + src));
+    document.head.appendChild(s);
+  });
+}
+function lbCloudLoad() {
+  if (LBC.db) return Promise.resolve(LBC.db);
+  if (LBC.loading) return LBC.loading;
+  if (!lbCloudConfigured()) { LBC.state = 'off'; return Promise.reject(new Error('尚未設定 Firebase')); }
+  LBC.state = 'load'; LBC.err = '';
+  const base = 'https://www.gstatic.com/firebasejs/' + LB_FB_VER + '/';
+  LBC.loading = lbLoadScript(base + 'firebase-app-compat.js')
+    .then(() => lbLoadScript(base + 'firebase-firestore-compat.js'))
+    .then(() => {
+      if (!window.firebase || !window.firebase.initializeApp) throw new Error('Firebase SDK 沒有載起來');
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(LB_FB_CFG);
+      LBC.db = firebase.firestore();
+      LBC.state = 'ok';
+      return LBC.db;
+    })
+    .catch(e => {
+      LBC.state = 'err'; LBC.err = (e && e.message) || String(e); LBC.loading = null;
+      throw e;
+    });
+  return LBC.loading;
+}
+function lbCloudFetch(force) {
+  if (!lbCloudOn()) return Promise.reject(new Error('雲端同步已關閉'));
+  // 同時間只發一個請求（畫面重繪時不會重複讀，省配額）
+  if (!force && LBC.fetching) return LBC.fetching;
+  if (!force && LBC.boards && Date.now() - LBC.at < LB_CACHE_MS) return Promise.resolve(LBC.boards);
+  const p = lbCloudLoad()
+    .then(db => db.doc(LB_DOC).get())
+    .then(snap => {
+      const data = snap && snap.exists ? (snap.data() || {}) : {};
+      LBC.boards = lbSanitizeBoards(data.boards);
+      LBC.total = +data.n || 0;
+      LBC.at = Date.now(); LBC.state = 'ok'; LBC.err = '';
+      return LBC.boards;
+    })
+    .catch(e => {
+      // 失敗也蓋時間戳，避免畫面一直重試（省配額、也不會閃）
+      LBC.at = Date.now(); LBC.state = 'err'; LBC.err = (e && e.message) || String(e);
+      throw e;
+    });
+  LBC.fetching = p;
+  p.then(() => { LBC.fetching = null; }, () => { LBC.fetching = null; });
+  return p;
+}
+// 上傳一筆成績：在 runTransaction 裡「讀→合併→截斷前 10→寫回」一步完成，
+// 兩人同時提交也不會互相蓋掉（有衝突時 Firestore 會自動重跑這段）。
+function lbCloudSubmit(rec) {
+  if (!lbCloudOn()) return Promise.resolve(null);
+  const k = lbKeyOf(rec);
+  const row = {
+    n: lbCleanName(rec.name),
+    s: Math.max(0, Math.min(LB_SCORE_MAX, Math.round(+rec.score || 0))),
+    lv: Math.max(0, Math.min(99, Math.round(+rec.lv || 0))),
+    d: lbDevId(),
+    t: +rec.ts || Date.now()
+  };
+  if (!row.s || !row.d) return Promise.resolve(null);
+  return lbCloudLoad()
+    .then(db => {
+      const ref = db.doc(LB_DOC);
+      return db.runTransaction(tx => tx.get(ref).then(snap => {
+        const data = snap && snap.exists ? (snap.data() || {}) : {};
+        const boards = lbMergeRow(data.boards, k, row);
+        const n = (+data.n || 0) + 1;
+        tx.set(ref, { boards: boards, n: n, upd: Date.now() });
+        return { boards: boards, n: n, rank: (boards[k] || []).findIndex(r => r.d === row.d) + 1 };
+      }));
+    })
+    .then(r => {
+      LBC.boards = r.boards; LBC.total = r.n; LBC.at = Date.now(); LBC.state = 'ok'; LBC.lastRank = r.rank;
+      return r;
+    })
+    .catch(e => {
+      LBC.state = 'err'; LBC.err = (e && e.message) || String(e);
+      throw e;
+    });
+}
+// 記住上次輸入的名字，結算畫面自動帶入（避免同一人用不同錯字佔好幾格）
+const LB_NAME_KEY = 'ota-tuner:playername';
+function lbName() { try { return localStorage.getItem(LB_NAME_KEY) || ''; } catch (e) { return ''; } }
+function lbNameSet(v) { try { localStorage.setItem(LB_NAME_KEY, lbCleanName(v)); } catch (e) {} }
+
+function lbCloudStatus() {
+  if (LBC.force) return { txt: '☁️ 雲端 · 測試資料', bad: false };
+  if (!lbCloudConfigured()) return { txt: '☁️ 雲端未設定（只存本機）', bad: false };
+  if (!lbCloudOn()) return { txt: '☁️ 雲端同步已關閉', bad: false };
+  if (LBC.state === 'load') return { txt: '☁️ 雲端連線中…（先顯示本機）', bad: false };
+  if (LBC.state === 'err') return { txt: '☁️ 雲端連線失敗（顯示本機）', bad: true };
+  if (!LBC.boards) return { txt: '☁️ 雲端尚未同步（顯示本機）', bad: false };
+  return { txt: `☁️ 雲端 · 每榜前 ${LB_TOP} · 累計 ${LBC.total} 次提交`, bad: false };
+}
+// 測試用：注入假的雲端資料，不需要真的連 Firebase
+function lbCloudInject(boards, st) {
+  LBC.boards = lbSanitizeBoards(boards || {});
+  LBC.at = Date.now(); LBC.force = true; LBC.state = st || 'ok';
+}
+
+
 
 window.showLeaderboard = function (tab) {
   if (typeof tab === 'string' && LB_BOARDS.some(b => b[0] === tab)) lbTab = tab;
+  const cloudOn = lbCloudUI();
+  const cloud = cloudOn ? LBC.boards : null;
   const all = lbRead();
-  const list = lbSort(lbTab === 'all' ? all.slice() : all.filter(r => lbKeyOf(r) === lbTab));
+
+  // 有雲端資料就顯示雲端前 10，否則顯示本機紀錄（雲端掛掉不影響可玩性）
+  const dev = lbDevId();
+  const toRec = (r, k) => ({
+    name: r.n, k: k, mode: lbBoardName(k), score: r.s, lv: r.lv,
+    date: r.t ? lbFmtTs(r.t) : '', me: r.d === dev ? 1 : 0, cloud: 1
+  });
+  let list, src = 'local';
+  if (cloud && (lbTab === 'all'
+    ? LB_BOARD_KEYS.some(k => (cloud[k] || []).length)
+    : (cloud[lbTab] || []).length)) {
+    const rows = [];
+    LB_BOARD_KEYS.forEach(k => {
+      if (lbTab === 'all' || lbTab === k) (cloud[k] || []).forEach(r => rows.push(toRec(r, k)));
+    });
+    list = lbSort(rows).slice(0, LB_TOP);
+    src = 'cloud';
+  } else {
+    list = lbSort(lbTab === 'all' ? all.slice() : all.filter(r => lbKeyOf(r) === lbTab));
+  }
+
+  const cnt = k => {
+    if (cloud) return k === 'all' ? LB_BOARD_KEYS.reduce((a, x) => a + ((cloud[x] || []).length), 0) : (cloud[k] || []).length;
+    return k === 'all' ? all.length : all.filter(r => lbKeyOf(r) === k).length;
+  };
   const tabs = LB_BOARDS.map(([k, n]) => {
-    const c = k === 'all' ? all.length : all.filter(r => lbKeyOf(r) === k).length;
+    const c = cnt(k);
     return `<button class="lb-tab ${lbTab === k ? 'on' : ''}" type="button" data-lbtab="${k}">${n}<span class="c">${c || '·'}</span></button>`;
   }).join('');
   const medal = ['🥇', '🥈', '🥉'];
   let body;
   if (!list.length) {
-    body = `<p class="lb-note">${lbTab === 'all'
-      ? '目前還沒有任何成績，先去挑一關試試！結算畫面按「儲存至排行榜」就會出現在這裡。'
-      : `「${lbBoardName(lbTab)}」榜還是空的，去打一場吧。`}</p>`;
+    body = `<p class="lb-note">${src === 'cloud'
+      ? `「${lbTab === 'all' ? '雲端' : lbBoardName(lbTab)}」榜還是空的，去打一場並存分就會出現在這裡。`
+      : (lbTab === 'all'
+        ? '目前還沒有任何成績，先去挑一關試試！結算畫面按「儲存至排行榜」就會出現在這裡。'
+        : `「${lbBoardName(lbTab)}」榜還是空的，去打一場吧。`)}</p>`;
   } else {
     const rows = list.map((r, i) => `<tr class="${r.me ? 'me' : ''}">
       <td class="rk">${i < 3 ? medal[i] : i + 1}</td>
@@ -2121,15 +2420,25 @@ window.showLeaderboard = function (tab) {
         <tbody>${rows}</tbody></table></div>`;
   }
   const mine = list.filter(r => r.me).map(r => +r.score || 0);
-  const sum = (mine.length ? `本機最佳 <b>${Math.max.apply(null, mine)}</b>　·　` : '')
-    + `此榜 ${list.length} 筆　·　全部 ${all.length} 筆`;
-  show(`<div class="eyebrow">排行榜 · 本機</div><h2>${lbTab === 'all' ? '總排行榜' : lbBoardName(lbTab) + ' 榜'}</h2>
+  const st = lbCloudStatus();
+  const pill = `<span id="lbStatus" style="display:inline-block; padding:2px 9px; border-radius:99px; border:1px solid ${st.bad ? '#ff9a9a' : 'var(--edge)'}; font-size:11px; letter-spacing:.02em;${st.bad ? ' color:#ffb3b3;' : ''}">${lbEsc(st.txt)}</span>`;
+  const sum = (mine.length ? `你的最佳 <b>${Math.max.apply(null, mine)}</b>　·　` : '')
+    + (src === 'cloud' ? `雲端 ${list.length} / ${LB_TOP} 名` : `此榜 ${list.length} 筆　·　全部 ${all.length} 筆`);
+  const noteCloud = `<b>雲端榜</b>：每張榜只留分數最高的 ${LB_TOP} 筆，而且每台裝置在每張榜只佔一格（所以前 ${LB_TOP} 名真的就是 ${LB_TOP} 個人）。新成績先寫本機、連線時才同步上去；連不上就只顯示本機紀錄，遊戲照玩。`;
+  const noteLocal = (lbCloudConfigured() && cloudOn)
+    ? `<b>本機紀錄</b>（雲端榜還沒有資料，或這次沒連上）：新成績一律先寫本機，連上雲端後會自動同步，前 ${LB_TOP} 名就會出現在雲端榜。`
+    : `<b>只存在這台裝置</b>（localStorage），不連伺服器、也不會自動上傳。${lbCloudConfigured() && !cloudOn ? '（雲端同步已被你關閉。）' : ''}`;
+  const cloudRow = lbCloudConfigured()
+    ? `<div class="btns">${cloudOn ? '<button class="cta alt" id="lbSync" type="button">重抓雲端榜</button>' : ''}<button class="cta alt" id="lbCloudOpt" type="button" title="自動把成績上傳到雲端排行榜" style="white-space:nowrap;">上傳：${cloudOn ? '開' : '關'}</button></div>`
+    : '';
+  show(`<div class="eyebrow">排行榜 · ${src === 'cloud' ? '雲端前 ' + LB_TOP : '本機'}</div><h2>${lbTab === 'all' ? '總排行榜' : lbBoardName(lbTab) + ' 榜'}</h2>
     <div class="lb-tabs">${tabs}</div>
-    <p class="lb-sum">${sum}</p>
+    <p class="lb-sum">${pill}　${sum}</p>
     ${body}
-    <p class="lb-note"><b>只存在這台裝置</b>（localStorage），不連伺服器、也不會自動上傳。<br>競速跟一般模式分開排名才公平；同一張榜、同一個名字只保留最高分，你剛存的紀錄會亮成琥珀色。<br>想跟朋友比：按「匯出成績碼」把前 10 筆變成一串文字貼給對方，對方用「匯入好友碼」貼回來就會標成 <span class="lb-fr">好友</span>。</p>
+    <p class="lb-note">${src === 'cloud' ? noteCloud : noteLocal}<br>競速跟一般模式分開排名才公平；同一張榜、同一個名字只保留最高分，你剛存的紀錄會亮成琥珀色。<br>想跟朋友比：按「匯出成績碼」把前 10 筆變成一串文字貼給對方，對方用「匯入好友碼」貼回來就會標成 <span class="lb-fr">好友</span>。</p>
     <div class="btns"><button class="cta alt" id="lbExport" type="button">匯出成績碼</button><button class="cta alt" id="lbImport" type="button">匯入好友碼</button></div>
-    <div class="btns"><button class="cta alt" id="lbClear" type="button">清空紀錄</button><button class="cta" id="btnCloseModal" type="button">關閉</button></div>`);
+    ${cloudRow}
+    <div class="btns"><button class="cta alt" id="lbClear" type="button">清空本機</button><button class="cta" id="btnCloseModal" type="button">關閉</button></div>`);
   document.querySelectorAll('.lb-tab').forEach(b => {
     b.onclick = () => window.showLeaderboard(b.getAttribute('data-lbtab'));
   });
@@ -2139,6 +2448,26 @@ window.showLeaderboard = function (tab) {
     showLbCode('export');
   });
   bind('lbImport', () => showLbCode('import'));
+  // 雲端：手動重新抓一次（會跳過 60 秒快取）
+  bind('lbSync', (ev) => {
+    const b = ev.currentTarget;
+    b.disabled = true; b.textContent = '連線中…';
+    lbCloudFetch(true)
+      .then(() => window.showLeaderboard(lbTab))
+      .catch(e => {
+        b.disabled = false; b.textContent = '重新整理雲端';
+        toast('雲端連線失敗：' + ((e && e.message) || e), 'bad');
+        const el = document.getElementById('lbStatus');
+        if (el) el.textContent = '☁️ 雲端連線失敗（顯示本機）';
+      });
+  });
+  // 雲端：自動上傳開關（關掉就完全只存本機，一個連外請求都不會發）
+  bind('lbCloudOpt', () => {
+    const on = !lbCloudOn();
+    lbCloudSetOn(on);
+    toast(on ? '已開啟雲端同步' : '已關閉雲端同步（只存本機）', 'ok');
+    window.showLeaderboard(lbTab);
+  });
   // 清空要按兩次，避免手滑把紀錄清掉
   let armed = false, armT = 0;
   bind('lbClear', (ev) => {
@@ -2147,7 +2476,7 @@ window.showLeaderboard = function (tab) {
       armed = true;
       b.textContent = '再按一次確認清空';
       clearTimeout(armT);
-      armT = setTimeout(() => { armed = false; b.textContent = '清空紀錄'; }, 3200);
+      armT = setTimeout(() => { armed = false; b.textContent = '清空本機'; }, 3200);
       return;
     }
     clearTimeout(armT);
@@ -2156,6 +2485,15 @@ window.showLeaderboard = function (tab) {
     lbTab = 'all';
     window.showLeaderboard();
   });
+  // 開頁時若雲端快取過期就背景更新一次，成功後原地重繪；失敗只換狀態文字（不閃畫面）
+  if (cloudOn && (!LBC.boards || Date.now() - LBC.at >= LB_CACHE_MS)) {
+    lbCloudFetch(false)
+      .then(() => { if (document.getElementById('lbStatus')) window.showLeaderboard(lbTab); })
+      .catch(() => {
+        const el = document.getElementById('lbStatus');
+        if (el) el.textContent = lbCloudStatus().txt;
+      });
+  }
 };
 
 function showLbCode(mode) {
@@ -5482,12 +5820,171 @@ function adlSeg(id, cur) {
   return `<div class="dseg" role="tablist" aria-label="難度">${ADL_DIFF.map((n, i) =>
     `<button class="hub-tab${i === cur ? ' on' : ''}${adlCleared(id, i) ? ' cleared' : ''}" type="button" role="tab" aria-selected="${i === cur}" data-d="${i}" data-lab="${id}"><i class="dstar">${adlCleared(id, i) ? '★' : '☆'}</i>${n}</button>`).join('')}</div>`;
 }
-function adlField(id, label, val, locked) {
-  return `<div class="field" style="${locked ? 'opacity:.4' : ''}"><span class="fl">${label}</span>
-    <input type="range" id="${id}" min="0" max="1000" step="1" value="${val}"${locked ? ' disabled' : ''}>
-    <span class="fv" id="${id}v"></span></div>`;
+/* ---- 進階練習滑桿：位置 0..1000 ↔ 物理值（輸入數值一律夾在上下限內） ---- */
+const adlNum = (v, s) => {
+  if (s.int) return String(Math.round(v));
+  return v.toFixed(s.dec == null ? 2 : s.dec);
+};
+/* 物理值（已乘上顯示單位 scale）→ 滑桿位置 */
+function adlPos(v, s) {
+  const lo = s.minv * s.scale, hi = s.maxv * s.scale;
+  const c = Math.min(hi, Math.max(lo, v));
+  const p = s.lin ? (c - lo) / (hi - lo) : Math.log(c / lo) / Math.log(hi / lo);
+  return clamp(Math.round(p * 1000), 0, 1000);
 }
-const lmap = (pos, lo, hi) => lo * Math.pow(hi / lo, pos / 1000);
+/* 滑桿位置 → 物理值（原始單位） */
+function adlVal(pos, s) {
+  const p = clamp(pos, 0, 1000) / 1000;
+  const v = s.lin ? s.lo + (s.hi - s.lo) * p : s.lo * Math.pow(s.hi / s.lo, p);
+  return s.int ? Math.round(v) : v;
+}
+/* 這根滑桿「現在」的物理值：鎖住的欄位回傳本關固定值 */
+const adlV = (st, sp, k) => (sp[k].locked ? sp[k].fix : adlVal(st[k], sp[k]));
+/* 顯示文字（標題右邊那個數字）；v 已乘上顯示單位 scale */
+const adlText = (v, s) => (s.fmt ? s.fmt(v) : adlNum(v, s) + (s.unit ? ' ' + s.unit : ''));
+const adlNumS = (v, s) => adlNum(v * s.scale, s);
+function adlSpecs(o) {
+  Object.keys(o).forEach(k => {
+    const s = o[k];
+    s.k = k;
+    if (s.scale == null) s.scale = 1;
+    if (s.minv == null) s.minv = s.lo;
+    if (s.maxv == null) s.maxv = s.hi;
+  });
+  return o;
+}
+function adlField(k, label, st, sp) {
+  const s = sp[k], locked = !!s.locked;
+  const lo = adlNum(s.minv * s.scale, s), hi = adlNum(s.maxv * s.scale, s);
+  return `<div class="adl${locked ? ' locked' : ''}" data-adl="${k}">
+    <div class="adl-head"><span class="adl-name">${label}</span><span class="adl-val" id="${k}v">—</span></div>
+    <div class="adl-row">
+      <button class="adl-step" type="button" data-k="${k}" data-d="-1" aria-label="降低 ${label}"${locked ? ' disabled' : ''}>−</button>
+      <input type="range" id="${k}" min="0" max="1000" step="1" value="${st[k]}" aria-label="${label}"${locked ? ' disabled' : ''}>
+      <button class="adl-step" type="button" data-k="${k}" data-d="1" aria-label="提高 ${label}"${locked ? ' disabled' : ''}>+</button>
+    </div>
+    <div class="adl-foot">
+      <span class="adl-range">範圍 ${lo} – ${hi}${s.unit ? ' ' + s.unit : ''}</span>
+      <label class="adl-num"><input type="number" id="${k}n" inputmode="decimal" step="any" min="${lo}" max="${hi}" aria-label="${label} 數值"${locked ? ' disabled' : ''}><span>${s.unit || ''}</span></label>
+    </div></div>`;
+}
+/* 一次接好：滑桿 input、−/+（長按連發）、數值輸入（Enter/blur 才套用、超範圍夾住）、--fill 跟著位置走 */
+let adlGen = 0;
+function adlBuzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { } }
+function adlWire(doc, st, sp, paint) {
+  const q = k => doc.querySelector('#' + k);
+  const gen = ++adlGen;
+  let raf = 0;
+  const schedule = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; if (gen === adlGen) paint(); });
+  };
+  const draw = () => {
+    Object.keys(sp).forEach(k => {
+      const s = sp[k], r = q(k);
+      if (!r) return;
+      const pos = s.locked ? adlPos(s.fix * s.scale, s) : st[k];
+      r.style.setProperty('--fill', (pos / 10) + '%');
+      const val = q(k + 'v'); if (val) val.textContent = adlText(adlV(st, sp, k) * s.scale, s);
+      const num = q(k + 'n');
+      if (num && doc.activeElement !== num) num.value = adlNumS(adlV(st, sp, k), s);
+    });
+  };
+  /* 回傳 true = 撞到上下限（給震動 / 停手用） */
+  const setPos = (k, raw) => {
+    const p = clamp(Math.round(raw), 0, 1000);
+    st[k] = p;
+    const r = q(k); if (r) r.value = p;
+    draw(); schedule();
+    return Math.round(raw) !== p;
+  };
+  Object.keys(sp).forEach(k => {
+    const s = sp[k], r = q(k);
+    if (!r) return;
+    if (!s.locked) r.addEventListener('input', e => setPos(k, +e.target.value));
+    const num = q(k + 'n');
+    if (!num || s.locked) return;
+    const apply = () => {
+      if (num.value === adlNumS(adlV(st, sp, k), s)) return;          // 沒改就不動（blur 不會重套）
+      const raw = parseFloat(num.value);
+      if (!isFinite(raw)) { num.value = adlNumS(adlV(st, sp, k), s); return; }   // 空字串 / 亂打 → 還原
+      const v = Math.min(s.maxv * s.scale, Math.max(s.minv * s.scale, raw));
+      const hit = v !== raw;
+      setPos(k, adlPos(v, s));
+      num.value = adlNumS(adlV(st, sp, k), s);
+      if (hit) {
+        adlBuzz([14, 46, 14]);
+        toast(`超出範圍：只開放到 ${adlNum(s.minv * s.scale, s)} – ${adlNum(s.maxv * s.scale, s)} ${s.unit || ''}`, '');
+      }
+    };
+    num.addEventListener('change', apply);
+    num.addEventListener('blur', apply);
+    num.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); num.blur(); }
+      else if (e.key === 'Escape') { num.value = adlNumS(adlV(st, sp, k), s); num.blur(); }
+    });
+  });
+  adlSteps(doc, st, sp, setPos);
+  draw();
+  return draw;
+}
+
+/* −/+ 按鈕：按一下走一格、長按連發（手機單手也能微調） */
+function adlSteps(doc, st, sp, setPos) {
+  Object.keys(sp).forEach(k => {
+    const s = sp[k];
+    if (s.locked) return;
+    doc.querySelectorAll(`.adl-step[data-k="${k}"]`).forEach(b => {
+      const dir = +b.dataset.d;
+      let hold = 0, rep = 0;
+      const stop = () => { clearTimeout(hold); clearInterval(rep); hold = rep = 0; b.classList.remove('held'); };
+      const one = () => {
+        let hit;
+        if (s.int) hit = setPos(k, adlPos(adlVal(st[k], s) + dir, s));      // 整數參數（N 級數…）一次跳 1
+        else hit = setPos(k, st[k] + dir * (s.step || 10));
+        adlBuzz(6);
+        if (hit) stop();                                                    // 到底就停手
+      };
+      b.addEventListener('pointerdown', e => {
+        if (b.disabled) return;
+        if (e.button != null && e.button !== 0) return;
+        b.classList.add('held');
+        one();
+        hold = setTimeout(() => { rep = setInterval(one, 70); }, 380);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach(t => b.addEventListener(t, stop));
+      b.addEventListener('blur', stop);
+      /* 鍵盤（Enter/Space）只送 click（detail 0）；滑鼠/觸控的 click 已在 pointerdown 處理過 */
+      b.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) one(); });
+    });
+  });
+}
+
+/* 手機：把「即時計算」搬進頂端 sticky 規格條，拖滑桿時數字不會被推到畫面外 */
+function adlMobileSpec(doc) {
+  const out = doc.querySelector('.lab2 .readout[id]');
+  const lab = doc.querySelector('.lab2');
+  if (!out || !lab) return;
+  const home = out.parentNode, next = out.nextSibling;
+  const bar = document.createElement('div');
+  bar.className = 'adl-spec';
+  bar.innerHTML = '<div class="adl-spec-h"><span>即時規格</span><b>邊拉邊看</b></div>';
+  lab.parentNode.insertBefore(bar, lab);
+  const mq = window.matchMedia ? window.matchMedia('(max-width: 820px)') : null;
+  const apply = () => {
+    if (!bar.isConnected) { if (mq && mq.removeEventListener) mq.removeEventListener('change', apply); return; }
+    if (!mq || mq.matches) {
+      bar.hidden = false;
+      if (out.parentNode !== bar) bar.appendChild(out);
+    } else {
+      bar.hidden = true;
+      if (out.parentNode === bar) home.insertBefore(out, next && next.parentNode === home ? next : null);
+    }
+  };
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq && mq.addListener) mq.addListener(apply);
+}
 
 /* --- LDO 負載暫態 --- */
 function adlLdo(doc, d) {
@@ -5500,6 +5997,15 @@ function adlLdo(doc, d) {
     { di: 20, tgt: 20, lock: [], pm: [45, 80] }
   ][d];
   const LB = cfg.lock.includes('b'), LE = cfg.lock.includes('e');
+  /* 滑桿規格：位置 0..1000 ↔ 物理範圍；scale 是「輸入框顯示單位」的換算 */
+  const sp = adlSpecs({
+    b: { lo: 50e3, hi: 5e6, scale: 1e-6, dec: 3, unit: 'MHz', step: 10, fix: 1e6, locked: LB,
+      fmt: v => (v >= 1 ? v.toFixed(2) + ' MHz' : (v * 1e3).toFixed(0) + ' kHz') },
+    c: { lo: 10e-9, hi: 1e-6, scale: 1e6, dec: 3, unit: 'µF', step: 10,
+      fmt: v => v.toFixed(v < 0.1 ? 1 : 2) + ' µF' },
+    e: { lo: 2e-3, hi: 5, scale: 1, dec: 3, unit: 'Ω', step: 12, fix: 0.3, locked: LE,
+      fmt: v => (v < 1 ? (v * 1000).toFixed(0) + ' mΩ' : v.toFixed(2) + ' Ω') }
+  });
   doc.innerHTML = `
 <div class="hub-eyebrow">進階練習 · 電源電路 · LDO</div>
 <h1>LDO 負載暫態</h1>
@@ -5512,9 +6018,9 @@ ${adlSeg('ldo', d)}
       <div class="row"><span>負載步階 ΔI</span><b>${cfg.di} mA</b></div>
       <div class="row"><span>目標</span><b>droop ≤ ${cfg.tgt} mV${cfg.pm ? ` ，PM ${cfg.pm[0]}–${cfg.pm[1]}°` : ''}</b></div>
     </div>
-    ${adlField('b', '迴路頻寬', st.b, LB)}
-    ${adlField('c', 'Cout', st.c, false)}
-    ${adlField('e', 'ESR', st.e, LE)}
+    ${adlField('b', '迴路頻寬', st, sp)}
+    ${adlField('c', 'Cout', st, sp)}
+    ${adlField('e', 'ESR', st, sp)}
     <svg class="scope" viewBox="0 0 420 190" role="img" aria-label="Vout 負載暫態波形"><path class="grid" d="M30 20 V160 H400 M30 90 H400"/><path class="lim" id="sLim"/><path class="tr" id="sTr"/><text x="30" y="178" id="sX0"></text><text x="330" y="178" id="sX1"></text><text x="4" y="24" id="sY0"></text></svg>
     <div class="lab-msg" id="sMsg"></div>
     <div class="lab-actions"><button class="cta" id="sNext" type="button">下一種難度 ▸</button><button class="ghost" id="sReset" type="button">重設</button></div>
@@ -5534,16 +6040,13 @@ ${adlSeg('ldo', d)}
 `;
   const q = id => doc.querySelector('#' + id);
   const paint = () => {
-    const BW = LB ? 1e6 : lmap(st.b, 50e3, 5e6);
-    const C = lmap(st.c, 10e-9, 1e-6);
-    const ESR = LE ? 0.3 : lmap(st.e, 2e-3, 5);
+    const BW = adlV(st, sp, 'b');
+    const C = adlV(st, sp, 'c');
+    const ESR = adlV(st, sp, 'e');
     const dI = cfg.di * 1e-3, tau = 1 / (2 * Math.PI * BW);
     const dCap = dI * tau / C, dEsr = dI * ESR, droop = dCap + dEsr;
     const x = 2 * Math.PI * ESR * C * BW;
     const pm = 45 + 30 * x / (1 + x);
-    q('bv').textContent = fmtHz(BW);
-    q('cv').textContent = (C * 1e6).toFixed(C < 1e-7 ? 1 : 2) + ' µF';
-    q('ev').textContent = ESR < 1 ? (ESR * 1000).toFixed(0) + ' mΩ' : ESR.toFixed(2) + ' Ω';
     const okD = droop * 1000 <= cfg.tgt, okP = !cfg.pm || (pm >= cfg.pm[0] && pm <= cfg.pm[1]);
     q('sOut').innerHTML = `
       <div class="row"><span>ESR 壓降 ΔI·ESR</span><b>${(dEsr * 1000).toFixed(1)} mV</b></div>
@@ -5572,7 +6075,7 @@ ${adlSeg('ldo', d)}
     q('sY0').textContent = (yN + span).toFixed(2) + ' V';
   };
   doc.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.lab, +b.dataset.d)));
-  ['b', 'c', 'e'].forEach(k => { const el = q(k); if (el) el.addEventListener('input', e => { st[k] = +e.target.value; paint(); }); });
+  adlWire(doc, st, sp, paint);
   q('sNext').addEventListener('click', () => adlOpen('ldo', (d + 1) % 4));
   q('sReset').addEventListener('click', () => { ADL.ldo = { d, c: 380, e: 620, b: 500 }; adlOpen('ldo', d); });
   paint();
@@ -5583,6 +6086,12 @@ function adlBgr(doc, d) {
   st.d = d;
   const cfg = [{ tgt: 200, lock: ['n', 'u'] }, { tgt: 80, lock: ['u'] }, { tgt: 30, lock: [] }, { tgt: 12, lock: [] }][d];
   const LN = cfg.lock.includes('n'), LU = cfg.lock.includes('u');
+  const sp = adlSpecs({
+    k: { lo: 1, hi: 20, scale: 1, dec: 2, unit: '', step: 8, fmt: v => v.toFixed(2) },
+    n: { lo: 1, hi: 32, scale: 1, unit: '×', int: 1, fix: 8, locked: LN, fmt: v => v + '×' },
+    u: { lo: 0, hi: 111.11, lin: 1, scale: 1, unit: '%', step: 50, fix: 0, locked: LU,
+      fmt: v => (LU ? '固定' : v.toFixed(0) + '%') }
+  });
   doc.innerHTML = `
 <div class="hub-eyebrow">進階練習 · 參考電路 · BGR</div>
 <h1>BGR 溫度曲線</h1>
@@ -5591,9 +6100,9 @@ ${adlSeg('bgr', d)}
 <div class="lab2">
   <div class="panel">
     <div class="panel-h">實驗台</div>
-    ${adlField('k', 'K = R2/R1', st.k, false)}
-    ${adlField('n', 'BJT 比 N', st.n, LN)}
-    ${adlField('u', '曲度補償', st.u, LU)}
+    ${adlField('k', 'K = R2/R1', st, sp)}
+    ${adlField('n', 'BJT 比 N', st, sp)}
+    ${adlField('u', '曲度補償', st, sp)}
     <svg class="scope" viewBox="0 0 420 190" role="img" aria-label="Vref 對溫度的曲線"><path class="grid" d="M34 20 V158 H400 M34 89 H400"/><path class="tr" id="bTr"/><text x="34" y="176">−40 °C</text><text x="330" y="176">125 °C</text><text x="4" y="24" id="bY0"></text></svg>
     <div class="lab-msg" id="bMsg"></div>
     <div class="lab-actions"><button class="cta" id="bNext" type="button">下一種難度 ▸</button><button class="ghost" id="bReset" type="button">重設</button></div>
@@ -5613,9 +6122,9 @@ ${adlSeg('bgr', d)}
 `;
   const q = id => doc.querySelector('#' + id);
   const paint = () => {
-    const K = lmap(st.k, 1, 20);
-    const N = LN ? 8 : Math.max(1, Math.round(lmap(st.n, 1, 32)));
-    const comp = LU ? 0 : st.u / 1000 * 5e-7;
+    const K = adlV(st, sp, 'k');
+    const N = adlV(st, sp, 'n');
+    const comp = LU ? 0 : adlV(st, sp, 'u') / 100 * 4.5e-7;
     const vref = T => {
       const dT = T - 27;
       const vbe = 0.65 - 1.9e-3 * dT - 4.5e-7 * dT * dT + comp * dT * dT;
@@ -5626,9 +6135,6 @@ ${adlSeg('bgr', d)}
     for (let T = -40; T <= 125; T += 5) { const v = vref(T); pts.push([T, v]); mx = Math.max(mx, v); mn = Math.min(mn, v); }
     const v27 = vref(27), tc = (mx - mn) / (v27 * 165) * 1e6;
     const ok = tc <= cfg.tgt;
-    q('kv').textContent = K.toFixed(2);
-    q('nv').textContent = N + '×';
-    q('uv').textContent = LU ? '固定' : (comp / 4.5e-7 * 100).toFixed(0) + '%';
     q('bOut').innerHTML = `
       <div class="row"><span>Vref @ 27 °C</span><b>${v27.toFixed(4)} V</b></div>
       <div class="row"><span>Vmax − Vmin</span><b>${((mx - mn) * 1000).toFixed(2)} mV</b></div>
@@ -5646,7 +6152,7 @@ ${adlSeg('bgr', d)}
     q('bY0').textContent = yMax.toFixed(3) + ' V';
   };
   doc.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.lab, +b.dataset.d)));
-  ['k', 'n', 'u'].forEach(k => { const el = q(k); if (el) el.addEventListener('input', e => { st[k] = +e.target.value; paint(); }); });
+  adlWire(doc, st, sp, paint);
   q('bNext').addEventListener('click', () => adlOpen('bgr', (d + 1) % 4));
   q('bReset').addEventListener('click', () => { ADL.bgr = { d, k: 640, n: 600, u: 0 }; adlOpen('bgr', d); });
   paint();
@@ -5752,6 +6258,13 @@ function adlPll(doc, d) {
   ][d];
   const L = k => cfg.lock.includes(k);
   const fixed = { f: 10e6, i: 200e-6, c: 200e-12, r: 4e3 };
+  const sp = adlSpecs({
+    n: { lo: 2, hi: 64, scale: 1, unit: '×', int: 1, fmt: v => v + '×' },
+    f: { lo: 1e6, hi: 40e6, scale: 1e-6, dec: 2, unit: 'MHz', step: 10, fix: fixed.f, locked: L('f'), fmt: v => v.toFixed(2) + ' MHz' },
+    i: { lo: 20e-6, hi: 600e-6, scale: 1e6, dec: 0, unit: 'µA', step: 12, fix: fixed.i, locked: L('i'), fmt: v => v.toFixed(0) + ' µA' },
+    c: { lo: 10e-12, hi: 2e-9, scale: 1e12, dec: 0, unit: 'pF', step: 12, fix: fixed.c, locked: L('c'), fmt: v => v.toFixed(0) + ' pF' },
+    r: { lo: 1e3, hi: 50e3, scale: 1e-3, dec: 1, unit: 'kΩ', step: 10, fix: fixed.r, locked: L('r'), fmt: v => v.toFixed(1) + ' kΩ' }
+  });
   doc.innerHTML = `
 <div class="hub-eyebrow">進階練習 · 時脈 · PLL</div>
 <h1>PLL 除頻鎖定</h1>
@@ -5760,11 +6273,11 @@ ${adlSeg('pll', d)}
 <div class="lab2">
   <div class="panel">
     <div class="panel-h">實驗台</div>
-    ${adlField('n', '除頻比 N', st.n, false)}
-    ${adlField('f', 'FREF', st.f, L('f'))}
-    ${adlField('i', 'Icp', st.i, L('i'))}
-    ${adlField('c', 'C1', st.c, L('c'))}
-    ${adlField('r', 'R1', st.r, L('r'))}
+    ${adlField('n', '除頻比 N', st, sp)}
+    ${adlField('f', 'FREF', st, sp)}
+    ${adlField('i', 'Icp', st, sp)}
+    ${adlField('c', 'C1', st, sp)}
+    ${adlField('r', 'R1', st, sp)}
     <svg class="scope" viewBox="0 0 420 190" role="img" aria-label="輸出頻率隨時間鎖定"><path class="grid" d="M30 20 V160 H400 M30 90 H400"/><path class="lim" id="pLim"/><path class="tr" id="pTr"/><text x="30" y="178">0</text><text x="330" y="178" id="pX1"></text><text x="4" y="24" id="pY0"></text></svg>
     <div class="lab-msg" id="pMsg"></div>
     <div class="lab-actions"><button class="cta" id="pNext" type="button">下一種難度 ▸</button><button class="ghost" id="pReset" type="button">重設</button></div>
@@ -5784,21 +6297,17 @@ ${adlSeg('pll', d)}
 `;
   const q = id => doc.querySelector('#' + id);
   const paint = () => {
-    const N = Math.max(2, Math.round(lmap(st.n, 2, 64)));
-    const FR = L('f') ? fixed.f : lmap(st.f, 1e6, 40e6);
-    const IC = L('i') ? fixed.i : lmap(st.i, 20e-6, 600e-6);
-    const C1 = L('c') ? fixed.c : lmap(st.c, 10e-12, 2e-9);
-    const R1 = L('r') ? fixed.r : lmap(st.r, 1e3, 50e3);
+    const N = adlV(st, sp, 'n');
+    const FR = adlV(st, sp, 'f');
+    const IC = adlV(st, sp, 'i');
+    const C1 = adlV(st, sp, 'c');
+    const R1 = adlV(st, sp, 'r');
     const KV = 2 * Math.PI * 200e6;
     const wn = Math.sqrt(IC * KV / (2 * Math.PI * N * C1));
     const zeta = R1 * C1 * wn / 2;
     const pm = Math.atan(2 * zeta) * 180 / Math.PI;
     const tlock = 4 / (zeta * wn);
     const Fout = N * FR;
-    q('nv').textContent = N + '×'; q('fv').textContent = fmtHz(FR);
-    q('iv').textContent = (IC * 1e6).toFixed(0) + ' µA';
-    q('cv').textContent = (C1 * 1e12).toFixed(0) + ' pF';
-    q('rv').textContent = (R1 / 1e3).toFixed(1) + ' kΩ';
     const okF = Math.abs(Fout - cfg.tgt * 1e6) <= cfg.tgt * 1e6 * 0.02;
     const okP = !cfg.win || (pm >= cfg.win[0] && pm <= cfg.win[1]);
     const okT = !cfg.tl || tlock <= cfg.tl * 1e-6;
@@ -5831,7 +6340,7 @@ ${adlSeg('pll', d)}
     q('pY0').textContent = fmtHz(Fout);
   };
   doc.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.lab, +b.dataset.d)));
-  ['n', 'f', 'i', 'c', 'r'].forEach(k => { const el = q(k); if (el) el.addEventListener('input', e => { st[k] = +e.target.value; paint(); }); });
+  adlWire(doc, st, sp, paint);
   q('pNext').addEventListener('click', () => adlOpen('pll', (d + 1) % 4));
   q('pReset').addEventListener('click', () => { ADL.pll = { d, n: 560, f: 380, i: 470, c: 560, r: 520 }; adlOpen('pll', d); });
   paint();
@@ -5848,6 +6357,15 @@ function adlCp(doc, d) {
   ][d];
   const L = k => cfg.lock.includes(k);
   const VIN = 1.2, VD = 0.2;
+  const sp = adlSpecs({
+    n: { lo: 2, hi: 6, scale: 1, unit: '級', int: 1, fmt: v => v + ' 級' },
+    c: { lo: 10e-12, hi: 10e-9, scale: 1e9, dec: 2, unit: 'nF', step: 10, fix: 1e-9, locked: L('c'),
+      fmt: v => v.toFixed(v < 1 ? 2 : 1) + ' nF' },
+    f: { lo: 100e3, hi: 20e6, scale: 1e-6, dec: 3, unit: 'MHz', step: 10, fix: 1e6, locked: L('f'),
+      fmt: v => fmtHz(v * 1e6) },
+    i: { lo: 5e-6, hi: 200e-6, scale: 1e6, dec: 0, unit: 'µA', step: 10, fix: 10e-6, locked: L('i'),
+      fmt: v => v.toFixed(0) + ' µA' }
+  });
   doc.innerHTML = `
 <div class="hub-eyebrow">進階練習 · 電源電路 · Charge Pump</div>
 <h1>Charge Pump 升壓</h1>
@@ -5860,10 +6378,10 @@ ${adlSeg('cp', d)}
       <div class="row"><span>Vin / 二極體壓降</span><b>1.2 V / 0.2 V</b></div>
       <div class="row"><span>目標</span><b>Vout ${cfg.vhi > 90 ? '≥ ' + cfg.vlo : cfg.vlo + '–' + cfg.vhi} V${cfg.rip ? ' ，漣波 ≤ ' + cfg.rip + ' mV' : ''}</b></div>
     </div>
-    ${adlField('n', '級數 N', st.n, false)}
-    ${adlField('c', '飛馳電容 C', st.c, L('c'))}
-    ${adlField('f', '時脈 f', st.f, L('f'))}
-    ${adlField('i', '負載電流', st.i, L('i'))}
+    ${adlField('n', '級數 N', st, sp)}
+    ${adlField('c', '飛馳電容 C', st, sp)}
+    ${adlField('f', '時脈 f', st, sp)}
+    ${adlField('i', '負載電流', st, sp)}
     <div class="lab-msg" id="cpMsg"></div>
     <div class="lab-actions"><button class="cta" id="cpNext" type="button">下一種難度 ▸</button><button class="ghost" id="cpReset" type="button">重設</button></div>
   </div>
@@ -5882,17 +6400,13 @@ ${adlSeg('cp', d)}
 `;
   const q = id => doc.querySelector('#' + id);
   const paint = () => {
-    const N = Math.round(lmap(st.n, 2, 6));
-    const C = L('c') ? 1e-9 : lmap(st.c, 10e-12, 10e-9);
-    const F = L('f') ? 1e6 : lmap(st.f, 100e3, 20e6);
-    const IL = L('i') ? 10e-6 : lmap(st.i, 5e-6, 200e-6);
+    const N = adlV(st, sp, 'n');
+    const C = adlV(st, sp, 'c');
+    const F = adlV(st, sp, 'f');
+    const IL = adlV(st, sp, 'i');
     const fC = F * C, drain = IL / fC;
     const vout = N * (VIN - VD) - N * drain;
     const ripple = drain, eff = vout / ((N + 1) * VIN);
-    q('nv').textContent = N + ' 級';
-    q('cv').textContent = (C * 1e9).toFixed(C < 1e-9 ? 2 : 1) + ' nF';
-    q('fv').textContent = fmtHz(F);
-    q('iv').textContent = (IL * 1e6).toFixed(0) + ' µA';
     const okV = vout >= cfg.vlo && vout <= cfg.vhi;
     const okR = !cfg.rip || ripple * 1000 <= cfg.rip;
     const ok = okV && okR;
@@ -5913,7 +6427,7 @@ ${adlSeg('cp', d)}
         : `<b>電壓對了，漣波太大</b>（${(ripple * 1000).toFixed(1)} mV）：把 f·C 再提高（加 C 或加速時脈）。`;
   };
   doc.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.lab, +b.dataset.d)));
-  ['n', 'c', 'f', 'i'].forEach(k => { const el = q(k); if (el) el.addEventListener('input', e => { st[k] = +e.target.value; paint(); }); });
+  adlWire(doc, st, sp, paint);
   q('cpNext').addEventListener('click', () => adlOpen('cp', (d + 1) % 4));
   q('cpReset').addEventListener('click', () => { ADL.cp = { d, n: 500, c: 500, f: 420, i: 300 }; adlOpen('cp', d); });
   paint();
@@ -5938,6 +6452,7 @@ function adlOpen(id, diff) {
   const meta = ADV_LABS.find(a => a.lab === id);
   $('advCrumb').textContent = `題目練習區 · ${meta ? meta.t : ''} · ${ADL_DIFF[cur]}`;
   fn($('advDoc'), cur);
+  adlMobileSpec($('advDoc'));
   adlHud(id, cur, meta);
   window.scrollTo(0, 0);
 }
@@ -6103,7 +6618,7 @@ function showHome() {
   $('livesSeg').innerHTML = [3, 5, 7].map(n => `<button type="button" class="seg-b ${n === L ? 'on' : ''}" data-n="${n}" aria-pressed="${n === L}"><b>${n} 點血</b><span>總分 ×${Math.round(LIFE_MULT[n] * 100)}%</span></button>`).join('');
   document.querySelectorAll('.seg-b').forEach(b => b.addEventListener('click', () => { prog.lives = +b.dataset.n; save(); showHome(); }));
   
-  $('notice').innerHTML = `<b>公告</b>　選 3 點血：總分 ×100%；5 點血：×90%；7 點血：×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「5 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：五道進階習題（LDO / BGR / ADC / PLL / CP）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 20 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、五道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>鯨魚女僕立繪</b>：深海風格那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>製程字樣去識別化</b>：教學區原本寫的晶圓廠製程名（含代號與金屬層堆疊寫法）全部移除，換成自製的模擬名稱 <b>SIM180</b>（＝教學用 0.18 µm 級<b>模擬</b>元件模型），並標明是 AI 依公開文獻量級自建的示意曲線、不是任何晶圓廠的 PDK；真實製程曲線請自己跑模擬。<br><b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
+  $('notice').innerHTML = `<b>公告</b>　選 3 點血：總分 ×100%；5 點血：×90%；7 點血：×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「5 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：五道進階習題（LDO / BGR / ADC / PLL / CP）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 20 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、五道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>鯨魚女僕立繪</b>：深海風格那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
   
   // 生成分類按鈕
     // 生成分類按鈕
@@ -6318,8 +6833,8 @@ function endRun(why) {
     </ul>
     
     <div style="margin-top: 15px; border-top: 1px solid var(--rule); padding-top: 10px;">
-      <p style="font-size: 12px; margin-bottom: 6px;">是否將此成績存進排行榜？<span style="color: var(--ink-dim);">（同一張榜、同名只保留最高分）</span></p>
-      <input type="text" id="playerName" placeholder="輸入你的名字（預設：無名工程師）" style="width:100%; padding: 8px; background: var(--paper-2); border: 1px solid var(--edge); color: var(--ink); font-family: var(--font-mono); margin-bottom: 10px;">
+      <p style="font-size: 12px; margin-bottom: 6px;">是否將此成績存進排行榜？<span style="color: var(--ink-dim);">（同一張榜、同名只保留最高分${lbCloudOn() ? '；會一起上傳到雲端榜' : ''}）</span></p>
+      <input type="text" id="playerName" maxlength="16" value="${lbEsc(lbName())}" placeholder="輸入你的名字（預設：無名工程師）" style="width:100%; padding: 8px; background: var(--paper-2); border: 1px solid var(--edge); color: var(--ink); font-family: var(--font-mono); margin-bottom: 10px;">
       <button class="cta alt" style="width:100%; min-height:40px; font-size:14px;" id="btnSaveScore" type="button">儲存至排行榜</button>
     </div>
 
@@ -6335,6 +6850,7 @@ function endRun(why) {
         const dateStr = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
         const boardKey = S.sprint ? 'sprint' : (S.cat || 'opa');
         const modeName = S.sprint ? '競速' : (S.cat === 'rand' ? '隨機' : MODS[S.cat].name);
+        lbNameSet(playerName);
         const res = lbAdd({ name: playerName, mode: modeName, k: boardKey, score: t.net, date: dateStr, lv: S.lives0, fails: S.fails });
         toast(`✅ 已儲存：${modeName} 榜第 ${res.rank} 名`, 'ok');
         document.getElementById('btnSaveScore').disabled = true;
@@ -6460,10 +6976,11 @@ paintMascot();
 
 showHome();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
-window.__otaDebug = { setTheme, cycleTheme, THEMES, S, doCheck, C18P, c18Id, c18Pt, GM, GM_CH, initGmChart, paintGm, gmSvg, gmRows, startRun, loadLevel, genLevel, MODS, startTutorial, leaveTutorial, tutorialCheck, refresh, TUT, TUT_STEPS, TUT_LESSONS, TUT_READ, showTutHub, showHome, openLesson, LABS, LAB, openLab, labOhm, labPwr, labIvid, labCalc, labMirror, tutTab, ADV, ADV_KB, ADV_IP, ADV_LABS, ADL, adlOpen, advTab, showAdvHub, openAdv, lbEncode, lbDecode, lbRead, lbWrite, lbAdd, lbKeyOf, lbSort, lbBoardName, lbEsc, LB_KEY, LB_BOARDS, showLeaderboard, showLbCode, MASCOT_ART, MASCOT_PICK, paintMascot };
+window.__otaDebug = { setTheme, cycleTheme, THEMES, S, doCheck, C18P, c18Id, c18Pt, GM, GM_CH, initGmChart, paintGm, gmSvg, gmRows, startRun, loadLevel, genLevel, MODS, startTutorial, leaveTutorial, tutorialCheck, refresh, TUT, TUT_STEPS, TUT_LESSONS, TUT_READ, showTutHub, showHome, openLesson, LABS, LAB, openLab, labOhm, labPwr, labIvid, labCalc, labMirror, tutTab, ADV, ADV_KB, ADV_IP, ADV_LABS, ADL, adlOpen, adlMobileSpec, adlWire, adlPos, adlVal, adlV, adlSpecs, advTab, showAdvHub, openAdv, lbEncode, lbDecode, lbRead, lbWrite, lbAdd, lbKeyOf, lbSort, lbBoardName, lbEsc, LB_KEY, LB_BOARDS, showLeaderboard, showLbCode, MASCOT_ART, MASCOT_PICK, paintMascot,
+  LBC, LB_FB_CFG, LB_TOP, LB_DOC, LB_BOARD_KEYS, lbCloudConfigured, lbCloudOn, lbCloudSetOn, lbCloudUI, lbCloudLoad, lbCloudFetch,
+  lbCloudSubmit, lbCloudStatus, lbCloudInject, lbDevId, lbMergeRow, lbSanitizeBoards, lbCleanName, lbFmtTs };
 
 })();
 </script>
 
 </body></html>
- 
