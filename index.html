@@ -888,7 +888,7 @@ html[data-theme="shark"] .lab2 .panel { background: linear-gradient(180deg, rgba
 #advView .lesson-doc > h1 + .lead .tagline { color: var(--amber); }
 
 /* ================= UI 風格（Theme） ================= */
-/* 預設風格＝原本的工程藍圖（直角）；shark 風格再覆寫成深海圓角。 */
+/* 預設風格＝原本的工程藍圖（直角）；shark 風格再覆寫成 DeepSeek-大肥魚的藍白圓角。 */
 :root { --r-s: 0px; --r-m: 0px; --accent-fill: rgba(255, 200, 87, .12); }
 
 .shark-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -903,14 +903,14 @@ html[data-theme="shark"] .lab2 .panel { background: linear-gradient(180deg, rgba
 }
 .theme-swp .sw { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .22); }
 .theme-swp[data-theme-opt="default"] .sw { background: linear-gradient(135deg, #0a2a4d 40%, #6fd8ff 100%); }
-.theme-swp[data-theme-opt="shark"] .sw { background: linear-gradient(135deg, #8fdaf0 0 55%, #ff9ec7 55% 100%); }
+.theme-swp[data-theme-opt="shark"] .sw { background: linear-gradient(135deg, #0b2440 0 52%, #ffffff 52% 74%, #6cb4ff 74% 100%); }
 .theme-swp:hover { border-color: var(--cyan); color: var(--ink); }
 .theme-swp.on { border-color: var(--amber); color: var(--ink); background: var(--accent-fill); }
 .theme-swp.on .sw { box-shadow: 0 0 0 2px var(--amber), inset 0 0 0 2px rgba(0, 0, 0, .22); }
 .hub-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 @media (max-width: 560px) { .hub-actions { gap: 6px; } .hub-actions .ghost { padding: 0 8px; } }
 
-/* 鯨魚女僕角色（僅 shark 風格顯示）：img/mascot/whale_maid_1..3.png 每次開站隨機挑一張，抓不到就退回內建 SVG */
+/* DeepSeek-大肥魚角色（僅 shark 風格顯示）：img/mascot/whale_maid_1..3.png 每次開站隨機挑一張，抓不到就退回內建 SVG */
 .shark-hero, .shark-mini { display: none; }
 html[data-theme="shark"] .shark-mini {
   display: flex; align-items: center; justify-content: center;
@@ -919,7 +919,7 @@ html[data-theme="shark"] .shark-mini {
 html[data-theme="shark"] .shark-hero {
   display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 12px 16px 12px 12px;
   border: 1px solid var(--edge); border-radius: var(--r-m); overflow: hidden;
-  background: linear-gradient(120deg, rgba(92, 231, 220, .12), rgba(255, 179, 209, .12));
+  background: linear-gradient(120deg, rgba(108, 180, 255, .16), rgba(245, 250, 255, .1));
   box-shadow: 0 10px 26px rgba(0, 0, 0, .32);
 }
 /* 固定方形框：立繪絕對置中（不撐版面），SVG 只當尺寸保底；有圖時 SVG 隱藏，避免 PNG 透明處透出線稿 */
@@ -951,30 +951,30 @@ html[data-theme="shark"] .shark-hero .shark-art {
   .shark-bubble span { font-size: 11.5px; }
 }
 
-/* ---------- 鯨魚女僕：深海配色 + 圓角 ---------- */
+/* ---------- DeepSeek-大肥魚：藍白配色（藍白鯨魚女僕）+ 圓角 ---------- */
 html[data-theme="shark"] {
-  --paper: #062431;
-  --paper-2: #0a3142;
-  --plate: rgba(8, 45, 59, .78);
-  --rule: rgba(126, 235, 226, .18);
-  --edge: rgba(126, 235, 226, .36);
-  --ink: #ecfdff;
-  --ink-dim: #9ccbd6;
-  --cyan: #5ce7dc;
-  --amber: #ffb3d1;
-  --green: #6ff0bf;
-  --red: #ff8fa6;
+  --paper: #071a2f;
+  --paper-2: #0b2440;
+  --plate: rgba(10, 32, 56, .8);
+  --rule: rgba(150, 200, 255, .18);
+  --edge: rgba(150, 200, 255, .4);
+  --ink: #f4f9ff;
+  --ink-dim: #a6c1dd;
+  --cyan: #6cb4ff;            /* 主藍：曲線、數值、連結 */
+  --amber: #eaf4ff;           /* 近白：滑桿填充、CTA、強調（藍白主題） */
+  --green: #7fe0b4;           /* 達標仍用綠色：直覺不變 */
+  --red: #ff9aa8;
   --r-s: 10px;
   --r-m: 18px;
-  --accent-fill: rgba(255, 179, 209, .16);
+  --accent-fill: rgba(140, 195, 255, .16);
   color-scheme: dark;
 }
 html[data-theme="shark"] body {
-  background-color: #062431;
+  background-color: #071a2f;
   background-image:
-    radial-gradient(1100px 620px at 50% -12%, rgba(92, 231, 220, .2), transparent 62%),
-    radial-gradient(820px 520px at 106% 100%, rgba(255, 179, 209, .13), transparent 60%),
-    radial-gradient(rgba(236, 253, 255, .075) 1.3px, transparent 1.4px);
+    radial-gradient(1100px 620px at 50% -12%, rgba(108, 180, 255, .24), transparent 62%),
+    radial-gradient(820px 520px at 106% 100%, rgba(235, 245, 255, .12), transparent 60%),
+    radial-gradient(rgba(240, 248, 255, .07) 1.3px, transparent 1.4px);
   background-size: auto, auto, 26px 26px;
   background-attachment: fixed, fixed, scroll;
 }
@@ -1000,19 +1000,65 @@ html[data-theme="shark"] .meter { border-radius: var(--r-m); }
 html[data-theme="shark"] .plate,
 html[data-theme="shark"] .cat,
 html[data-theme="shark"] .lesson { box-shadow: 0 12px 26px rgba(0, 0, 0, .3); }
-html[data-theme="shark"] .brand-name { text-shadow: 0 0 22px rgba(92, 231, 220, .35); }
-html[data-theme="shark"] .notice { background: rgba(255, 179, 209, .1); border-radius: 0 var(--r-s) var(--r-s) 0; }
+html[data-theme="shark"] .brand-name { text-shadow: 0 0 22px rgba(108, 180, 255, .4); }
+html[data-theme="shark"] .notice { background: rgba(140, 195, 255, .1); border-radius: 0 var(--r-s) var(--r-s) 0; }
 html[data-theme="shark"] .seg-b.on,
-html[data-theme="shark"] .bits button.on { background: rgba(255, 179, 209, .16); }
-html[data-theme="shark"] .ctl.locked { border-color: rgba(255, 179, 209, .4); background: rgba(255, 179, 209, .06); }
-html[data-theme="shark"] .adv-note { background: rgba(255, 179, 209, .08); }
-html[data-theme="shark"] .plot .tri { fill: rgba(255, 179, 209, .18); }
-html[data-theme="shark"] .plot .op { stroke: #052331; }
-html[data-theme="shark"] .bigscore { text-shadow: 0 0 20px rgba(255, 179, 209, .45); }
-html[data-theme="shark"] .stars-live i.on { text-shadow: 0 0 8px rgba(255, 179, 209, .8); }
-html[data-theme="shark"] .hub-tab.on { background: rgba(92, 231, 220, .12); }
-html[data-theme="shark"] .chipi.on { fill: rgba(92, 231, 220, .2); filter: drop-shadow(0 0 6px rgba(92, 231, 220, .6)); }
-html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(92, 231, 220, .5); }
+html[data-theme="shark"] .bits button.on { background: rgba(140, 195, 255, .18); }
+html[data-theme="shark"] .ctl.locked { border-color: rgba(140, 195, 255, .42); background: rgba(140, 195, 255, .07); }
+html[data-theme="shark"] .adv-note { background: rgba(140, 195, 255, .08); }
+html[data-theme="shark"] .plot .tri { fill: rgba(140, 195, 255, .18); }
+html[data-theme="shark"] .plot .op { stroke: #071a2f; }
+html[data-theme="shark"] .bigscore { text-shadow: 0 0 20px rgba(140, 195, 255, .45); }
+html[data-theme="shark"] .stars-live i.on { text-shadow: 0 0 8px rgba(234, 244, 255, .8); }
+html[data-theme="shark"] .hub-tab.on { background: rgba(150, 200, 255, .14); }
+html[data-theme="shark"] .chipi.on { fill: rgba(140, 195, 255, .24); filter: drop-shadow(0 0 6px rgba(140, 195, 255, .6)); }
+html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(140, 195, 255, .55); }
+/* 習題頁面板：藍白漸層 */
+html[data-theme="shark"] .lab2 .panel { background: linear-gradient(180deg, rgba(108, 180, 255, .09), rgba(7, 26, 47, .55) 44%); }
+
+/* 進階專區的識別色（原本紫色）→ 藍白主題改成藍色，避免綠紫打架、做題更直覺 */
+html[data-theme="shark"] .adv-banner {
+  border-color: #6cb4ff;
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(108, 180, 255, .4), transparent 62%),
+    radial-gradient(120% 160% at 100% 100%, rgba(235, 245, 255, .16), transparent 64%),
+    linear-gradient(100deg, rgba(6, 26, 48, .94), rgba(9, 44, 78, .94));
+  box-shadow: 0 0 0 1px rgba(108, 180, 255, .3), 0 14px 34px rgba(0, 0, 0, .38), 0 0 34px rgba(108, 180, 255, .2);
+}
+html[data-theme="shark"] .adv-banner:hover,
+html[data-theme="shark"] .adv-banner:focus-visible {
+  border-color: #d6e9ff;
+  box-shadow: 0 0 0 3px rgba(108, 180, 255, .24), 0 18px 42px rgba(0, 0, 0, .46), 0 0 46px rgba(108, 180, 255, .32);
+}
+html[data-theme="shark"] .ab-eyebrow,
+html[data-theme="shark"] .adv-hero .ah-k,
+html[data-theme="shark"] .lab-hud .lh-ex { color: #cfe4ff; }
+html[data-theme="shark"] .ab-title { text-shadow: 0 0 18px rgba(108, 180, 255, .6); }
+html[data-theme="shark"] .ab-sub,
+html[data-theme="shark"] .ab-prog { color: #dbe9ff; }
+html[data-theme="shark"] .ab-chips i { border-color: rgba(174, 214, 255, .55); color: #eaf4ff; background: rgba(108, 180, 255, .16); }
+html[data-theme="shark"] .ab-cta { color: #06213a; background: linear-gradient(100deg, #ffffff, #9fd0ff); }
+html[data-theme="shark"] .adv-hero {
+  border-color: #6cb4ff;
+  background: linear-gradient(100deg, rgba(108, 180, 255, .22), rgba(9, 44, 78, .4) 62%);
+  box-shadow: 0 0 26px rgba(108, 180, 255, .18);
+}
+html[data-theme="shark"] .lessons .lesson.lab { border-color: rgba(108, 180, 255, .55); background: linear-gradient(160deg, rgba(108, 180, 255, .16), var(--plate) 58%); }
+html[data-theme="shark"] .lessons .lesson.lab .ln { color: #cfe4ff; }
+html[data-theme="shark"] .lab-hud {
+  border-color: #6cb4ff;
+  background: linear-gradient(100deg, rgba(108, 180, 255, .22), rgba(9, 44, 78, .42) 60%);
+  box-shadow: 0 0 22px rgba(108, 180, 255, .18);
+}
+html[data-theme="shark"] .lab-hud .lh-ex b { text-shadow: 0 0 14px rgba(108, 180, 255, .7); }
+html[data-theme="shark"] .lab-hud .lh-tag.hot { border-color: #6cb4ff; color: #eaf4ff; background: rgba(108, 180, 255, .18); }
+html[data-theme="shark"] .dseg .hub-tab.on {
+  border-color: #6cb4ff; background: rgba(108, 180, 255, .22);
+  box-shadow: inset 0 -2px 0 #6cb4ff, 0 0 18px rgba(108, 180, 255, .24);
+}
+html[data-theme="shark"] #advView .lesson-doc > .hub-eyebrow { color: #cfe4ff; }
+html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(108, 180, 255, .45); }
+
 </style>
 <div class="wrap">
   <svg class="shark-defs" aria-hidden="true" focusable="false"><defs><g id="sharkMaid">
@@ -1058,16 +1104,16 @@ html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(92, 231, 220, .5); }
       <span class="tb-l">UI 風格</span>
       <div class="theme-seg" id="themeSeg" role="group" aria-label="介面風格">
         <button class="theme-swp on" type="button" data-theme-opt="default" aria-pressed="true"><i class="sw"></i>預設 · 工程藍圖</button>
-        <button class="theme-swp" type="button" data-theme-opt="shark" aria-pressed="false"><i class="sw"></i>鯨魚女僕 · 深海</button>
+        <button class="theme-swp" type="button" data-theme-opt="shark" aria-pressed="false"><i class="sw"></i>DeepSeek-大肥魚</button>
       </div>
     </div>
 
     <div class="shark-hero">
-      <div class="shark-art"><img src="img/mascot/whale_maid.png" alt="鯨魚女僕" data-mascot="hero" onerror="this.remove()"><svg viewBox="0 0 120 136" aria-hidden="true"><use href="#sharkMaid"/></svg></div>
+      <div class="shark-art"><img src="img/mascot/whale_maid.png" alt="DeepSeek-大肥魚" data-mascot="hero" onerror="this.remove()"><svg viewBox="0 0 120 136" aria-hidden="true"><use href="#sharkMaid"/></svg></div>
       <div class="shark-bubble">
         <b>要一起把 gm/ID 調到 5–20 嗎？</b>
-        <span>我是這片海域的值班女僕。Vov 拉小一點、gm/ID 就會浮上來；想看她長什麼樣，進「新手專區 → 教學區 → SIM180 元件關係圖」。風格隨時可以切回原本的工程藍圖。</span>
-        <span class="shark-credit">插圖：DeepSeek 娘非官方同人二創 · 版權歸原作者所有</span>
+        <span>我是 DeepSeek-大肥魚，這片藍色海域的值班女僕。Vov 拉小一點、gm/ID 就會浮上來；想看她長什麼樣，進「新手專區 → 教學區 → SIM180 元件關係圖」。整個介面照藍白走：數字、曲線、達標訊息都不會跟背景打架，隨時可以切回原本的工程藍圖。</span>
+        <span class="shark-credit">形象：DeepSeek 娘（藍白鯨魚女僕）非官方二創 · 版權歸原作者所有</span>
       </div>
     </div>
 
@@ -1077,15 +1123,15 @@ html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(92, 231, 220, .5); }
       <button class="cta alt" id="btnAch" style="font-size:16px;" onclick="showAchievements()">🏅 成就</button>
       <button class="cta alt" id="btnLb" style="font-size:16px;" onclick="showLeaderboard()">📜 排行榜</button>
     </div>
-    <button class="adv-banner" id="btnAdvHub" type="button" aria-label="進入進階專區：AIC 知識 11 篇、熱門類比 IP 5 項、題目練習 5 道">
+    <button class="adv-banner" id="btnAdvHub" type="button" aria-label="進入進階專區：AIC 知識 11 篇、熱門類比 IP 6 項、題目練習 6 道">
       <span class="ab-left">
         <span class="ab-eyebrow">Advanced Zone · 進階專區</span>
-        <span class="ab-title">進階專區<em>🎮 5 道習題 × 4 難度</em></span>
-        <span class="ab-sub">AIC 知識 11 篇 · 熱門類比 IP 5 項（BGR / LDO / CP / ADC / PLL）· 題目練習區 5 道：動手調參數、系統會記錄你的通關星星</span>
-        <span class="ab-chips"><i>BGR</i><i>LDO</i><i>CP</i><i>ADC</i><i>PLL</i><i class="new">NEW · 習題 5 道</i><i class="new">NEW · 模型參數表</i></span>
+        <span class="ab-title">進階專區<em>🎮 6 道習題 × 4 難度</em></span>
+        <span class="ab-sub">AIC 知識 11 篇 · 熱門類比 IP 6 項（BGR / LDO / CP / ADC / PLL / SerDes）· 題目練習區 6 道：動手調參數、系統會記錄你的通關星星</span>
+        <span class="ab-chips"><i>BGR</i><i>LDO</i><i>CP</i><i>ADC</i><i>PLL</i><i>SerDes</i><i class="new">NEW · SerDes 眼圖</i><i class="new">NEW · 習題 6 道</i></span>
       </span>
       <span class="ab-right">
-        <span class="ab-prog">習題通關 <b id="advProg">0 / 20</b></span>
+        <span class="ab-prog">習題通關 <b id="advProg">0 / 24</b></span>
         <span class="ab-cta">進入 ▸</span>
       </span>
     </button>
@@ -1155,7 +1201,7 @@ html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(92, 231, 220, .5); }
       <div>
         <div class="hub-eyebrow">Advanced Zone · 進階專區</div>
         <h1 class="hub-title">進階專區</h1>
-        <p class="hub-sub">三個分區：<b>AIC 知識區</b>（工程師天天在用的元件與設計知識）、<b>熱門類比 IP</b>（BGR / LDO / Charge Pump / PLL / ADC 完整教學）、<b>題目練習區</b>（四種難度的互動實驗）。全部<b>不計分、不扣血</b>；題目練習區<b>會記錄你的通關星星</b>（只存在本機）。</p>
+        <p class="hub-sub">三個分區：<b>AIC 知識區</b>（工程師天天在用的元件與設計知識）、<b>熱門類比 IP</b>（BGR / LDO / Charge Pump / PLL / ADC / SerDes 完整教學）、<b>題目練習區</b>（四種難度的互動實驗）。全部<b>不計分、不扣血</b>；題目練習區<b>會記錄你的通關星星</b>（只存在本機）。</p>
       </div>
       <div class="hub-actions">
         <button class="ghost hub-back js-theme" id="advTheme" type="button">🎨 風格</button>
@@ -1165,18 +1211,18 @@ html[data-theme="shark"] .pip { box-shadow: 0 0 8px rgba(92, 231, 220, .5); }
     <div class="adv-hero">
       <div class="ah-l">
         <span class="ah-k">🎮 Practice Arena</span>
-        <b class="ah-t">5 道習題 · 每道 4 種難度</b>
+        <b class="ah-t">6 道習題 · 每道 4 種難度</b>
         <span class="ah-s">入門只留一個旋鈕、困難要兩三項規格同時達標。不計分、不扣血，但會記錄每道題的通關星星（★ = 該難度已達標）。</span>
       </div>
       <div class="ah-r">
-        <span class="ah-prog">已通關 <b id="advHubProg">0 / 20</b></span>
+        <span class="ah-prog">已通關 <b id="advHubProg">0 / 24</b></span>
         <button class="cta" id="advStartLabs" type="button">開始練習 ▸</button>
       </div>
     </div>
     <div class="hub-tabs" role="tablist" aria-label="進階專區分區">
       <button class="hub-tab on" id="tabKb" type="button" role="tab" aria-selected="true" aria-controls="advList">📐 AIC 知識區<span id="kbCount">11 篇</span></button>
-      <button class="hub-tab" id="tabIp" type="button" role="tab" aria-selected="false" aria-controls="advList">🔌 熱門類比 IP<span id="ipCount">5 項</span></button>
-      <button class="hub-tab" id="tabAdvLab" type="button" role="tab" aria-selected="false" aria-controls="advList">🧪 題目練習區<span id="advLabCount">5 題</span></button>
+      <button class="hub-tab" id="tabIp" type="button" role="tab" aria-selected="false" aria-controls="advList">🔌 熱門類比 IP<span id="ipCount">6 項</span></button>
+      <button class="hub-tab" id="tabAdvLab" type="button" role="tab" aria-selected="false" aria-controls="advList">🧪 題目練習區<span id="advLabCount">6 題</span></button>
     </div>
     <div class="lessons" id="advList"></div>
     <p class="adv-note" id="advNote"></p>
@@ -5796,16 +5842,317 @@ In-band 雜訊 ≈ 20log10(N) + PFD/參考雜訊</div>
 <div class="callout warn"><b>限制</b>：DLL 只能延遲「一個週期以內」，而且延遲線對 PVT 敏感（需要校正或 replica bias）。要倍頻還是得回到 PLL。</div>`
       }
     ]
+  },
+  {
+    id: 'serdesip', tag: '高速連結', min: '40 分鐘 · 5 頁 + 4 個 sub-block', st: 'ready', subWord: '個 sub-block',
+    t: 'SerDes 高速序列連結',
+    s: '一條 lane 從並列到串列、從 0/1 到眼圖：通道損耗、FFE / CTLE / DFE 三種等化、CDR 迴路頻寬的兩難，最後用 1e-12 的眼圖預算把它們兜起來。',
+    pages: [
+      {
+        t: '一條 lane 的組成',
+        body: `
+<p>平行匯流排的瓶頸不是「線不夠快」，而是<b>每一根線都得在同一個時窗裡抵達</b>。速率越高，一個 UI 越窄，skew、clock-to-out、封裝與 PCB 的 flight time 差異很快就把 margin 吃光；再加上 pin 數與層數，成本會爆。SerDes 的答案很直接：<b>把 N 根線收成一對差分線</b>，把時脈藏進資料流，接收端再用本地 PLL 把時序重建出來。</p>
+<div class="fx">TX：並列 N bit → PISO →（PLL 倍頻）→ driver ─┐
+                                                 通道（封裝 / PCB / 連接器）
+RX：並列 N bit ← SIPO ← sampler（DFE）← CTLE ←───┘
+                              ↑
+                        CDR（從資料的轉態取相位）
+一個 UI = 1 / baud rate；NRZ 的 1 UI = 1 bit，PAM4 的 1 UI = 2 bit</div>
+<h2>時脈從哪裡來</h2>
+<ul>
+<li><b>embedded clock</b>（絕大多數高速介面）：接收端只看資料的轉態，用 CDR 把相位「長」回來。好處是不用多拉一根時脈，也不用管時脈與資料的 flight time 匹配。</li>
+<li><b>reference clock</b>：兩端各自有一顆振盪器（或共用一顆），公開規格常見 <b>±100 ppm</b>。兩端的頻率差最後要由 CDR 吸收——這就是「CDR 頻寬不能太低」的第一個理由。</li>
+<li><b>forwarded clock</b>（DDR 那一類）：時脈跟著資料一起送。速度還不快時很划算，到了多 Gb/s 之後 skew 很難校。</li>
+</ul>
+<h2>沒有轉態就沒有時脈</h2>
+<p>CDR 靠轉態更新相位，所以資料不能出現太長的連續相同位元（CID, consecutive identical digits）。8b/10b 保證 run length ≤ 5，代價是 25% 的額外位元；64b/66b 用 scrambler 讓轉態在統計上夠多，額外負擔只有 3%。兩者都順便提供 DC 平衡與 framing（控制字元 / 同步頭），這是「link 能建立」的前提。</p>
+<h2>NRZ 還是 PAM4</h2>
+<table>
+<thead><tr><th></th><th>NRZ（PAM2）</th><th>PAM4</th></tr></thead>
+<tbody>
+<tr><td>每個符元</td><td>1 bit（0 / 1）</td><td>2 bit（4 階）</td></tr>
+<tr><td>同樣 baud 的速率</td><td>1×</td><td>2×</td></tr>
+<tr><td>眼圖</td><td>1 個眼</td><td>3 個眼，每個只有 1/3 的高度</td></tr>
+<tr><td>SNR 需求</td><td>基準</td><td>大約多 9.5 dB → 幾乎一定要 FEC</td></tr>
+<tr><td>常見世代</td><td>10G / 25G / 56G per lane</td><td>53G / 106G / 112G per lane</td></tr>
+</tbody></table>
+<div class="callout"><b>速率世代</b>：OIF 的 CEI 把電介面分成 3.125 / 6 / 10 / 28 / 56 / 112 Gb/s 幾個世代（後面還有 224G 的專案在跑）。遊戲裡用 10 / 25 / 28 / 56 Gb/s，是因為這幾個數字剛好對上「短、中、長通道」的題目。</div>
+<h2>本作涵蓋到哪裡</h2>
+<p>練習區的 SerDes 那關只做「一條 lane 的類比前端」：TX 振幅、FFE、CTLE、DFE、CDR 頻寬，加上每一關固定的資料率與通道損耗。編碼、FEC、equalizer adaption、clock correction 這些數位／協定層的東西沒有進去，但每一個取捨的方向都是真的。</p>`
+      },
+      {
+        t: '通道：dB 是怎麼吃掉眼圖',
+        body: `
+<p>通道損耗的單位是 dB，意思很單純：<b>每 20 dB，振幅就少 10 倍</b>。800 mVpp 經過 30 dB 只剩 25 mVpp——接收端要從這 25 mV 裡分辨 0 與 1，而且這還沒算雜訊、反射與串音。</p>
+<div class="fx">IL(f) ≈ a·√f（skin effect）+ b·f（介質損耗）+ 反射 / 輻射
+真正要記的是 Nyquist 頻率 fN = baud / 2 上的損耗（寫成 dB @ fN）
+例：28 GBd → fN = 14 GHz；56 GBd → fN = 28 GHz</div>
+<h2>為什麼是 Nyquist</h2>
+<p>NRZ 的能量集中在 baud/2 附近（sinc² 的主瓣），所以通道在 fN 衰減多少，幾乎就決定「最高頻那個成分」還剩多少——而眼圖的邊緣正是靠這些高頻成分撐起來的。低頻幾乎不衰減，長連 1 / 長連 0 的電平還是對的，<b>被吃掉的是轉態</b>。這就是為什麼衰減後的波形「邊緣變慢、眼睛變小、還會拖尾巴」。</p>
+<h2>反射：stub、via、連接器</h2>
+<p>阻抗不連續（過孔、連接器、branch stub）會把能量反射回來，運氣不好就在下一個 UI 的正中央到達。教科書例子：一段 320 ps 來回延遲的 stub，會在邊緣上留下一個「階梯」；如果階梯剛好落在取樣點附近，眼圖就直接閉掉。這類問題<b>等化只能補一部分</b>，真正的方法是改 stackup、去掉 stub（back-drill）、把 via 的寄生電容縮小。</p>
+<h2>ISI 與 DDJ</h2>
+<p>通道是低通，所以一個位元的脈衝響應會拖過好幾個 UI。某個位元收到的振幅，取決於它前面幾個位元——這就是 intersymbol interference。ISI 同時造成兩個後果：<b>垂直方向</b>眼高變小、<b>水平方向</b>不同圖樣的交叉點不重合（資料相關抖動 DDJ）。所以眼睛不是被單一機制關掉的，是好幾種機制一起把它關掉的。</p>
+<h2>把它算成一條預算</h2>
+<div class="fx">取樣點眼高 ≈ TX 振幅 − 通道損耗 + 等化增益 −（反射 / 串音 / 雜訊的等效值）
+每一項都要留 margin，因為它們會隨 PVT 與 lane 之間的差異跑</div>
+<table>
+<thead><tr><th>吃 margin 的東西</th><th>在眼圖上長什麼樣</th><th>主要對策</th></tr></thead>
+<tbody>
+<tr><td>通道低通</td><td>邊緣變慢、眼高變小</td><td>FFE / CTLE / DFE</td></tr>
+<tr><td>反射</td><td>邊緣出現階梯、特定圖樣特別差</td><td>改 stackup、back-drill、阻抗匹配</td></tr>
+<tr><td>串音（NEXT / FEXT）</td><td>鄰 lane 轉態時抖一下</td><td>間距、屏蔽、差分對稱</td></tr>
+<tr><td>電源 / 接地雜訊</td><td>整體抖動、有界雜訊</td><td>去耦、PDN 阻抗</td></tr>
+<tr><td>參考時脈抖動</td><td>RJ 直接進 CDR</td><td>好的振盪器、clean-up PLL</td></tr>
+</tbody></table>
+<div class="callout warn"><b>常見誤解</b>：「損耗 30 dB，等化也做 30 dB 就平了」。實務上等化器的增益曲線不會剛好等於通道的衰減曲線（通道是一路往下滑的斜率，等化器只有幾個零點與游標），而且每一分增益都伴隨雜訊或功耗。真正的問題是「<b>在這條通道上，我的等化器能不能在取樣點留下夠開的眼</b>」。</div>`
+      },
+      {
+        t: '三種等化：FFE、CTLE、DFE',
+        body: `
+<p>三種等化器處理的是同一件事（把 ISI 扣掉），但「在哪裡做」與「用什麼代價」完全不同。先用一句話記住：<b>FFE 與 CTLE 是放大訊號（順便放大雜訊），DFE 是扣掉干擾（不放大雜訊）</b>。</p>
+<h2>TX FFE：先加重，再讓通道吃掉</h2>
+<p>發射端是數位 FIR：輸出 = c<sub>−1</sub>·d<sub>n+1</sub> + c<sub>0</sub>·d<sub>n</sub> + c<sub>1</sub>·d<sub>n−1</sub>（常見 3–5 個游標）。效果是「轉態時多打一點、長連 1/0 時少打一點」——等於預先做高通。代價有三個：peak 擺幅被 c<sub>0</sub> 拉低（總擺幅固定時，加重越多、主游標越小）、發射端雜訊一起被加重、對「反射」這種非最小相位的失真幾乎無效。</p>
+<h2>RX CTLE：一個零點、兩個極點</h2>
+<p>CTLE 是連續時間的類比高通，轉移函數大約是 (1 + s/ω<sub>z</sub>) / ((1 + s/ω<sub>p1</sub>)(1 + s/ω<sub>p2</sub>))：在 ω<sub>z</sub> 之後把高頻抬起來，到了 ω<sub>p1</sub>、ω<sub>p2</sub> 又壓回去（避免把更高頻的雜訊全部收進來）。優點是便宜、連續可調、對製程變異不敏感；缺點是<b>抬多少、雜訊與串音就跟著放大多少</b>，實務上通常只用 6–10 dB。</p>
+<h2>DFE：用「已經判過的位元」回推</h2>
+<p>DFE 在判決之後才動作：把前幾顆判定結果 d<sub>n−1</sub>、d<sub>n−2</sub>… 乘上抽頭權重，從輸入減掉它們造成的尾巴。關鍵在於<b>回授的是數位判定值</b>，所以不會把雜訊帶回來（noise-free feedback），也不會有 CTLE 那種「增益越多、雜訊越大」的懲罰。代價是：判錯時會把錯誤傳給下一顆（error propagation）、回授必須在半個 UI 內完成（timing 很緊）、抽頭數通常只有 3–5 顆（只能處理少數 post-cursor）。</p>
+<table>
+<thead><tr><th></th><th>TX FFE</th><th>RX CTLE</th><th>DFE</th></tr></thead>
+<tbody>
+<tr><td>位置</td><td>發射端（數位 FIR）</td><td>接收端（類比濾波）</td><td>接收端（判決後回授）</td></tr>
+<tr><td>處理</td><td>pre / post-cursor 都行</td><td>整體高頻抬升</td><td>只處理 post-cursor</td></tr>
+<tr><td>雜訊</td><td>放大</td><td>放大</td><td>幾乎不放大</td></tr>
+<tr><td>成本</td><td>擺幅、功耗</td><td>很低</td><td>timing、面積、錯誤傳播</td></tr>
+<tr><td>擅長</td><td>短通道、反射不嚴重</td><td>中度損耗、微調</td><td>長通道、大損耗</td></tr>
+</tbody></table>
+<h2>那「等化越多越好」嗎</h2>
+<p>不是。補過頭會出現 overshoot / peaking：等化器把已經夠大的高頻再抬一次，雜訊被放大、交叉點被推歪，BER 反而變差。這就是遊戲裡那條 U 形曲線——<b>等化總量 ≈ 通道損耗</b>才是甜蜜點，剩下的交給 DFE 與 CDR。</p>
+<div class="callout"><b>實務順序</b>：先看通道在 fN 的損耗，決定「FFE 幾 dB + CTLE 幾 dB + DFE 幾顆」的組合；再用 BER 掃描（或 eye scan）確認取樣點還有多少水平 / 垂直 margin；最後才是功耗與面積的取捨。</div>`
+      },
+      {
+        t: 'CDR 與抖動',
+        body: `
+<p>CDR 的工作是「從資料裡生出一個時脈，並且讓它一直跟著資料跑」。它通常長這樣：<b>相位偵測器</b>（bang-bang / Alexander）比較資料與邊緣取樣 → 電荷泵 → 迴路濾波器 → 相位內插器（PI）或微調 VCO。頻率由參考時脈與 PLL 定住，相位由 CDR 追。</p>
+<div class="fx">bang-bang：用 data 與 edge 兩組取樣判斷「時脈超前 / 落後」→ 每次只修一點點（非線性，天生有 ripple）
+迴路頻寬 fBW ≈ 0.1% – 1% × data rate（本作教學用 0.25 × R 當中心值）</div>
+<h2>迴路頻寬的兩難</h2>
+<table>
+<thead><tr><th></th><th>頻寬太低</th><th>頻寬太高</th></tr></thead>
+<tbody>
+<tr><td>低頻抖動 / 漂移</td><td><b>追不上</b>：取樣點偏掉、眼寬被吃掉；ppm 差與 SSC 直接吃到 margin</td><td>追得上，這裡沒問題</td></tr>
+<tr><td>高頻抖動 / 雜訊</td><td>被迴路濾掉（好事）</td><td><b>被放大</b>：jitter peaking、PD 把雜訊收進來</td></tr>
+<tr><td>jitter tolerance</td><td>低頻段很差</td><td>高頻段較好，但整體抖動變大</td></tr>
+<tr><td>典型症狀</td><td>跑一段時間才錯、溫度漂移就錯</td><td>眼圖看起來「毛」、BER 對 pattern 很敏感</td></tr>
+</tbody></table>
+<p>所以 CDR 頻寬不是「越大越好」也不是「越小越乾淨」，而是要<b>對上你的抖動頻譜</b>：SSC（30–33 kHz 的三角波調變）要求頻寬至少幾百 kHz 才追得上；而參考時脈的高頻相位雜訊又要求頻寬不要太大。這就是為什麼真實晶片會做 programmable BW，然後在 lab 裡掃。</p>
+<h2>抖動怎麼分類</h2>
+<ul>
+<li><b>RJ（random jitter）</b>：高斯、無界，用 rms 描述（典型 0.3–1 ps rms）。</li>
+<li><b>DJ（deterministic jitter）</b>：有界，例如 DDJ（ISI 造成）、PJ（週期性，電源 / 時脈耦合）、SJ（正弦）、bounded uncorrelated（串音）。</li>
+<li><b>TJ(BER) = DJ<sub>pp</sub> + 2·Q(BER)·RJ<sub>rms</sub></b>，Q(1e-12) ≈ 7.03、Q(1e-15) ≈ 7.94。</li>
+</ul>
+<p>注意 RJ 的尾巴是無界的：所以「眼圖張開多少」一定得講清楚是「在 BER = 1e-12 之下張開多少」，否則同一張波形可以說成很開、也可以說成很閉。</p>
+<h2>本作的那根旋鈕</h2>
+<p>遊戲把 CDR 頻寬簡化成「抖動放大倍率」：偏離中心值（0.25 × data rate）越遠，等效 RJ 乘上一個 U 形懲罰。太低 → 追不上漂移；太高 → 抖動放大。真實晶片還多了 PI 解析度、PD 非線性、loop filter 洩漏等細節，但「兩邊都會被罰」這個形狀是真的。</p>`
+      },
+      {
+        t: '眼圖、BER 與本作模型',
+        body: `
+<p>眼圖就是把波形以 UI 為週期疊起來：橫軸是相位（0–1 UI），縱軸是電壓。<b>眼睛張開的高度</b>是垂直 margin、<b>張開的寬度</b>是水平 margin；兩者都要扣掉「在目標 BER 下的統計尾巴」才算數。</p>
+<div class="fx">BER = 0.5 · erfc( Q / √2 )      Q = 7.03 → 1e-12 ；Q = 7.94 → 1e-15
+1e-12 有多嚴？25 Gb/s × 1e-12 ≈ 每 40 秒一個錯
+（所以量產常抓 1e-12，再加 FEC 降到 1e-15 以下）</div>
+<h2>bathtub：把取樣相位掃過去</h2>
+<p>固定 BER 門檻、把取樣相位從左掃到右，得到一條 U 形的 BER 曲線（bathtub）。浴缸底部在 1e-12 那一條的寬度，就是「還能取樣」的相位範圍，也就是真正的水平 margin。眼寬與 TJ 是同一件事的兩種說法：<b>TJ(BER) = UI − 眼寬(BER)</b>。</p>
+<h2>本作的模型（簡化，但方向是真的）</h2>
+<div class="fx">E = FFE + CTLE + 2 × DFE 抽頭數（dB）        殘餘 Rl = 通道損耗 − E
+取樣振幅 Aeq = A · 10^(−max(0, Rl)/20)
+等效誤差 u = √( u_ISI² + u_等化雜訊² + u_過等化² + u_串音² + u_接收雜訊² )
+Q = 1 / u ，BER = 0.5 · erfc(Q/√2) ，眼高 = Aeq · (1 − 5u)
+抖動放大 P = 0.55 · (bw0/bw) + 0.45 · (bw/bw0)² ，bw0 = 0.25 × R
+σRJ = 0.3 ps × (1 + 0.03 · (FFE+CTLE)) × P ，眼寬 = 1 − DDJ − 14σRJ / UI
+功耗 ≈ 0.9 · (A/100) · (R/10) + 2 · (FFE+CTLE) + 5 · 抽頭數   [mW]</div>
+<p>這些常數（0.018、0.012、5、14、0.3 ps…）是為了讓四個難度各自有甜蜜點而調的，<b>不要當成某一顆晶片的規格</b>；但每一個趨勢都對得上真實設計：損耗越大越難、FFE / CTLE 會放大雜訊、DFE 不會、CDR 頻寬兩邊都會罰、功耗隨振幅 / 速率 / 抽頭上升。</p>
+<h2>玩這關的順序</h2>
+<ol>
+<li>先看通道損耗 L，把 FFE + CTLE + 2 × 抽頭調到接近 L（不要一次加到底）。</li>
+<li>看 BER：還沒過就是 ISI 或雜訊，訊息會告訴你哪一個是主因。</li>
+<li>BER 過了再管眼高、眼寬（CDR 頻寬與殘餘 ISI）。</li>
+<li>最後看功耗：振幅與抽頭是最貴的兩項。</li>
+</ol>
+<div class="callout"><b>想再深入</b>：示波器 / 誤碼儀的量測方法與 IEEE 802.3、OIF CEI 的公開文件都有 eye mask、jitter tolerance 的定義與測試程序；本作的數學只是把它們濃縮成幾條可以拉的滑桿。</div>
+<h2>四個 sub-block 的電路教學</h2>
+<p class="lab-hint">↓ 一條 lane 其實只有四塊類比電路：TX 的 FFE 驅動、RX 的 CTLE、DFE 的加總節點與 slicer、CDR 的相位迴路。每一張卡都有實際的電晶體級電路圖（不計分）。</p>
+<div class="lessons" id="advSubList">
+  <button class="lesson" type="button" data-sub="txffe"><span class="ln">SerDes · sub-block 01</span><span class="lt">TX 驅動與 FFE</span><span class="ls">三對差動電晶體共用負載，tail 電流按 c₋₁ / c₀ / c₁ 加權；加權就是預加重。</span><span class="lm"><span>CML · 3 tap · 10–56 Gb/s</span><span class="go2">閱讀 ▸</span></span></button>
+  <button class="lesson" type="button" data-sub="ctle"><span class="ln">SerDes · sub-block 02</span><span class="lt">RX CTLE（源極退化）</span><span class="ls">Rs ∥ Cs 放在差動對的源極之間：低頻退化、高頻短路，就長出一個零點。</span><span class="lm"><span>0–12 dB peaking</span><span class="go2">閱讀 ▸</span></span></button>
+  <button class="lesson" type="button" data-sub="dfe"><span class="ln">SerDes · sub-block 03</span><span class="lt">DFE 與 slicer</span><span class="ls">加總節點先扣掉前幾顆位元的尾巴，再做判決；回授的是數位值，所以不放大雜訊。</span><span class="lm"><span>3–5 tap · 半 UI 迴路</span><span class="go2">閱讀 ▸</span></span></button>
+  <button class="lesson" type="button" data-sub="cdr"><span class="ln">SerDes · sub-block 04</span><span class="lt">CDR：PD、CP、LF、PI</span><span class="ls">資料與邊緣兩組取樣判斷超前／落後，CP 與 loop filter 積分成控制電壓，PI 再把相位轉回來。</span><span class="lm"><span>bang-bang · 0.1–1% × R</span><span class="go2">閱讀 ▸</span></span></button>
+</div>
+<div class="lab-actions" style="margin-top:14px"><button class="cta" type="button" data-lab-open="serdes">開始練習 SerDes ▸</button></div>`
+      },
+    ],
+    subs: [
+      {
+        id: 'txffe', c: 'TX FFE 驅動', t: 'TX 驅動與 FFE（CML 3-tap）', s: '三對差動電晶體共用同一組負載，tail 電流按 c₋₁ / c₀ / c₁ 加權：輸出就是三個游標的加權和，這就是 pre-emphasis 的全部。',
+        body: `
+<p>TX 的輸出級最常用 <b>CML（current-mode logic）</b>：一對差動電晶體把 tail 電流在負載電阻上轉成電壓，單端擺幅大約是 I<sub>tail</sub>·R<sub>L</sub>。FFE 並沒有多一顆濾波器——它只是<b>再多並聯幾對</b>，每一對的 tail 電流被係數 c 加權，閘極分別接到 d[n+1]、d[n]、d[n−1]（由 PISO 的移位暫存器延遲出來）。</p>
+<figure class="fig">
+<!-- FIG:serdes_ffe -->
+<svg data-sd="1" role="img" aria-label="TX 的 CML 三抽頭 FFE：三對差動電晶體共用負載電阻 RL 與 OUTP / OUTN，每一對的 tail 電流分別被 c-1、c0、c1 加權，閘極接 PISO 延遲出來的 d[n+1]、d[n]、d[n-1]（/d 為反相輸入）" style="color:var(--ink);max-width:520px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" height="473.12pt" width="393.68000000000006pt" viewBox="8.0 -26.119999999999997 393.68000000000006 473.12"><circle cx="201.6" cy="185.4" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="279" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="372.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 14.4,-0.0 L 201.6,-0 L 388.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,-0.0 L 21.6,9 L 30.6,12 L 12.6,18 L 30.6,24 L 12.6,30 L 30.6,36 L 12.6,42 L 21.6,45 L 21.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-0.0 L 381.6,9 L 390.6,12 L 372.6,18 L 390.6,24 L 372.6,30 L 390.6,36 L 372.6,42 L 381.6,45 L 381.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,54.0 L 21.6,176.4 L 21.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,54.0 L 381.6,176.4 L 381.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,165.6 L 122.4,150.6 L 98.4,150.6 L 98.4,126.6 L 122.4,126.6 L 122.4,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 92.39999999999999,150.60000000000002 L 92.4,126.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 73.19999999999999,138.6 L 92.4,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,111.60000000000001 L 280.8,126.6 L 304.8,126.6 L 304.8,150.6 L 280.8,150.6 L 280.8,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,126.6 L 310.8,150.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,138.6 L 330,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,111.60000000000001 L 72,111.6 L 21.6,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,111.60000000000001 L 331.2,111.6 L 381.6,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,165.6 L 201.6,165.6 L 280.8,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,165.6 L 201.6,167.4 L 201.6,167.4 M 201.6,203.4 L 201.6,203.4 L 201.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,176.39999999999998 L 201.6,185.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6 192.4 L 198.9 185.4 L 204.3 185.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 201.6,205.2 L 201.6,206.28 L 201.6,207.36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,207.35999999999996 L 201.6,221.76 L 192.6,221.76 L 210.6,221.76 M 195.3,226.08 L 207.9,226.08 M 199.8,230.4 L 203.4,230.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,259.2 L 122.4,244.2 L 98.4,244.2 L 98.4,220.2 L 122.4,220.2 L 122.4,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 92.39999999999999,244.2 L 92.4,220.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 73.19999999999999,232.20000000000002 L 92.4,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,205.20000000000002 L 280.8,220.2 L 304.8,220.2 L 304.8,244.2 L 280.8,244.2 L 280.8,259.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,220.20000000000002 L 310.8,244.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,232.20000000000002 L 330,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,205.20000000000002 L 72,205.2 L 21.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,205.20000000000002 L 331.2,205.2 L 381.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,259.2 L 201.6,259.2 L 280.8,259.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,259.2 L 201.6,261 L 201.6,261 M 201.6,297 L 201.6,297 L 201.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,270.0 L 201.6,279" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6 286 L 198.9 279 L 204.3 279 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 201.6,298.8 L 201.6,299.88 L 201.6,300.96" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,300.96000000000004 L 201.6,315.36 L 192.6,315.36 L 210.6,315.36 M 195.3,319.68 L 207.9,319.68 M 199.8,324 L 203.4,324" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,352.8 L 122.4,337.8 L 98.4,337.8 L 98.4,313.8 L 122.4,313.8 L 122.4,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 92.39999999999999,337.80000000000007 L 92.4,313.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 73.19999999999999,325.8 L 92.4,325.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,298.8 L 280.8,313.8 L 304.8,313.8 L 304.8,337.8 L 280.8,337.8 L 280.8,352.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,313.8 L 310.8,337.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,325.8 L 330,325.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,298.8 L 72,298.8 L 21.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,298.8 L 331.2,298.8 L 381.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,352.8 L 201.6,352.8 L 280.8,352.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,352.8 L 201.6,354.6 L 201.6,354.6 M 201.6,390.6 L 201.6,390.6 L 201.6,392.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,363.6 L 201.6,372.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6 379.6 L 198.9 372.6 L 204.3 372.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 201.6,392.40000000000003 L 201.6,393.48 L 201.6,394.56" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,394.56000000000006 L 201.6,408.96 L 192.6,408.96 L 210.6,408.96 M 195.3,413.28 L 207.9,413.28 M 199.8,417.6 L 203.4,417.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="73.08" y="132.20000000000002" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="73.08" dy="10">d[n+1]</tspan></text><text x="337.32" y="132.20000000000002" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="337.32" dy="10">/d[n+1]</tspan></text><text x="236.87999999999997" y="179.99999999999997" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="236.87999999999997" dy="9">c₋₁·I</tspan></text><text x="73.08" y="225.79999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="73.08" dy="10">d[n]</tspan></text><text x="337.32" y="225.79999999999998" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="337.32" dy="10">/d[n]</tspan></text><text x="236.87999999999997" y="273.59999999999997" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="236.87999999999997" dy="9">c₀·I</tspan></text><text x="73.08" y="319.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="73.08" dy="10">d[n−1]</tspan></text><text x="337.32" y="319.40000000000003" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="337.32" dy="10">/d[n−1]</tspan></text><text x="236.87999999999997" y="367.20000000000005" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="236.87999999999997" dy="9">c₁·I</tspan></text><text x="387.0" y="-21.519999999999996" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="387.0" dy="10">VDD</tspan></text><text x="30.96" y="59.84" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="30.96" dy="10">OUTP</tspan></text><text x="379.43999999999994" y="59.84" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="379.43999999999994" dy="10">OUTN</tspan></text><text x="45.0" y="25.28" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="45.0" dy="10">RL</tspan></text><text x="365.4" y="25.28" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="365.4" dy="10">RL</tspan></text><text x="212.39999999999998" y="427.40000000000003" dominant-baseline="central" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="212.39999999999998" dy="10">VOUT ∝ c₋₁·d[n+1] + c₀·d[n] + c₁·d[n−1]</tspan></text><circle cx="21.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="381.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="21.6" cy="111.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="381.6" cy="111.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="21.6" cy="205.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="381.6" cy="205.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="259.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="352.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+<!-- /FIG:serdes_ffe -->
+<figcaption>三個抽頭共用同一組 OUTP / OUTN：每一對的 tail 電流被 c 加權（圖上的 c<sub>₋₁</sub>·I / c<sub>₀</sub>·I / c<sub>₁</sub>·I 就是三顆可程式電流源），所以輸出是三個游標的<b>加權和</b>（右半邊的 /d 讀作 d 的反相，差動對的兩邊永遠推相反方向）。轉態時三對同時有貢獻、長連 1 時只有 c<sub>₀</sub> 那一對在出力——這就是預加重。注意 c<sub>₀</sub> 被拉低以後主游標也變小：總擺幅固定的前提下，加重是「借擺幅來換邊緣」。</figcaption>
+</figure>
+<div class="fx">單端擺幅 ≈ I·RL　（差動是兩倍）
+VOUT ∝ c₋₁·d[n+1] + c₀·d[n] + c₁·d[n−1]
+常見 3-tap 權重（de-emphasis 約 3.5 dB）：c₋₁ : c₀ : c₁ ≈ 0.25 : 0.58 : 0.17（總和 = 1 才不會浪費擺幅）
+pre-cursor（c₋₁）要先做：它需要「未來的位元」，所以 PISO 得多存一級</div>
+<h2>為什麼不乾脆把振幅開大</h2>
+<p>因為通道的高頻損失是「比例」而不是「絕對值」：振幅開大，眼高當然跟著大，但低頻那一段也一起變大，等到接收端被推進非線性區（或超過 RX 的輸入範圍）就得不償失。FFE 的價值是<b>只把高頻那一份補回來</b>，讓頻譜變平。代價則很直接：主游標變小、TX 雜訊一起被加重、多幾對 tail 電流（本作把 FFE 算成 2 mW/dB）。</p>
+<table>
+<thead><tr><th></th><th>只用主游標（c₀ = 1）</th><th>加重（c₀ 被拉低）</th></tr></thead>
+<tbody>
+<tr><td>低頻振幅</td><td>最大</td><td>變小</td></tr>
+<tr><td>轉態邊緣</td><td>被通道吃掉</td><td>被抬起來</td></tr>
+<tr><td>TX 雜訊</td><td>基準</td><td>被加重放大</td></tr>
+<tr><td>功耗</td><td>最低</td><td>多幾對 tail 電流</td></tr>
+</tbody></table>
+<div class="callout"><b>對回遊戲</b>：「TX FFE（pre-emphasis）」那根滑桿就是 c₁ 的量（換算成 dB）。拉大 → 殘餘 ISI 變小，但等化雜訊上升、功耗每 dB 多 2 mW；拉到超過通道損耗就開始 overshoot。</div>
+` },
+      {
+        id: 'ctle', c: 'RX CTLE', t: 'RX CTLE：源極退化對', s: '在差動對的源極之間放 Rs ∥ Cs：低頻退化把 Gm 壓小、高頻 Cs 短路把 Gm 還原，一顆電容就長出一個零點。',
+        body: `
+<p>CTLE 的電路樸素到有點意外：它就是一個<b>源極退化</b>的差動對，只是退化網路換成 Rs 並聯 Cs。低頻時 Cs 開路，退化電阻讓 Gm 掉到 gm/(1 + gm·Rs/2)（差動的 2 是半顆 Rs 的分壓）；頻率升高、Cs 慢慢短路，退化消失、Gm 回到 gm。轉折點就是零點 <b>ω<sub>z</sub> = 1/(Rs·Cs)</b>，高頻與低頻的比值（peaking）≈ 1 + gm·Rs/2。</p>
+<figure class="fig">
+<!-- FIG:serdes_ctle -->
+<svg data-sd="1" role="img" aria-label="RX 的 CTLE：源極退化的差動對，兩顆輸入電晶體的源極之間是兩顆 Rs/2 串成 Rs，Cs 並在整顆 Rs 兩端，中點接 tail 電流源，負載為 Rd" style="color:var(--ink);max-width:470px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" height="276.41999999999996pt" width="355.88000000000005pt" viewBox="9.8 -26.119999999999997 355.88000000000005 276.41999999999996"><circle cx="180" cy="181.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 14.4,-0.0 L 183.6,-0 L 352.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,-0.0 L 57.6,9 L 66.6,12 L 48.6,18 L 66.6,24 L 48.6,30 L 66.6,36 L 48.6,42 L 57.6,45 L 57.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 302.4,9 L 311.4,12 L 293.4,18 L 311.4,24 L 293.4,30 L 311.4,36 L 293.4,42 L 302.4,45 L 302.4,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,136.79999999999998 L 93.6,121.8 L 69.6,121.8 L 69.6,97.8 L 93.6,97.8 L 93.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 63.60000000000001,121.79999999999998 L 63.6,97.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 44.400000000000006,109.8 L 63.6,109.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 266.40000000000003,82.8 L 266.4,97.8 L 290.4,97.8 L 290.4,121.8 L 266.4,121.8 L 266.4,136.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 296.40000000000003,97.79999999999998 L 296.4,121.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 296.40000000000003,109.8 L 315.6,109.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,54.0 L 57.6,68.4 L 57.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,82.8 L 75.6,82.8 L 93.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,54.0 L 302.4,68.4 L 302.4,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,82.8 L 284.4,82.8 L 266.4,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,136.79999999999998 L 93.6,149.4 L 93.6,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 266.40000000000003,136.79999999999998 L 266.4,149.4 L 266.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,162.0 L 108,162 L 122.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,162.0 L 129.6,162 L 132.6,153 L 138.6,171 L 144.6,153 L 150.6,171 L 156.6,153 L 162.6,171 L 165.6,162 L 172.8,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 172.79999999999998,162.0 L 176.4,162 L 180,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,162.0 L 183.6,162 L 187.2,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,162.0 L 194.4,162 L 197.4,153 L 203.4,171 L 209.4,153 L 215.4,171 L 221.4,153 L 227.4,171 L 230.4,162 L 237.6,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,162.0 L 252,162 L 266.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,162.0 L 108,146.16 L 108,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,130.32 L 135,130.32 L 162,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 162.0,130.32 L 176.76,130.32 M 176.76,121.32 L 176.76,139.32 M 183.24,121.32 L 183.24,139.32 M 183.24,130.32 L 198,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 198.0,130.32 L 225,130.32 L 252,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,130.32 L 252,146.16 L 252,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,162.0 L 180,163.8 L 180,163.8 M 180,199.8 L 180,199.8 L 180,201.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,172.79999999999998 L 180,181.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180 188.8 L 177.3 181.8 L 182.7 181.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 180.0,201.6 L 180,202.68 L 180,203.76" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,203.75999999999996 L 180,218.16 L 171,218.16 L 189,218.16 M 173.7,222.48 L 186.3,222.48 M 178.2,226.8 L 181.8,226.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.2" y="135.72000000000003" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="151.2" dy="9">Rs/2</tspan></text><text x="216.0" y="135.72000000000003" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="216.0" dy="9">Rs/2</tspan></text><text x="183.6" y="104.12000000000002" dominant-baseline="central" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="183.6" dy="10">Cs</tspan></text><text x="215.27999999999997" y="176.39999999999998" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="215.27999999999997" dy="9">Itail</tspan></text><text x="351.0" y="-21.519999999999996" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="351.0" dy="10">VDD</tspan></text><text x="66.96000000000001" y="59.84" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="66.96000000000001" dy="10">OUTP</tspan></text><text x="300.24" y="59.84" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="300.24" dy="10">OUTN</tspan></text><text x="81.00000000000001" y="25.28" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="81.00000000000001" dy="10">Rd</tspan></text><text x="286.2" y="25.28" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="286.2" dy="10">Rd</tspan></text><text x="44.28" y="103.39999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="44.28" dy="10">VIN+</tspan></text><text x="322.91999999999996" y="103.39999999999999" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="322.91999999999996" dy="10">VIN−</tspan></text><text x="183.6" y="232.2" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="183.6" dy="9">ωz = 1/(Rs·Cs)　峰值 ≈ 1 + gm·Rs/2（DC 增益被壓低）</tspan></text><circle cx="57.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="180" cy="162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+<!-- /FIG:serdes_ctle -->
+<figcaption>左半的 Rs/2 與右半的 Rs/2 串起來才是完整的 Rs，中點接 tail 電流源（DC 電流總要有路走）；Cs 並在兩端之間，高頻時把整顆 Rs 短路掉。所以這顆電容同時決定「零點位置」與「高頻增益」——也就是頻譜上那個抬升。</figcaption>
+</figure>
+<div class="fx">H(s) ≈ gm·Rd · (1 + s/ωz) / [(1 + s/ωp1)(1 + s/ωp2)]
+ωz = 1/(Rs·Cs)　ωp1 ≈ 1/(Rd·CL)　ωp2 ≈ gm/Cgd（輸出節點）
+DC 增益 = gm·Rd/(1 + gm·Rs/2)　高頻增益 = gm·Rd
+peaking（dB）= 20·log10(1 + gm·Rs/2)</div>
+<p>真實的 CTLE 還會在負載並一顆電感（shunt peaking）或加一級 source follower 做緩衝，把 ω<sub>p1</sub> 推遠一點，免得零點抬起來的高頻馬上又被輸出極點壓回去。但「一個零點 + 兩個極點」這個形狀是固定的。</p>
+<h2>代價：它兩邊都放大</h2>
+<table>
+<thead><tr><th>調整</th><th>得到</th><th>付出</th></tr></thead>
+<tbody>
+<tr><td>Rs 變大（peaking ↑）</td><td>高頻抬得更高、眼開</td><td>DC 增益下降；訊號與雜訊一起被抬</td></tr>
+<tr><td>Cs 變大（ωz 往低頻）</td><td>抬升從更低頻就開始</td><td>把更多低頻雜訊收進來</td></tr>
+<tr><td>Rd 變大</td><td>整體增益上升</td><td>輸出極點往下跑、頻寬變差</td></tr>
+</tbody></table>
+<div class="callout"><b>對回遊戲</b>：「RX CTLE peaking」滑桿就是 peaking dB。因為它同時放大訊號與雜訊（u<sub>eq</sub> = 0.012·(10<sup>(FFE+CTLE)/20</sup> − 1)），所以先用它把殘餘 ISI 壓到跟通道同一個量級，剩下的交給 DFE——DFE 的回授不放大雜訊。</div>
+` },
+      {
+        id: 'dfe', c: 'DFE + slicer', t: 'DFE 與 slicer：無雜訊回授', s: '加總節點先扣掉前幾顆位元的尾巴再判決；回授的是已經判過的數位值，所以不會把雜訊帶回來。',
+        body: `
+<p>DFE 只處理 <b>post-cursor</b>：訊號先進加總節點，把前面幾顆位元造成的尾巴（h<sub>1</sub>·d[n−1] + h<sub>2</sub>·d[n−2] + …）用電流 DAC 扣掉，再送進 slicer 判 0 / 1。關鍵是<b>回授的是已經判過的數位值</b>，所以這條路徑上沒有類比雜訊被放大器放大（noise-free feedback）——這也是長通道最後一段 margin 幾乎都靠它的原因。</p>
+<figure class="fig">
+<svg viewBox="0 0 470 200" role="img" aria-label="DFE 方塊與電路：CTLE 輸出進加總節點扣掉前幾顆位元的尾巴，再經 slicer 判決與 D 正反器輸出，判決值經延遲與電流 DAC 回授到加總節點">
+  <rect class="box" x="8" y="52" width="56" height="36" rx="4"/><text class="lbl" x="36" y="74" text-anchor="middle">CTLE</text>
+  <path class="thin" d="M64 70 H94"/><polygon class="arrow" points="102,70 94,66.5 94,73.5"/>
+  <circle class="w" cx="114" cy="70" r="12" fill="none"/><text class="val" x="114" y="75" text-anchor="middle">Σ</text>
+  <text class="lbl" x="114" y="44" text-anchor="middle">加總節點</text>
+  <path class="thin" d="M126 70 H146"/><polygon class="arrow" points="154,70 146,66.5 146,73.5"/>
+  <polygon class="w" points="154,50 154,90 188,70"/><text class="lbl" x="171" y="102" text-anchor="middle">slicer</text>
+  <path class="thin" d="M188 70 H210"/><polygon class="arrow" points="218,70 210,66.5 210,73.5"/>
+  <rect class="box" x="218" y="48" width="64" height="44" rx="4"/>
+  <text class="lbl" x="226" y="68">D</text><text class="lbl" x="270" y="68">Q</text><text class="lbl" x="250" y="84" text-anchor="middle">FF</text>
+  <path class="thin" d="M282 70 H358"/><polygon class="arrow" points="366,70 358,66.5 358,73.5"/>
+  <text class="val" x="372" y="74">d[n]</text>
+  <circle class="dot" cx="330" cy="70" r="2.6"/>
+  <path class="thin" d="M330 70 V150 H292"/>
+  <rect class="box" x="240" y="132" width="52" height="36" rx="4"/><text class="val" x="266" y="155" text-anchor="middle">z⁻¹</text>
+  <path class="thin" d="M240 150 H220"/>
+  <rect class="box" x="150" y="132" width="70" height="36" rx="4"/><text class="val" x="185" y="155" text-anchor="middle">h·DAC</text>
+  <path class="thin" d="M150 150 H114 V84"/><polygon class="arrow" points="114,84 110.5,92 117.5,92"/>
+  <text class="val" x="102" y="104" text-anchor="middle">−</text>
+  <path class="thin" d="M250 92 V118"/><text class="lbl" x="256" y="124">CLK（CDR）</text>
+  <text class="lbl" x="120" y="188">回授＝已判過的位元：不放大雜訊</text>
+</svg>
+<figcaption>加總節點是電流相加：CTLE / VGA 的訊號電流 −（h<sub>1</sub>d[n−1] + h<sub>2</sub>d[n−2] + …）的 DAC 電流，再進 slicer。slicer 之後就是純數位：延遲一顆、乘上抽頭權重、變成回授電流。56 Gb/s 之後常把第一顆抽頭做成 speculative（同時判「有扣」與「沒扣」兩種版本再選），因為整個迴路只有半個 UI。</figcaption>
+</figure>
+<div class="fx">y[n] = x[n] − Σ hk · d[n−k]　（k = 1…N，N 通常 3–5 顆）
+判決：d[n] = sign(y[n])　→ 再延遲一顆就變成下一顆的回授
+誤差傳播：d[n] 判錯一次，會讓 d[n+1] 的加總也錯 → 錯兩顆（BER 的「成對錯誤」）
+迴路時間：d[n] 必須在 d[n+1] 取樣前算完 → 只剩半個 UI</div>
+<p>這也解釋了 DFE 的兩個硬限制：<b>抽頭數</b>（每多一顆就多一級延遲與 DAC，面積與功耗都上升）與<b>迴路延遲</b>。前者讓它只能處理最近的幾個 post-cursor，後者逼著 56G / 112G 的設計把第一顆抽頭「展開」（speculative / loop-unrolled）——同一時間並行判兩個版本，等上一顆位元出來再選，把回授從迴路裡拿掉。</p>
+<table>
+<thead><tr><th></th><th>CTLE / FFE</th><th>DFE</th></tr></thead>
+<tbody>
+<tr><td>補償頻段</td><td>整體（連續高通）</td><td>只有離散的 post-cursor 游標</td></tr>
+<tr><td>雜訊</td><td>一起放大</td><td>不放大（回授是數位值）</td></tr>
+<tr><td>對反射</td><td>部分有效</td><td>幾乎無效（非最小相位）</td></tr>
+<tr><td>風險</td><td>overshoot、jitter peaking</td><td>錯誤傳播、半 UI 迴路極限</td></tr>
+</tbody></table>
+<div class="callout"><b>對回遊戲</b>：「DFE 抽頭」那根滑桿每顆大約換回 2 dB（E = FFE + CTLE + 2·抽頭數），而且<b>不會</b>增加等化雜訊；代價是 u<sub>xt</sub> 隨抽頭數上升（抽頭加總的雜訊與串音）與 5 mW/顆的功耗。長通道（26–30 dB）幾乎都是「CTLE 打底 + DFE 收尾」。</div>
+` },
+      {
+        id: 'cdr', c: 'CDR（PD/CP/PI）', t: 'CDR：PD、CP、loop filter 與 PI', s: 'bang-bang PD 判斷超前／落後，CP 與 loop filter 積分成控制電壓，相位內插器再把時脈相位轉回來。',
+        body: `
+<p>CDR 不是「把時脈從資料裡濾出來」這麼玄，它就是一條 PLL 的變形：<b>bang-bang PD</b>（Alexander）用「資料取樣」與「邊緣取樣」兩組結果判斷時脈超前還是落後 → <b>charge pump</b> 把 UP / DN 變成電流 → <b>loop filter</b> 積分成控制電壓 → <b>相位內插器（PI）</b>在多相時脈之間內插，把相位轉回取樣器。頻率由參考時脈（±100 ppm）定住，相位由這條迴路追。</p>
+<figure class="fig">
+<svg viewBox="0 0 480 240" role="img" aria-label="CDR 迴路：資料與邊緣兩組取樣進 bang-bang 相位偵測器，經 charge pump 與 Rz/Cz loop filter 產生控制電壓，驅動相位內插器，多相時脈由 PLL 提供">
+  <text class="lbl" x="10" y="60">DIN</text>
+  <path class="thin" d="M34 56 H60"/><polygon class="arrow" points="68,56 60,52.5 60,59.5"/>
+  <circle class="dot" cx="46" cy="56" r="2.4"/>
+  <path class="thin" d="M46 56 V121 H60"/><polygon class="arrow" points="68,121 60,117.5 60,124.5"/>
+  <rect class="box" x="68" y="36" width="62" height="42" rx="4"/><text class="lbl" x="99" y="54" text-anchor="middle">D-FF</text><text class="lbl" x="99" y="69" text-anchor="middle">data</text>
+  <rect class="box" x="68" y="100" width="62" height="42" rx="4"/><text class="lbl" x="99" y="118" text-anchor="middle">D-FF</text><text class="lbl" x="99" y="133" text-anchor="middle">edge</text>
+  <path class="thin" d="M130 57 H142"/><polygon class="arrow" points="150,57 142,53.5 142,60.5"/>
+  <path class="thin" d="M130 121 H142"/><polygon class="arrow" points="150,121 142,117.5 142,124.5"/>
+  <rect class="box" x="150" y="52" width="76" height="80" rx="4"/><text class="lbl" x="188" y="82" text-anchor="middle">bang-bang</text><text class="val" x="188" y="100" text-anchor="middle">PD</text>
+  <path class="thin" d="M226 70 H254"/><polygon class="arrow" points="262,70 254,66.5 254,73.5"/>
+  <path class="thin" d="M226 112 H254"/><polygon class="arrow" points="262,112 254,108.5 254,115.5"/>
+  <text class="lbl" x="240" y="64" text-anchor="middle">UP</text><text class="lbl" x="240" y="126" text-anchor="middle">DN</text>
+  <rect class="box" x="262" y="50" width="56" height="84" rx="4"/><text class="val" x="290" y="86" text-anchor="middle">CP</text><text class="lbl" x="290" y="106" text-anchor="middle">↑ / ↓</text>
+  <path class="thin" d="M318 90 H332"/>
+  <path class="thin" d="M332 90 H346 M372 90 H414"/>
+  <rect class="box" x="346" y="84" width="26" height="12"/><text class="lbl" x="359" y="80" text-anchor="middle">Rz</text>
+  <circle class="dot" cx="384" cy="90" r="2.4"/><circle class="dot" cx="414" cy="90" r="2.4"/><circle class="dot" cx="399" cy="90" r="2.4"/>
+  <path class="thin" d="M384 90 V104 M374 104 H394 M374 110 H394 M384 110 V120 M374 120 H394 M379 125 H389"/>
+  <text class="lbl" x="370" y="108" text-anchor="end">Cz</text>
+  <path class="thin" d="M414 90 V104 M404 104 H424 M404 110 H424 M414 110 V120 M404 120 H424 M409 125 H419"/>
+  <text class="lbl" x="428" y="108">Cp</text>
+  <text class="val" x="414" y="80" text-anchor="middle">Vctrl</text>
+  <path class="thin" d="M399 90 V168 H205 V176"/><polygon class="arrow" points="205,176 201.5,168 208.5,168"/>
+  <rect class="box" x="160" y="176" width="90" height="46" rx="4"/><text class="val" x="205" y="197" text-anchor="middle">PI</text><text class="lbl" x="205" y="213" text-anchor="middle">相位內插</text>
+  <path class="thin" d="M310 199 H258"/><polygon class="arrow" points="250,199 258,195.5 258,202.5"/>
+  <rect class="box" x="310" y="176" width="120" height="46" rx="4"/><text class="val" x="370" y="197" text-anchor="middle">PLL</text><text class="lbl" x="370" y="213" text-anchor="middle">0° / 90° / 180°</text>
+  <path class="thin" d="M160 186 H136 V20 H91 V36"/><polygon class="arrow" points="91,36 87.5,28 94.5,28"/>
+  <path class="thin" d="M160 210 H120 V160 H91 V142"/><polygon class="arrow" points="91,142 87.5,150 94.5,150"/>
+  <text class="lbl" x="100" y="15">CLK 0°</text><text class="lbl" x="140" y="152">CLK 90°</text>
+</svg>
+<figcaption>上半是訊號路徑（兩組取樣 → PD → CP → LF → Vctrl），下半是相位產生（PLL 給多相時脈、PI 依 Vctrl 內插）。loop filter 的 Rz / Cz 決定迴路零點與頻寬：Cz 大 → 頻寬低、追得慢；Rz 大 → 阻尼大、穩定但反應鈍。圖中的 Cp 是抑制 Vctrl 上高頻突波的小電容。</figcaption>
+</figure>
+<div class="fx">bang-bang PD 是非線性的：每次只修「一點點」，鎖定後會一直在兩邊來回（天生有 ripple）
+迴路頻寬 fBW ≈ 0.1 % – 1 % × data rate（本作中心值 0.25 × R）
+太低：追不上 ppm 差與 SSC（30–33 kHz）→ 取樣點漂掉
+太高：把 PD / 參考時脈的高頻雜訊收進來 → jitter peaking、眼圖變毛</div>
+<h2>PI 為什麼是標配</h2>
+<p>VCO 直接調頻率會讓 jitter 隨頻寬上升，所以高速 RX 幾乎都改成「VCO 固定在參考頻率、相位用 PI 混」：PI 拿兩相鄰相位的時脈（例如 0° 與 45°）做電流加權相加，就能得到中間任意相位。好處是<b>相位解析度</b>可以做到幾 ps 以下，而且切相位不會擾動振盪器；缺點是 PI 的線性度與相位雜訊會直接進到取樣時脈裡（INL 大 → 週期性抖動）。</p>
+<table>
+<thead><tr><th>抖動來源</th><th>CDR 追得上嗎</th><th>後果</th></tr></thead>
+<tbody>
+<tr><td>ppm 差、SSC（低頻）</td><td>要追得上（頻寬不能太低）</td><td>追不上 → 取樣點慢慢漂走</td></tr>
+<tr><td>參考時脈相位雜訊（高頻）</td><td>不該追（頻寬不能太高）</td><td>追上去 → 抖動被放大</td></tr>
+<tr><td>資料本身的 DJ / ISI</td><td>不該追（那是等化的工作）</td><td>追上去 → 把 DDJ 變成時脈抖動</td></tr>
+</tbody></table>
+<div class="callout"><b>對回遊戲</b>：「CDR 迴路頻寬」那根滑桿不是「越大越好」：本作用 P = 0.55·(bw₀/bw) + 0.45·(bw/bw₀)² 描述兩邊都會被罰（bw₀ = 0.25 × data rate）。太低 → 追不上漂移、眼寬被吃掉；太高 → σ<sub>RJ</sub> 被放大 14 倍進眼寬預算。</div>
+` }
+    ]
   }
 ];
-/* ---------- 進階練習區：5 個實驗 × 4 種難度 ---------- */
+/* ---------- 進階練習區：6 個實驗 × 4 種難度 ---------- */
 const ADL = {};
 const ADL_DIFF = ['入門', '初級', '中級', '困難'];
 /* 習題通關紀錄（存在 prog.adl，跟著 localStorage 走） */
 function adlCleared(id, d) { const a = prog.adl && prog.adl[id]; return !!(a && a[d]); }
 function adlDone(id) { let n = 0; for (let i = 0; i < ADL_DIFF.length; i++) if (adlCleared(id, i)) n++; return n; }
 function adlDoneTotal() { return ADV_LABS.reduce((s, a) => s + adlDone(a.lab), 0); }
-const ADL_MAX = ADL_DIFF.length * 5;
+const adlMax = () => ADL_DIFF.length * ADV_LABS.length;
 function adlMark(id, d) {
   if (adlCleared(id, d)) return false;
   prog.adl = prog.adl || {};
@@ -6433,13 +6780,205 @@ ${adlSeg('cp', d)}
   paint();
 }
 
-const ADV_LAB_FN = { ldo: adlLdo, bgr: adlBgr, sar: adlSar, pll: adlPll, cp: adlCp };
+/* --- SerDes 高速連結（眼圖 / 等化 / CDR） --- */
+/* Q 函數：BER = 0.5·erfc(Q/√2)；用連分數算，深到 1e-300 也不失真 */
+function berQ(x) {
+  if (!(x > 0)) return 0.5;
+  if (x > 38) return 0;
+  const phi = Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+  let cf = 0;
+  for (let i = 40; i >= 1; i--) cf = i / (x + cf);
+  return phi / (x + cf);
+}
+const fmtBer = b => (b <= 0 ? '< 1e-300' : b.toExponential(1));
+
+function adlSerdes(doc, d) {
+  const st = ADL.serdes || (ADL.serdes = { d: 0, a: 667, f: 0, c: 0, t: 0, w: 500 });
+  st.d = d;
+  const cfg = [
+    { R: 10, L: 10, lock: ['a', 'f', 't', 'w'], ber: 1e-12, eh: 150, ew: 0, pw: 0,
+      note: '只有 CTLE 可以調：補多少損耗、就同時放大多少雜訊。' },
+    { R: 25, L: 20, lock: ['t', 'w'], ber: 1e-12, eh: 120, ew: 0.40, pw: 0,
+      note: 'TX 振幅與 FFE 開放了；DFE 與 CDR 還鎖著。' },
+    { R: 28, L: 26, lock: ['w'], ber: 1e-12, eh: 100, ew: 0.45, pw: 85,
+      note: 'DFE 開了——它不吃雜訊，是這關的關鍵；功耗也開始算錢。' },
+    { R: 56, L: 30, lock: [], ber: 1e-12, eh: 80, ew: 0.48, pw: 120,
+      note: '全部開放：56 Gb/s、30 dB 通道，功耗 120 mW 以內。' }
+  ][d];
+  const bw0 = 0.25 * cfg.R;
+  const Lk = k => cfg.lock.includes(k);
+  const sp = adlSpecs({
+    a: { lo: 400, hi: 1000, lin: 1, dec: 0, unit: 'mVpp', step: 10, fix: 800, locked: Lk('a'),
+      fmt: v => v.toFixed(0) + ' mVpp' },
+    f: { lo: 0, hi: 12, lin: 1, dec: 1, unit: 'dB', step: 20, fix: 0, locked: Lk('f'),
+      fmt: v => v.toFixed(1) + ' dB' },
+    c: { lo: 0, hi: 12, lin: 1, dec: 1, unit: 'dB', step: 20, fix: 6, locked: Lk('c'),
+      fmt: v => v.toFixed(1) + ' dB' },
+    t: { lo: 0, hi: 4, lin: 1, int: 1, unit: '抽頭', fix: 1, locked: Lk('t'),
+      fmt: v => v + ' 抽頭' },
+    w: { lo: 0.5, hi: 20, scale: 1, dec: 2, unit: 'MHz', step: 10, fix: bw0, locked: Lk('w'),
+      fmt: v => (v < 10 ? v.toFixed(1) : v.toFixed(0)) + ' MHz' }
+  });
+  doc.innerHTML = `
+<div class="hub-eyebrow">進階練習 · 高速連結 · SerDes</div>
+<h1>SerDes 眼圖與等化</h1>
+<p class="lead">${cfg.R} Gb/s 走一條 ${cfg.L} dB 的通道（Nyquist ${(cfg.R / 2).toFixed(1)} GHz）：把等化對上損耗、不要順便放大雜訊，再讓 CDR 追得上抖動。<b>BER ≤ 1e-12</b>${cfg.eh ? `、眼高 ≥ ${cfg.eh} mV` : ''}${cfg.ew ? `、眼寬 ≥ ${cfg.ew} UI` : ''}${cfg.pw ? `、功耗 ≤ ${cfg.pw} mW` : ''}。<br><span class="tagline">${cfg.note}</span></p>
+${adlSeg('serdes', d)}
+<div class="lab2">
+  <div class="panel">
+    <div class="panel-h">實驗台</div>
+    <div class="readout">
+      <div class="row"><span>資料率 / 1 UI</span><b>${cfg.R.toFixed(1)} Gb/s / ${(1000 / cfg.R).toFixed(1)} ps</b></div>
+      <div class="row"><span>通道損耗（Nyquist）</span><b>${cfg.L.toFixed(1)} dB @ ${(cfg.R / 2).toFixed(1)} GHz</b></div>
+    </div>
+    ${adlField('a', 'TX 振幅', st, sp)}
+    ${adlField('f', 'TX FFE（pre-emphasis）', st, sp)}
+    ${adlField('c', 'RX CTLE peaking', st, sp)}
+    ${adlField('t', 'DFE 抽頭', st, sp)}
+    ${adlField('w', 'CDR 迴路頻寬', st, sp)}
+    <svg class="scope" viewBox="0 0 420 190" role="img" aria-label="取樣點眼圖與眼遮罩">
+      <path class="grid" d="M60 20 V160 H390 M60 90 H390"/>
+      <g id="xsEye"></g>
+      <polygon id="xsMask" class="lim" style="fill:rgba(255,107,115,.07)"/>
+      <path class="lim" d="M225 20 V160" style="stroke-dasharray:3 5;opacity:.5"/>
+      <text x="4" y="24" id="xsYA">+</text><text x="56" y="178">0</text><text x="360" y="178">2 UI</text>
+    </svg>
+    <div class="lab-msg" id="xsMsg"></div>
+    <div class="lab-actions"><button class="cta" id="xsNext" type="button">下一種難度 ▸</button><button class="ghost" id="xsReset" type="button">重設</button><button class="ghost" id="xsTut" type="button">先讀教學</button></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h">即時計算</div>
+    <div class="readout" id="xsOut"></div>
+    <p class="lab-hint"><b>等化總量要對上通道損耗</b>：補不夠 → ISI 把眼關起來；補過頭 → 雜訊與 overshoot 一起長大。<br><b>DFE 不吃雜訊</b>（用已經判過的位元回推），長通道通常靠它收尾。<br><b>CDR 頻寬是兩難</b>：太低追不上低頻漂移、太高把高頻抖動放大。</p>
+  </div>
+</div>
+<figure class="fig">
+  <svg viewBox="0 0 470 200" role="img" aria-label="SerDes 一條 lane 的方塊圖：TX 的 FFE 送出訊號，經過通道後由 RX 的 CTLE、DFE 與 CDR 把資料與時脈取回來">
+    <rect class="box" x="10" y="52" width="104" height="52" rx="4"/>
+    <text class="lbl" x="62" y="74" text-anchor="middle">TX</text>
+    <text class="val" x="62" y="92" text-anchor="middle">FFE · 驅動</text>
+    <path class="thin" d="M114 78 H158"/><polygon class="arrow" points="166,78 158,74.5 158,81.5"/>
+    <rect class="box" x="170" y="52" width="120" height="52" rx="4" style="fill:rgba(111,216,255,.03)"/>
+    <text class="lbl" x="230" y="72" text-anchor="middle">通道 · 封裝 · 連接器</text>
+    <text class="val" x="230" y="90" text-anchor="middle" id="xsFigL">IL 30 dB</text>
+    <path class="thin" d="M290 78 H334"/><polygon class="arrow" points="342,78 334,74.5 334,81.5"/>
+    <rect class="box" x="346" y="30" width="112" height="92" rx="4"/>
+    <text class="lbl" x="402" y="48" text-anchor="middle">RX</text>
+    <text class="val" x="402" y="66" text-anchor="middle">CTLE</text>
+    <text class="val" x="402" y="84" text-anchor="middle">DFE</text>
+    <text class="val" x="402" y="102" text-anchor="middle">CDR</text>
+    <path class="thin" d="M402 122 V140"/>
+    <rect class="box" x="346" y="140" width="112" height="34" rx="4"/>
+    <text class="lbl" x="402" y="161" text-anchor="middle">參考時脈 ±100 ppm</text>
+    <text class="lbl" x="62" y="130" text-anchor="middle">並列 → 串列</text>
+    <text class="lbl" x="230" y="130" text-anchor="middle">ISI · 反射 · 串音</text>
+    <text class="lbl" x="230" y="176" text-anchor="middle">NRZ：1 UI = 1 bit（PAM4 一個符元 2 bit）</text>
+  </svg>
+  <figcaption>發射端把並列資料串起來（PLL 把參考時脈倍頻），先做 FFE 預加重；通道的低通把高頻吃掉、反射與串音再把眼糊掉；接收端用 CTLE 抬一點高頻、DFE 扣掉前一個位元的尾巴，CDR 從資料的轉態裡把時脈「長」回來，最後才在眼的正中央取樣。</figcaption>
+</figure>
+<figure class="fig">
+<!-- FIG:serdes_ffe2 -->
+<svg data-sd="1" role="img" aria-label="TX 的 CML 兩抽頭 FFE：兩對差動電晶體共用負載電阻 RL 與 OUTP / OUTN，tail 電流分別被 c0、c1 加權，閘極接 d[n] 與 d[n-1]（/d 為反相輸入）" style="color:var(--ink);max-width:470px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" height="379.52000000000004pt" width="393.68000000000006pt" viewBox="8.0 -26.119999999999997 393.68000000000006 379.52000000000004"><circle cx="201.6" cy="185.4" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="279" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 14.4,-0.0 L 201.6,-0 L 388.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,-0.0 L 21.6,9 L 30.6,12 L 12.6,18 L 30.6,24 L 12.6,30 L 30.6,36 L 12.6,42 L 21.6,45 L 21.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-0.0 L 381.6,9 L 390.6,12 L 372.6,18 L 390.6,24 L 372.6,30 L 390.6,36 L 372.6,42 L 381.6,45 L 381.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,54.0 L 21.6,129.6 L 21.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,54.0 L 381.6,129.6 L 381.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,165.6 L 122.4,150.6 L 98.4,150.6 L 98.4,126.6 L 122.4,126.6 L 122.4,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 92.39999999999999,150.60000000000002 L 92.4,126.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 73.19999999999999,138.6 L 92.4,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,111.60000000000001 L 280.8,126.6 L 304.8,126.6 L 304.8,150.6 L 280.8,150.6 L 280.8,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,126.6 L 310.8,150.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,138.6 L 330,138.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,111.60000000000001 L 72,111.6 L 21.6,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,111.60000000000001 L 331.2,111.6 L 381.6,111.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,165.6 L 201.6,165.6 L 280.8,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,165.6 L 201.6,167.4 L 201.6,167.4 M 201.6,203.4 L 201.6,203.4 L 201.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,176.39999999999998 L 201.6,185.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6 192.4 L 198.9 185.4 L 204.3 185.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 201.6,205.2 L 201.6,206.28 L 201.6,207.36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,207.35999999999996 L 201.6,221.76 L 192.6,221.76 L 210.6,221.76 M 195.3,226.08 L 207.9,226.08 M 199.8,230.4 L 203.4,230.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,259.2 L 122.4,244.2 L 98.4,244.2 L 98.4,220.2 L 122.4,220.2 L 122.4,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 92.39999999999999,244.2 L 92.4,220.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 73.19999999999999,232.20000000000002 L 92.4,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,205.20000000000002 L 280.8,220.2 L 304.8,220.2 L 304.8,244.2 L 280.8,244.2 L 280.8,259.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,220.20000000000002 L 310.8,244.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 310.79999999999995,232.20000000000002 L 330,232.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,205.20000000000002 L 72,205.2 L 21.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,205.20000000000002 L 331.2,205.2 L 381.6,205.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,259.2 L 201.6,259.2 L 280.8,259.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,259.2 L 201.6,261 L 201.6,261 M 201.6,297 L 201.6,297 L 201.6,298.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,270.0 L 201.6,279" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6 286 L 198.9 279 L 204.3 279 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 201.6,298.8 L 201.6,299.88 L 201.6,300.96" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,300.96000000000004 L 201.6,315.36 L 192.6,315.36 L 210.6,315.36 M 195.3,319.68 L 207.9,319.68 M 199.8,324 L 203.4,324" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="73.08" y="132.20000000000002" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="73.08" dy="10">d[n]</tspan></text><text x="337.32" y="132.20000000000002" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="337.32" dy="10">/d[n]</tspan></text><text x="236.87999999999997" y="179.99999999999997" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="236.87999999999997" dy="9">c₀·I</tspan></text><text x="73.08" y="225.79999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="73.08" dy="10">d[n−1]</tspan></text><text x="337.32" y="225.79999999999998" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="337.32" dy="10">/d[n−1]</tspan></text><text x="236.87999999999997" y="273.59999999999997" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="236.87999999999997" dy="9">c₁·I</tspan></text><text x="387.0" y="-21.519999999999996" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="387.0" dy="10">VDD</tspan></text><text x="30.96" y="59.84" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="30.96" dy="10">OUTP</tspan></text><text x="379.43999999999994" y="59.84" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="379.43999999999994" dy="10">OUTN</tspan></text><text x="45.0" y="25.28" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="45.0" dy="10">RL</tspan></text><text x="365.4" y="25.28" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="365.4" dy="10">RL</tspan></text><text x="212.39999999999998" y="333.8" dominant-baseline="central" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="212.39999999999998" dy="10">輸出 = c₀·d[n] + c₁·d[n−1]</tspan></text><circle cx="21.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="381.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="21.6" cy="111.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="381.6" cy="111.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="259.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+<!-- /FIG:serdes_ffe2 -->
+<figcaption><b>TX 的 CML FFE</b>（兩個抽頭示意，實務常做 3–5 個）——兩對差動對共用 OUTP / OUTN（/d 表示反相輸入），tail 電流 c<sub>0</sub>、c<sub>1</sub> 由數位權重控制，輸出就是主游標與後游標的加權和。</figcaption>
+</figure>
+<figure class="fig">
+<!-- FIG:serdes_ctle -->
+<svg data-sd="1" role="img" aria-label="RX 的 CTLE：源極退化的差動對，兩顆輸入電晶體的源極之間是兩顆 Rs/2 串成 Rs，Cs 並在整顆 Rs 兩端，中點接 tail 電流源，負載為 Rd" style="color:var(--ink);max-width:470px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" height="276.41999999999996pt" width="355.88000000000005pt" viewBox="9.8 -26.119999999999997 355.88000000000005 276.41999999999996"><circle cx="180" cy="181.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 14.4,-0.0 L 183.6,-0 L 352.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,-0.0 L 57.6,9 L 66.6,12 L 48.6,18 L 66.6,24 L 48.6,30 L 66.6,36 L 48.6,42 L 57.6,45 L 57.6,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 302.4,9 L 311.4,12 L 293.4,18 L 311.4,24 L 293.4,30 L 311.4,36 L 293.4,42 L 302.4,45 L 302.4,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,136.79999999999998 L 93.6,121.8 L 69.6,121.8 L 69.6,97.8 L 93.6,97.8 L 93.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 63.60000000000001,121.79999999999998 L 63.6,97.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 44.400000000000006,109.8 L 63.6,109.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 266.40000000000003,82.8 L 266.4,97.8 L 290.4,97.8 L 290.4,121.8 L 266.4,121.8 L 266.4,136.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 296.40000000000003,97.79999999999998 L 296.4,121.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 296.40000000000003,109.8 L 315.6,109.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,54.0 L 57.6,68.4 L 57.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,82.8 L 75.6,82.8 L 93.6,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,54.0 L 302.4,68.4 L 302.4,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,82.8 L 284.4,82.8 L 266.4,82.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,136.79999999999998 L 93.6,149.4 L 93.6,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 266.40000000000003,136.79999999999998 L 266.4,149.4 L 266.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,162.0 L 108,162 L 122.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,162.0 L 129.6,162 L 132.6,153 L 138.6,171 L 144.6,153 L 150.6,171 L 156.6,153 L 162.6,171 L 165.6,162 L 172.8,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 172.79999999999998,162.0 L 176.4,162 L 180,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,162.0 L 183.6,162 L 187.2,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,162.0 L 194.4,162 L 197.4,153 L 203.4,171 L 209.4,153 L 215.4,171 L 221.4,153 L 227.4,171 L 230.4,162 L 237.6,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,162.0 L 252,162 L 266.4,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,162.0 L 108,146.16 L 108,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,130.32 L 135,130.32 L 162,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 162.0,130.32 L 176.76,130.32 M 176.76,121.32 L 176.76,139.32 M 183.24,121.32 L 183.24,139.32 M 183.24,130.32 L 198,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 198.0,130.32 L 225,130.32 L 252,130.32" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,130.32 L 252,146.16 L 252,162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,162.0 L 180,163.8 L 180,163.8 M 180,199.8 L 180,199.8 L 180,201.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,172.79999999999998 L 180,181.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180 188.8 L 177.3 181.8 L 182.7 181.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 180.0,201.6 L 180,202.68 L 180,203.76" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,203.75999999999996 L 180,218.16 L 171,218.16 L 189,218.16 M 173.7,222.48 L 186.3,222.48 M 178.2,226.8 L 181.8,226.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.2" y="135.72000000000003" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="151.2" dy="9">Rs/2</tspan></text><text x="216.0" y="135.72000000000003" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="216.0" dy="9">Rs/2</tspan></text><text x="183.6" y="104.12000000000002" dominant-baseline="central" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="183.6" dy="10">Cs</tspan></text><text x="215.27999999999997" y="176.39999999999998" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="215.27999999999997" dy="9">Itail</tspan></text><text x="351.0" y="-21.519999999999996" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="351.0" dy="10">VDD</tspan></text><text x="66.96000000000001" y="59.84" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="66.96000000000001" dy="10">OUTP</tspan></text><text x="300.24" y="59.84" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="300.24" dy="10">OUTN</tspan></text><text x="81.00000000000001" y="25.28" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="81.00000000000001" dy="10">Rd</tspan></text><text x="286.2" y="25.28" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="286.2" dy="10">Rd</tspan></text><text x="44.28" y="103.39999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="44.28" dy="10">VIN+</tspan></text><text x="322.91999999999996" y="103.39999999999999" dominant-baseline="hanging" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="322.91999999999996" dy="10">VIN−</tspan></text><text x="183.6" y="232.2" dominant-baseline="central" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="183.6" dy="9">ωz = 1/(Rs·Cs)　峰值 ≈ 1 + gm·Rs/2（DC 增益被壓低）</tspan></text><circle cx="57.6" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="54" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="180" cy="162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+<!-- /FIG:serdes_ctle -->
+<figcaption><b>RX 的 CTLE</b>——兩顆輸入電晶體的源極之間是 Rs ∥ Cs、中點接 tail 電流源：低頻 Cs 開路 → 退化讓增益變小，高頻 Cs 短路 → 增益回升，零點 ω<sub>z</sub> = 1/(Rs·Cs)。滑桿調的其實就是這些元件的比例：c<sub>1</sub>（FFE）、Rs / Cs（peaking）、tail 電流（振幅與功耗）。</figcaption>
+</figure>
+`;
+  const q = id => doc.querySelector('#' + id);
+  const paint = () => {
+    const A = adlV(st, sp, 'a'), F = adlV(st, sp, 'f'), C = adlV(st, sp, 'c'), T = adlV(st, sp, 't'), W = adlV(st, sp, 'w');
+    const R = cfg.R, UI = 1000 / R, bw0 = 0.25 * R;
+    /* 等化：FFE + CTLE 是「放大」，DFE 抽頭每一顆大約換回 2 dB */
+    const E = F + C + 2 * T, Rl = cfg.L - E;
+    const Aeq = A * Math.pow(10, -Math.max(0, Rl) / 20);
+    const uIsi = 0.018 * Math.max(0, Rl);                 // 殘餘 ISI
+    const uEq = 0.012 * (Math.pow(10, (F + C) / 20) - 1); // 等化放大的雜訊
+    const uOver = 0.010 * Math.max(0, -Rl);               // 過等化的 overshoot
+    const uXt = 0.015 + 0.007 * T;                        // 串音 + 抽頭加總
+    const uFl = 8 / (Aeq / 2);                            // 接收端絕對雜訊地板
+    const u = Math.sqrt(uIsi * uIsi + uEq * uEq + uOver * uOver + uXt * uXt + uFl * uFl);
+    const Q = 1 / u, BER = berQ(Q), EH = Math.max(0, Aeq * (1 - 5 * u));
+    /* CDR：頻寬相對 0.25×R 的兩倍懲罰（追不上漂移 vs 抖動放大） */
+    const Pj = 0.55 * (bw0 / W) + 0.45 * (W / bw0) * (W / bw0);
+    const sig = 0.30 * (1 + 0.03 * (F + C)) * Pj;
+    const ddj = 0.026 * Math.max(0, Rl) + 0.012 * Math.max(0, -Rl);
+    const EW = Math.max(0, 1 - ddj - 14 * sig / UI);
+    const TJ = ddj * UI + 14 * sig;
+    const Pw = 0.9 * (A / 100) * (R / 10) + 2 * (F + C) + 5 * T;
+    const okB = BER <= cfg.ber, okH = EH >= cfg.eh, okW = EW >= cfg.ew, okP = !cfg.pw || Pw <= cfg.pw;
+    const ok = okB && okH && okW && okP;
+
+    q('xsOut').innerHTML = `
+      <div class="row"><span>總等化 / 殘餘</span><b>${E.toFixed(1)} / ${Math.max(0, Rl).toFixed(1)} dB</b></div>
+      <div class="row"><span>取樣振幅</span><b>${Aeq.toFixed(0)} mVpp</b></div>
+      <div class="row"><span>Q / 等效雜訊</span><b>${Q.toFixed(2)} / ${(u * 100).toFixed(1)}%</b></div>
+      <div class="row"><span>BER</span><b class="${okB ? 'ok' : 'bad'}">${fmtBer(BER)}</b></div>
+      <div class="row"><span>眼高</span><b class="${okH ? 'ok' : 'bad'}">${EH.toFixed(0)} mV</b></div>
+      <div class="row"><span>眼寬 / TJ</span><b class="${okW ? 'ok' : 'bad'}">${EW.toFixed(2)} UI / ${TJ.toFixed(1)} ps</b></div>
+      <div class="row"><span>CDR 抖動放大</span><b class="${Pj > 1.3 ? 'bad' : ''}">${Pj.toFixed(2)}×</b></div>
+      <div class="row"><span>功耗估算</span><b class="${cfg.pw ? (okP ? 'ok' : 'bad') : ''}">${Pw.toFixed(0)} mW${cfg.pw ? ' / ' + cfg.pw : ''}</b></div>`;
+
+    q('xsMsg').className = 'lab-msg ' + (ok ? 'ok' : '');
+    q('xsMsg').innerHTML = ok
+      ? `<b>Link up</b>：BER ${fmtBer(BER)}、眼高 ${EH.toFixed(0)} mV、眼寬 ${EW.toFixed(2)} UI（TJ ${TJ.toFixed(1)} ps）、功耗 ${Pw.toFixed(0)} mW。${cfg.L} dB 的損耗用 ${E.toFixed(1)} dB 等化吃掉，殘餘 ${Math.max(0, Rl).toFixed(1)} dB。`
+      : !okB
+        ? (Rl > 0.5 && uIsi >= uEq
+          ? `<b>眼還沒開（BER ${fmtBer(BER)}）</b>：殘餘 ${Rl.toFixed(1)} dB 的 ISI 是主因 → 加 FFE / CTLE，或用 DFE 抽頭（DFE 不放大雜訊）。`
+          : uEq >= 0.03
+            ? `<b>等化過頭（BER ${fmtBer(BER)}）</b>：FFE + CTLE 已經 ${(F + C).toFixed(1)} dB，雜訊被放大 ${(uEq * 100).toFixed(0)}% → 收一點，把責任交給 DFE。`
+            : `<b>被雜訊蓋掉（BER ${fmtBer(BER)}）</b>：取樣振幅只剩 ${Aeq.toFixed(0)} mVpp，等效雜訊 ${(u * 100).toFixed(0)}% → 加大 TX 振幅，或把殘餘 ISI 壓下來。`)
+        : !okH
+          ? `<b>BER 過了，眼高不夠</b>（${EH.toFixed(0)} mV < ${cfg.eh} mV）：TX 振幅加大，或再壓一點殘餘 ISI。`
+          : !okW
+            ? `<b>BER 過了，眼寬不夠</b>（${EW.toFixed(2)} UI）：抖動放大 ${Pj.toFixed(2)}×、DDJ ${(ddj * 100).toFixed(0)}% UI → 把 CDR 頻寬拉回 ${bw0.toFixed(0)} MHz 附近，或壓殘餘 ISI。`
+            : `<b>都對了，就是太耗電</b>（${Pw.toFixed(0)} mW &gt; ${cfg.pw} mW）：降 TX 振幅或少用幾顆抽頭。`;
+
+    /* ---- 眼圖：3-bit 圖樣 × 5 個抖動偏移，含垂直雜訊 ---- */
+    const amp = Math.max(3, Math.min(66, Aeq / 2 * 0.135));
+    const sigPx = Math.min(80, sig / UI * 165), ddjPx = Math.min(40, ddj * 165);
+    const pats = [[-1, -1, -1], [1, 1, 1], [-1, 1, -1], [1, -1, 1], [-1, -1, 1], [1, 1, -1], [-1, 1, 1], [1, -1, -1]];
+    const offs = [-1.2, -0.6, 0, 0.6, 1.2];
+    let g = '';
+    pats.forEach((bits, k) => {
+      offs.forEach((o, j) => {
+        const xo = o * sigPx + (k < 2 ? 0 : (k % 2 ? ddjPx : -ddjPx) / 2);
+        let v = bits[0], dd = '';
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60 * 330;
+          const tgt = bits[t < 82.5 ? 0 : t < 247.5 ? 1 : 2];
+          v += (tgt - v) * 0.34;
+          const wob = u * 1.6 * Math.sin(i * 0.8 + j * 1.7 + k) + u * 0.7 * Math.sin(i * 2.1 + k);
+          dd += (i ? ' L' : 'M') + (60 + t + xo).toFixed(1) + ' ' + (90 - amp * (v + wob)).toFixed(1);
+        }
+        g += `<path d="${dd}" style="fill:none;stroke:${k < 2 ? 'var(--ink-dim)' : 'var(--cyan)'};stroke-width:1;opacity:${k < 2 ? .45 : .6}"/>`;
+      });
+    });
+    q('xsEye').innerHTML = g;
+    const mh = Math.max(1, Math.min(amp, cfg.eh / 2 * 0.135)), mw = 21;
+    q('xsMask').setAttribute('points', `${225 - mw} ${90 - mh} ${225 + mw} ${90 - mh} ${225 + mw * 0.45} 90 ${225 + mw} ${90 + mh} ${225 - mw} ${90 + mh} ${225 - mw * 0.45} 90`);
+    q('xsYA').textContent = '±' + Math.round(Aeq / 2) + ' mV';
+    q('xsFigL').textContent = `IL ${cfg.L} dB @ ${(cfg.R / 2).toFixed(0)} GHz`;
+  };
+  doc.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.lab, +b.dataset.d)));
+  adlWire(doc, st, sp, paint);
+  q('xsNext').addEventListener('click', () => adlOpen('serdes', (d + 1) % 4));
+  q('xsReset').addEventListener('click', () => { ADL.serdes = { d, a: 667, f: 0, c: 0, t: 0, w: 500 }; adlOpen('serdes', d); });
+  q('xsTut').addEventListener('click', () => openAdv('serdesip'));
+  paint();
+}
+const ADV_LAB_FN = { ldo: adlLdo, bgr: adlBgr, sar: adlSar, pll: adlPll, cp: adlCp, serdes: adlSerdes };
 const ADV_LABS = [
   { id: 'padlo', lab: 'ldo', grp: 'lab', tag: '練習 01 · 電源', st: 'ready', min: '4 難度', t: 'LDO 負載暫態', s: '負載步階下輸出掉多少、多久回來；ESR 與 Cout 的甜蜜點在哪裡。' },
   { id: 'pabgr', lab: 'bgr', grp: 'lab', tag: '練習 02 · 參考', st: 'ready', min: '4 難度', t: 'BGR 溫度曲線（TC 掃描）', s: '調 K = R2/R1 把 CTAT 與 PTAT 對平，再用曲度補償把 TC 壓到 ppm 等級。' },
   { id: 'pasar', lab: 'sar', grp: 'lab', tag: '練習 03 · 資料轉換', st: 'ready', min: '4 難度', t: 'SAR 逐次逼近', s: '自己當 SAR 邏輯：4/6/8/10 bit，用最少的比較次數找到正確碼。' },
   { id: 'papll', lab: 'pll', grp: 'lab', tag: '練習 04 · 時脈', st: 'ready', min: '4 難度', t: 'PLL 除頻鎖定', s: '調 N、FREF、Icp、C1、R1，同時滿足輸出頻率、相位裕度與鎖定時間。' },
-  { id: 'pacp', lab: 'cp', grp: 'lab', tag: '練習 05 · 電源', st: 'ready', min: '4 難度', t: 'Charge Pump 升壓', s: '級數、飛馳電容、時脈與負載：把 1.2 V 升到目標電壓，同時把漣波壓下來。' }
+  { id: 'pacp', lab: 'cp', grp: 'lab', tag: '練習 05 · 電源', st: 'ready', min: '4 難度', t: 'Charge Pump 升壓', s: '級數、飛馳電容、時脈與負載：把 1.2 V 升到目標電壓，同時把漣波壓下來。' },
+  { id: 'paserdes', lab: 'serdes', grp: 'lab', tag: '練習 06 · 高速連結', st: 'ready', min: '4 難度', t: 'SerDes 高速連結（眼圖）', s: '等化對上通道損耗、DFE 不吃雜訊、CDR 頻寬的兩難：把 1e-12 的眼打開。' }
 ];
 
 function adlOpen(id, diff) {
@@ -6477,6 +7016,7 @@ function adlHud(id, cur, meta) {
       toast(`★ 新通關：${meta ? meta.t : '習題'} · ${ADL_DIFF[cur]}（${adlDone(id)}/4）`, 'ok');
     };
     new MutationObserver(bump).observe(m, { attributes: true, attributeFilter: ['class'] });
+    bump();   /* 開關時就已經達標（例如從舊進度回來）也要補記星星 */
   });
 }
 function adlHudRefresh(id, cur) {
@@ -6492,7 +7032,7 @@ function adlHudRefresh(id, cur) {
     seg.classList.add('cleared');
     const i = seg.querySelector('.dstar'); if (i) i.textContent = '★';
   }
-  ['advProg', 'advHubProg'].forEach(k => { const el = $(k); if (el) el.textContent = adlDoneTotal() + ' / ' + ADL_MAX; });
+  ['advProg', 'advHubProg'].forEach(k => { const el = $(k); if (el) el.textContent = adlDoneTotal() + ' / ' + adlMax(); });
 }
 const ADV = ADV_KB.concat(ADV_IP, ADV_LABS);
 
@@ -6508,12 +7048,19 @@ function renderAdvList() {
   const items = advGroup(tab);
   $('advList').innerHTML = items.map(a => {
     const isLab = tab === 'lab';
-    const meta = isLab ? `4 種難度 · 通關 <b class="num">${adlDone(a.lab)}/4</b>` : a.pages ? a.pages.length + ' 頁' : a.subs ? a.subs.length + ' 個架構' : (a.min || '');
+    let meta;
+    if (isLab) meta = `4 種難度 · 通關 <b class="num">${adlDone(a.lab)}/4</b>`;
+    else {
+      const bits = [];
+      if (a.pages) bits.push(a.pages.length + ' 頁');
+      if (a.subs) bits.push(a.subs.length + ' ' + (a.subWord || '個架構'));
+      meta = bits.length ? bits.join(' + ') : (a.min || '');
+    }
     return `<button type="button" class="lesson adv${isLab ? ' lab' : ''}" data-adv="${a.id}">
     <span class="ln">${a.tag}<span class="badge${isLab ? ' soon' : ''}" style="margin-left:6px">${isLab ? '可練習' : '可閱讀'}</span></span>
     <span class="lt">${a.t}</span>
     <span class="ls">${a.s}</span>
-    ${a.subs ? `<span class="adv-subs">${a.subs.map(s => `<span>${s.t}</span>`).join('')}</span>` : ''}
+    ${a.subs ? `<span class="adv-subs">${a.subs.map(s => `<span>${s.c || s.t}</span>`).join('')}</span>` : ''}
     <span class="lm"><span>${meta}</span><span class="go2">${isLab ? '開始 ▸' : '閱讀 ▸'}</span></span>
   </button>`;
   }).join('');
@@ -6521,8 +7068,8 @@ function renderAdvList() {
   $('advNote').innerHTML = tab === 'kb'
     ? '<b>AIC 知識區</b>　十一篇工程師日常最常用的知識：body effect、CLM、gm/ID、失配、雜訊、佈局匹配、米勒補償、PSRR、slew rate、偏壓與 startup，再加上<b>「模型參數與假設」</b>（這款遊戲每一個數字從哪來、怎麼驗）。每一篇都盡量對回主遊戲的滑桿與規格卡。'
     : tab === 'ip'
-      ? '<b>熱門類比 IP</b>　BGR（5 頁）、LDO（4 頁）、Charge Pump（2 頁）、ADC（4 種架構）、PLL（4 頁 + 3 種架構）。BGR 與 PLL 這次補上了電路圖（OPA / 電流模式核心、PFD、charge pump + loop filter、VCO、除頻鏈）；卡片點進去可翻頁，ADC / PLL 的架構卡片在頁面裡面。'
-      : '<b>題目練習區</b>　五道題（BGR / LDO / CP / PLL / ADC），每道都有<b>入門 / 初級 / 中級 / 困難</b>：入門只留一個旋鈕，困難要兩三個規格同時顧好。達標會<b>立刻記一顆 ★</b>（存在本機），不計分、不扣血。';
+      ? '<b>熱門類比 IP</b>　BGR（5 頁）、LDO（4 頁）、Charge Pump（2 頁）、ADC（4 頁 + 4 種架構）、PLL（4 頁 + 3 種架構）、SerDes（5 頁 + 4 個 sub-block）。BGR／PLL／SerDes 都有電晶體級電路可以對照；卡片點進去可翻頁，ADC / PLL / SerDes 的架構（sub-block）卡片在最後一頁裡面。'
+      : '<b>題目練習區</b>　六道題（BGR / LDO / CP / PLL / ADC / SerDes），每道都有<b>入門 / 初級 / 中級 / 困難</b>：入門只留一個旋鈕，困難要兩三個規格同時顧好。達標會<b>立刻記一顆 ★</b>（存在本機），不計分、不扣血。';
 }
 
 function advTab(which) {
@@ -6546,7 +7093,7 @@ function showAdvHub(tab) {
   advCur.id = null; advCur.sub = null; advCur.pg = 0;
   if (tab) advCur.tab = tab;
   advTab(advCur.tab || 'kb');
-  const hp = $('advHubProg'); if (hp) hp.textContent = adlDoneTotal() + ' / ' + ADL_MAX;
+  const hp = $('advHubProg'); if (hp) hp.textContent = adlDoneTotal() + ' / ' + adlMax();
   window.scrollTo(0, 0);
 }
 
@@ -6555,6 +7102,7 @@ function bindAdvDoc(a) {
   d.querySelectorAll('[data-pg]').forEach(b => b.addEventListener('click', () => openAdv(a.id, null, +b.dataset.pg)));
   d.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => openAdv(a.id, b.dataset.sub)));
   d.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => openAdv(b.dataset.back)));
+  d.querySelectorAll('[data-lab-open]').forEach(b => b.addEventListener('click', () => adlOpen(b.dataset.labOpen)));
 }
 
 function advPage(a) {
@@ -6618,7 +7166,7 @@ function showHome() {
   $('livesSeg').innerHTML = [3, 5, 7].map(n => `<button type="button" class="seg-b ${n === L ? 'on' : ''}" data-n="${n}" aria-pressed="${n === L}"><b>${n} 點血</b><span>總分 ×${Math.round(LIFE_MULT[n] * 100)}%</span></button>`).join('');
   document.querySelectorAll('.seg-b').forEach(b => b.addEventListener('click', () => { prog.lives = +b.dataset.n; save(); showHome(); }));
   
-  $('notice').innerHTML = `<b>公告</b>　選 3 點血：總分 ×100%；5 點血：×90%；7 點血：×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「5 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：五道進階習題（LDO / BGR / ADC / PLL / CP）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 20 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、五道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>鯨魚女僕立繪</b>：深海風格那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
+  $('notice').innerHTML = `<b>公告</b>　選 3 點血：總分 ×100%；5 點血：×90%；7 點血：×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--cyan)">V6 新增</b>　① <b>SerDes 高速連結</b>：進階專區多了第六道習題「SerDes 眼圖與等化」（4 種難度），拉 TX 振幅 / FFE / CTLE / DFE / CDR 頻寬，即時看眼圖、BER、眼高、眼寬、抖動與功耗；難度越高開放越多旋鈕、越要顧功耗。<br>② <b>SerDes 教學 5 頁 + 4 個 sub-block</b>：lane 的組成與 NRZ / PAM4、通道損耗與反射、FFE / CTLE / DFE 三種等化的取捨、CDR 頻寬與抖動分類、眼圖 / bathtub / BER 與本作模型的公式；最後一頁多了四張 sub-block 卡（TX FFE、CTLE、DFE、CDR），每張都有<b>電晶體級電路圖</b>；練習頁的方塊圖下面也補了 TX CML FFE 與 RX CTLE 的實際電路。<br>③ 習題總數改為 <b>6 道 × 4 難度 = 24 顆星</b>（舊紀錄照樣保留）。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「6 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：六道進階習題（LDO / BGR / ADC / PLL / CP / SerDes）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 24 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、六道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>DeepSeek-大肥魚立繪</b>：藍白主題那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
   
   // 生成分類按鈕
     // 生成分類按鈕
@@ -6637,7 +7185,7 @@ function showHome() {
     <span class="cat-f"><span>教學選單 · 7 課 + 6 練習</span><span><b>進入 ▸</b></span></span></button>`;
 
    $('cats').innerHTML = catHtml;
-  const ap = $('advProg'); if (ap) ap.textContent = adlDoneTotal() + ' / ' + ADL_MAX;
+  const ap = $('advProg'); if (ap) ap.textContent = adlDoneTotal() + ' / ' + adlMax();
   document.querySelectorAll('.cat').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.c === 'tutor') { showTutHub(); return; }
     startRun(b.dataset.c);
@@ -6923,11 +7471,11 @@ function onQuizClick(e) {
 }
 ['lessonDoc', 'labDoc', 'advDoc'].forEach(id => { const e = $(id); if (e) e.addEventListener('click', onQuizClick); });
 
-/* ---------- UI 風格：預設（工程藍圖） / 鯨魚女僕（深海） ---------- */
+/* ---------- UI 風格：預設（工程藍圖） / DeepSeek-大肥魚（藍白） ---------- */
 const THEME_KEY = 'ota-tuner:theme';
 const THEMES = {
   default: { name: '預設 · 工程藍圖' },
-  shark: { name: '鯨魚女僕 · 深海' }
+  shark: { name: 'DeepSeek-大肥魚' }
 };
 let theme = 'default';
 try { const t = localStorage.getItem(THEME_KEY); if (t && THEMES[t]) theme = t; } catch (e) {}
@@ -6939,7 +7487,7 @@ function paintTheme() {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   document.querySelectorAll('.js-theme').forEach(b => {
-    b.textContent = theme === 'shark' ? '🦈 鯊魚' : '🎨 風格';
+    b.textContent = theme === 'shark' ? '🐋 大肥魚' : '🎨 風格';
     b.title = '目前風格：' + THEMES[theme].name + '（點一下切換）';
   });
 }
@@ -6969,7 +7517,7 @@ function paintMascot() {
   document.querySelectorAll('img[data-mascot]').forEach(img => {
     const face = img.dataset.mascot === 'face';
     img.src = face ? MASCOT_PICK.face : MASCOT_PICK.src;
-    img.alt = face ? '' : '鯨魚女僕 · ' + MASCOT_PICK.label;   // 頭像是裝飾用，不念給螢幕閱讀器
+    img.alt = face ? '' : 'DeepSeek-大肥魚 · ' + MASCOT_PICK.label;   // 頭像是裝飾用，不念給螢幕閱讀器
   });
 }
 paintMascot();
@@ -6978,7 +7526,7 @@ showHome();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
 window.__otaDebug = { setTheme, cycleTheme, THEMES, S, doCheck, C18P, c18Id, c18Pt, GM, GM_CH, initGmChart, paintGm, gmSvg, gmRows, startRun, loadLevel, genLevel, MODS, startTutorial, leaveTutorial, tutorialCheck, refresh, TUT, TUT_STEPS, TUT_LESSONS, TUT_READ, showTutHub, showHome, openLesson, LABS, LAB, openLab, labOhm, labPwr, labIvid, labCalc, labMirror, tutTab, ADV, ADV_KB, ADV_IP, ADV_LABS, ADL, adlOpen, adlMobileSpec, adlWire, adlPos, adlVal, adlV, adlSpecs, advTab, showAdvHub, openAdv, lbEncode, lbDecode, lbRead, lbWrite, lbAdd, lbKeyOf, lbSort, lbBoardName, lbEsc, LB_KEY, LB_BOARDS, showLeaderboard, showLbCode, MASCOT_ART, MASCOT_PICK, paintMascot,
   LBC, LB_FB_CFG, LB_TOP, LB_DOC, LB_BOARD_KEYS, lbCloudConfigured, lbCloudOn, lbCloudSetOn, lbCloudUI, lbCloudLoad, lbCloudFetch,
-  lbCloudSubmit, lbCloudStatus, lbCloudInject, lbDevId, lbMergeRow, lbSanitizeBoards, lbCleanName, lbFmtTs };
+  lbCloudSubmit, lbCloudStatus, lbCloudInject, lbDevId, lbMergeRow, lbSanitizeBoards, lbCleanName, lbFmtTs, berQ, fmtBer, adlCleared, adlDone, adlDoneTotal, adlMax };
 
 })();
 </script>
