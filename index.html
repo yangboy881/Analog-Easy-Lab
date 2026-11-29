@@ -108,6 +108,8 @@ button { font-family: inherit; color: inherit; }
   font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
 }
 .plate-note { color: var(--ink-dim); font-size: 11px; letter-spacing: .06em; text-align: right; }
+/* 標題列右側群組（說明文字 + 角色立繪），預設風格只有文字、看起來跟原本一樣 */
+.plate-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 #pSch { order: 1; } #pSpec { order: 2; } #pTut { order: 3; } #pCtl { order: 4; } #pBode { order: 5; }
 
 svg.sch, svg.bode { display: block; width: 100%; height: auto; max-width: 100%; }
@@ -292,6 +294,21 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 .home-title .brand-name { font-size: 40px; }
 .notice { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--amber); background: rgba(255, 200, 87, .09); font-size: 12px; line-height: 1.6; }
 .notice b { color: var(--amber); font-weight: 600; letter-spacing: .1em; }
+/* 公告收合區（首頁最底部）：預設收起，一行點開；第一次進來的人不會被版本更新洗版 */
+.notice-fold { margin: 16px 0 4px; border-top: 1px solid var(--rule); }
+.notice-fold > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 2px;
+  font-size: 11px; letter-spacing: .12em; color: var(--ink-dim);
+  cursor: pointer; touch-action: manipulation; user-select: none; list-style: none;
+}
+.notice-fold > summary::-webkit-details-marker { display: none; }
+.notice-fold > summary:hover, .notice-fold > summary:focus-visible { color: var(--ink); }
+.notice-fold .nf-v { font-size: 10px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid var(--edge); color: var(--ink-dim); }
+.notice-fold[open] .nf-v { border-color: var(--amber); color: var(--amber); }
+.notice-fold .nf-chev { margin-left: auto; width: 7px; height: 7px; flex: 0 0 auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); transition: transform .16s; }
+.notice-fold[open] .nf-chev { transform: rotate(225deg) translate(-1px, -1px); }
+.notice-fold .notice { margin: 2px 0 0; padding: 9px 11px; font-size: 11.5px; line-height: 1.75; }
+.notice-fold .nf-credit { margin: 7px 0 0; font-size: 10px; line-height: 1.5; letter-spacing: .03em; color: var(--ink-dim); opacity: .68; }
 .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .seg-b { min-height: 56px; padding: 8px 10px; background: transparent; border: 1px solid var(--edge); cursor: pointer; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; touch-action: manipulation; }
 .seg-b b { font-size: 14px; font-weight: 600; }
@@ -332,7 +349,33 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 .card .stars svg { width: 38px; height: 38px; }
 .pips { flex-wrap: wrap; max-width: 120px; }
 .stars svg:nth-child(4) { animation-delay: .54s; } .stars svg:nth-child(5) { animation-delay: .72s; }
-@media (max-width: 560px) { .home-title .brand-name { font-size: 32px; } .cats { grid-template-columns: 1fr; } .cat { min-height: 0; } .seg-b b { font-size: 13px; } }
+@media (max-width: 620px) {
+  .home-title .bs-x { display: none; }
+  .home-title { padding: 2px 0 10px; }
+  .home-title .brand-sub { font-size: 11.5px; }
+}
+@media (max-width: 560px) {
+  .home-title .brand-name { font-size: 32px; }
+  .cats { grid-template-columns: 1fr; }
+  .cat { min-height: 0; }
+  .seg-b b { font-size: 13px; }
+  /* UI 風格：拿掉標籤、兩顆等寬一排 */
+  .theme-bar { gap: 6px; margin-bottom: 10px; }
+  .theme-bar .tb-l { display: none; }
+  .theme-seg { flex: 1 1 100%; gap: 6px; }
+  .theme-swp { flex: 1 1 0; justify-content: center; padding: 6px 8px; min-height: 40px; font-size: 11.5px; }
+  /* 總成績 / 成就 / 排行榜：三欄一排 */
+  .hrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .hrow > .cta { min-height: 42px; padding: 0 4px; font-size: 13px !important; letter-spacing: .02em; }
+  /* 血量：單列緊湊（窄螢幕仍用上下兩行，避免「3 點血」折行） */
+  .plate { padding: 8px 10px 10px; }
+  .plate-head { margin-bottom: 6px; }
+  .seg-b { min-height: 46px; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; }
+  .seg-b b { font-size: 13px; white-space: nowrap; }
+  .seg-b span { font-size: 10px; white-space: nowrap; }
+  .cat { padding: 12px; gap: 5px; }
+  .cat-n { font-size: 24px; }
+}
 
 /* ===== 手機版修正：Spec Card 黏頂，滑桿在下，數值永遠看得到 ===== */
 
@@ -815,10 +858,18 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
   color: #190c2e; background: linear-gradient(100deg, #ffd76a, #ff9ec7);
 }
 @media (max-width: 620px) {
-  .adv-banner { grid-template-columns: 1fr; }
+  .adv-banner { grid-template-columns: 1fr; padding: 12px 14px; gap: 8px; }
   .ab-right { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
-  .ab-title { font-size: 23px; }
-  .ab-title em { display: block; margin: 4px 0 0; }
+  .ab-title { font-size: 22px; }
+  .ab-title em { display: inline; margin: 0 0 0 8px; font-size: 12.5px; }
+  .ab-sub { display: none; }              /* 手機不顯示長句（同一段話已放在按鈕的 aria-label） */
+  .ab-chips { gap: 5px; margin-top: 1px; }
+  .ab-chips i { font-size: 9.5px; padding: 1px 7px; }
+}
+@media (max-width: 560px) {
+  .adv-banner { padding: 11px 13px; }
+  .ab-eyebrow { display: none; }          /* 與標題「進階專區」重複，手機省略 */
+  .ab-chips { display: none; }            /* 六個 IP 縮寫只是裝飾，手機省略換取乾淨版面 */
 }
 @media (prefers-reduced-motion: reduce) { .adv-banner::after { animation: none; opacity: 0; } .ab-chips i.new { animation: none; } }
 
@@ -916,16 +967,15 @@ html[data-theme="shark"] .shark-mini {
   display: flex; align-items: center; justify-content: center;
   position: relative; width: 54px; height: 54px; flex: 0 0 auto;
 }
+/* 位置：擺在「血量選擇」標題列右側當裝飾（只留圖、不留字；版權宣告在首頁最底部的公告收合區） */
 html[data-theme="shark"] .shark-hero {
-  display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 12px 16px 12px 12px;
-  border: 1px solid var(--edge); border-radius: var(--r-m); overflow: hidden;
-  background: linear-gradient(120deg, rgba(108, 180, 255, .16), rgba(245, 250, 255, .1));
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .32);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible;
 }
 /* 固定方形框：立繪絕對置中（不撐版面），SVG 只當尺寸保底；有圖時 SVG 隱藏，避免 PNG 透明處透出線稿 */
 html[data-theme="shark"] .shark-hero .shark-art {
   position: relative; display: flex; align-items: center; justify-content: center;
-  width: 118px; height: 118px; flex: 0 0 auto;
+  width: 46px; height: 46px; flex: 0 0 auto;
   animation: sharkBob 4s ease-in-out infinite;
 }
 .shark-art > svg, .shark-mini > svg {
@@ -937,18 +987,12 @@ html[data-theme="shark"] .shark-hero .shark-art {
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45));
 }
 .shark-art > img ~ svg, .shark-mini > img ~ svg { visibility: hidden; }
-.shark-bubble { min-width: 0; }
-.shark-bubble b { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: .06em; color: var(--ink); }
-.shark-bubble span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.65; color: var(--ink-dim); }
-.shark-bubble .shark-credit { margin-top: 5px; font-size: 10px; line-height: 1.5; opacity: .66; }
-@keyframes sharkBob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+/* 卡片內的小幅度漂浮（不撞到旁邊的「預設 3 點」文字） */
+@keyframes sharkBob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-3px) rotate(1.2deg); } }
 @media (prefers-reduced-motion: reduce) { html[data-theme="shark"] .shark-hero .shark-art { animation: none; } }
 @media (max-width: 420px) {
-  html[data-theme="shark"] .shark-hero { gap: 10px; padding: 10px 12px 10px 8px; }
-  html[data-theme="shark"] .shark-hero .shark-art { width: 88px; height: 88px; }
+  html[data-theme="shark"] .shark-hero .shark-art { width: 38px; height: 38px; }
   html[data-theme="shark"] .shark-mini { width: 42px; height: 42px; }
-  .shark-bubble b { font-size: 15px; }
-  .shark-bubble span { font-size: 11.5px; }
 }
 
 /* ---------- DeepSeek-大肥魚：藍白配色（藍白鯨魚女僕）+ 圓角 ---------- */
@@ -1098,22 +1142,13 @@ html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(
   </header>
 
   <section id="home">
-    <div class="home-title"><span class="brand-name">OTA Tuner</span><span class="brand-sub">類比 IC 設計謎題 · 調整電晶體尺寸與偏壓，湊齊五項規格 · <b style="color:var(--amber)">V5</b></span></div>
+    <div class="home-title"><span class="brand-name">OTA Tuner</span><span class="brand-sub">類比 IC 設計謎題<span class="bs-x"> · 調整電晶體尺寸與偏壓，湊齊五項規格</span> · <b style="color:var(--amber)">V5</b></span></div>
 
     <div class="theme-bar">
       <span class="tb-l">UI 風格</span>
       <div class="theme-seg" id="themeSeg" role="group" aria-label="介面風格">
         <button class="theme-swp on" type="button" data-theme-opt="default" aria-pressed="true"><i class="sw"></i>預設 · 工程藍圖</button>
         <button class="theme-swp" type="button" data-theme-opt="shark" aria-pressed="false"><i class="sw"></i>DeepSeek-大肥魚</button>
-      </div>
-    </div>
-
-    <div class="shark-hero">
-      <div class="shark-art"><img src="img/mascot/whale_maid.png" alt="DeepSeek-大肥魚" data-mascot="hero" onerror="this.remove()"><svg viewBox="0 0 120 136" aria-hidden="true"><use href="#sharkMaid"/></svg></div>
-      <div class="shark-bubble">
-        <b>要一起把 gm/ID 調到 5–20 嗎？</b>
-        <span>我是 DeepSeek-大肥魚，這片藍色海域的值班女僕。Vov 拉小一點、gm/ID 就會浮上來；想看她長什麼樣，進「新手專區 → 教學區 → SIM180 元件關係圖」。整個介面照藍白走：數字、曲線、達標訊息都不會跟背景打架，隨時可以切回原本的工程藍圖。</span>
-        <span class="shark-credit">形象：DeepSeek 娘（藍白鯨魚女僕）非官方二創 · 版權歸原作者所有</span>
       </div>
     </div>
 
@@ -1139,13 +1174,27 @@ html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(
     <div class="plate">
       <div class="plate-head">
         <span class="plate-title">血量選擇</span>
-        <span class="plate-note">預設 3 點</span>
+        <span class="plate-right">
+          <span class="plate-note">預設 3 點</span>
+          <!-- 角色立繪：擺在血量旁當裝飾（純裝飾，不念給螢幕閱讀器） -->
+          <span class="shark-hero" aria-hidden="true" title="DeepSeek 娘（藍白鯨魚女僕）非官方二創 · 版權歸原作者所有"><span class="shark-art"><img src="img/mascot/whale_maid.png" alt="" data-mascot="hero" onerror="this.remove()"><svg viewBox="0 0 120 136" aria-hidden="true"><use href="#sharkMaid"/></svg></span></span>
+        </span>
       </div>
       <div class="seg" id="livesSeg"></div>
-      <div class="notice" id="notice"></div>
     </div>
 
     <div class="cats" id="cats"></div>
+
+    <!-- 公告／版本更新：預設收合，藏在首頁最下面 -->
+    <details class="notice-fold" id="noticeFold">
+      <summary>
+        <span class="nf-t">公告 · 版本更新</span>
+        <span class="nf-v">V6</span>
+        <span class="nf-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="notice" id="notice"></div>
+      <p class="nf-credit">形象：DeepSeek 娘（藍白鯨魚女僕）非官方二創 · 版權歸原作者所有</p>
+    </details>
   </section>
 
   <section id="tutHub" hidden aria-label="新手專區選單">
@@ -7166,7 +7215,7 @@ function showHome() {
   $('livesSeg').innerHTML = [3, 5, 7].map(n => `<button type="button" class="seg-b ${n === L ? 'on' : ''}" data-n="${n}" aria-pressed="${n === L}"><b>${n} 點血</b><span>總分 ×${Math.round(LIFE_MULT[n] * 100)}%</span></button>`).join('');
   document.querySelectorAll('.seg-b').forEach(b => b.addEventListener('click', () => { prog.lives = +b.dataset.n; save(); showHome(); }));
   
-  $('notice').innerHTML = `<b>公告</b>　選 3 點血：總分 ×100%；5 點血：×90%；7 點血：×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--cyan)">V6 新增</b>　① <b>SerDes 高速連結</b>：進階專區多了第六道習題「SerDes 眼圖與等化」（4 種難度），拉 TX 振幅 / FFE / CTLE / DFE / CDR 頻寬，即時看眼圖、BER、眼高、眼寬、抖動與功耗；難度越高開放越多旋鈕、越要顧功耗。<br>② <b>SerDes 教學 5 頁 + 4 個 sub-block</b>：lane 的組成與 NRZ / PAM4、通道損耗與反射、FFE / CTLE / DFE 三種等化的取捨、CDR 頻寬與抖動分類、眼圖 / bathtub / BER 與本作模型的公式；最後一頁多了四張 sub-block 卡（TX FFE、CTLE、DFE、CDR），每張都有<b>電晶體級電路圖</b>；練習頁的方塊圖下面也補了 TX CML FFE 與 RX CTLE 的實際電路。<br>③ 習題總數改為 <b>6 道 × 4 難度 = 24 顆星</b>（舊紀錄照樣保留）。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「6 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：六道進階習題（LDO / BGR / ADC / PLL / CP / SerDes）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 24 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、六道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>DeepSeek-大肥魚立繪</b>：藍白主題那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
+  $('notice').innerHTML = `<b>血量</b>　3 點 ×100% / 5 點 ×90% / 7 點 ×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--cyan)">V6 新增</b>　① <b>SerDes 高速連結</b>：進階專區多了第六道習題「SerDes 眼圖與等化」（4 種難度），拉 TX 振幅 / FFE / CTLE / DFE / CDR 頻寬，即時看眼圖、BER、眼高、眼寬、抖動與功耗；難度越高開放越多旋鈕、越要顧功耗。<br>② <b>SerDes 教學 5 頁 + 4 個 sub-block</b>：lane 的組成與 NRZ / PAM4、通道損耗與反射、FFE / CTLE / DFE 三種等化的取捨、CDR 頻寬與抖動分類、眼圖 / bathtub / BER 與本作模型的公式；最後一頁多了四張 sub-block 卡（TX FFE、CTLE、DFE、CDR），每張都有<b>電晶體級電路圖</b>；練習頁的方塊圖下面也補了 TX CML FFE 與 RX CTLE 的實際電路。<br>③ 習題總數改為 <b>6 道 × 4 難度 = 24 顆星</b>（舊紀錄照樣保留）。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「6 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：六道進階習題（LDO / BGR / ADC / PLL / CP / SerDes）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 24 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、六道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>DeepSeek-大肥魚立繪</b>：藍白主題那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
   
   // 生成分類按鈕
     // 生成分類按鈕
