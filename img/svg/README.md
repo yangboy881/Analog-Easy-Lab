@@ -10,6 +10,9 @@
 | `cp_dickson.svg` / `.theme.svg` | `cp_dickson.py` | 進階專區 → Charge Pump (`chp`) 第 2 頁「變體、效率與常見錯誤」開頭；<b>進階練習 05「Charge Pump 升壓」</b>頁尾（Dickson，2 級 + 省略號） |
 | `pll_loop.svg` / `.theme.svg` | `pll_loop.py` | 進階練習 04「PLL 除頻鎖定」頁尾（PFD + CP + 迴路濾波器 + VCO + ÷N） |
 | `sar_adc.svg` / `.theme.svg` | `sar_adc.py` | 進階練習 03「SAR 逐次逼近」頁尾（S/H + CMP + CDAC + SAR 邏輯） |
+| `serdes_ffe.svg` / `.theme.svg` | `serdes_ffe.py` | 進階專區 → SerDes 第 5 頁 → sub-block 01「TX 驅動與 FFE」（三抽頭 CML FFE） |
+| `serdes_ffe2.svg` / `.theme.svg` | `serdes_ffe.py` | 進階練習 06「SerDes 眼圖與等化」頁尾（兩抽頭示意） |
+| `serdes_ctle.svg` / `.theme.svg` | `serdes_ctle.py` | sub-block 02「RX CTLE」＋練習 06 頁尾（源極退化 Rs ∥ Cs） |
 | `buck.svg` / `.theme.svg` | `buck.py` | 獨立教材（目前沒放進頁面） |
 
 * 目前頁面是 **`OTA Tuner_v5.html`**（`figs_build.py` 會優先挑 v5，沒有才退回 v4；
@@ -31,7 +34,7 @@
 ## 建置流程
 
 ```powershell
-py bgr_core.py     # 或 bgr.py / ldo.py / buck.py / cp_dickson.py / pll_loop.py / sar_adc.py：重畫並輸出到 img/svg
+py bgr_core.py     # 或 bgr.py / ldo.py / buck.py / cp_dickson.py / pll_loop.py / sar_adc.py / serdes_ffe.py / serdes_ctle.py：重畫並輸出到 img/svg
 py figs_build.py   # 把 *.theme.svg 同步進 OTA Tuner_v5.html 的 <!-- FIG:name --> 標記
 py figs_build.py --check   # 只檢查頁面裡的圖有沒有過期
 ```
