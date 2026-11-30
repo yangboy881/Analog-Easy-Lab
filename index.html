@@ -1,5 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>try{var _th=localStorage.getItem('ota-tuner:theme');if(_th==='shark')document.documentElement.setAttribute('data-theme','shark');}catch(e){}</script>
 <title>OTA Tuner V5</title>
+<meta name="author" content="OTA Tuner">
+<meta name="copyright" content="© 2026 OTA Tuner 作者，保留一切權利。教學文字與電路圖為作者自行撰寫／重繪，未轉貼任何課程講義；未經書面同意請勿複製、修改、改作或再散布。">
+<meta name="rights" content="All rights reserved. 內容僅供個人學習與課堂教學引用（請註明出處並保留聲明）。">
+<meta name="description" content="類比 IC 設計謎題：用滑桿調 OPA / Two-stage / 電流源 / LDO / BGR / ADC / PLL，看波德圖與規格卡，邊玩邊學。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -95,6 +99,18 @@ button { font-family: inherit; color: inherit; }
   font-size: 11px; letter-spacing: .12em; cursor: pointer;
 }
 .ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+/* 題目頁狀態列的「風格」鈕：左邊放角色頭像（三張隨機挑一張，純裝飾不念給螢幕閱讀器） */
+#btnTheme { display: inline-flex; align-items: center; gap: 6px; }
+.th-art {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; flex: 0 0 auto;
+}
+.th-art > svg { display: block; height: 100%; width: auto; }
+.th-art > img {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: block; height: 100%; width: auto; max-width: none;
+}
+.th-art > img ~ svg { visibility: hidden; }
 .timebar { grid-column: 1 / -1; height: 4px; margin: 0 -14px; background: rgba(150, 200, 255, .12); }
 .timebar i { display: block; height: 100%; width: 100%; background: var(--cyan); transform-origin: left; transition: background .3s; }
 .timebar i.warn { background: var(--red); }
@@ -277,6 +293,9 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 @media (max-width: 560px) {
   .hud { grid-template-columns: 1fr; }
   .hud-stats { justify-content: space-between; width: 100%; padding-bottom: 8px; }
+  /* 窄螢幕：風格鈕只留頭像（原本「🐋 大肥魚」會折成兩行，把狀態列撐高） */
+  #btnTheme { gap: 0; padding: 0 6px; }
+  #btnTheme .th-txt { display: none; }
 }
 @media (max-width: 420px) {
   .brand-name { font-size: 22px; }
@@ -315,6 +334,27 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 .seg-b span { font-size: 11px; color: var(--ink-dim); }
 .seg-b.on { border-color: var(--amber); background: rgba(255, 200, 87, .12); }
 .seg-b.on span { color: var(--amber); }
+/* 無限時間（練習模式）：不倒數、不扣血、不計分 */
+.seg-free { margin-top: 8px; }
+.free-b { width: 100%; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: transparent; border: 1px dashed var(--edge); color: var(--ink-dim); cursor: pointer; touch-action: manipulation; text-align: left; font-size: 12px; }
+.free-b .fb-k { font-size: 13px; font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.free-b .fb-s { margin-left: auto; font-size: 10.5px; letter-spacing: .04em; opacity: .85; }
+.free-b.on { border-style: solid; border-color: var(--cyan); background: rgba(111, 216, 255, .1); color: var(--ink); }
+.free-b.on .fb-s { color: var(--cyan); opacity: 1; }
+/* 知識頁版權聲明（每頁尾端，不影響版面節奏） */
+.kb-legal { margin: 28px 0 12px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 10.5px; line-height: 1.65; color: var(--ink-dim); opacity: .72; }
+/* 窄螢幕：知識頁表格改成可橫向滑動，不再撐破版面 */
+@media (max-width: 899px) {
+  .lesson-doc table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+.notice-fold .refs { margin-top: 8px; font-size: 11px; color: var(--ink-dim); }
+.notice-fold .refs > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; letter-spacing: .06em; opacity: .85; }
+.notice-fold .refs ol { margin: 4px 0 0; padding-left: 18px; font-size: 10.5px; line-height: 1.7; }
+@media (max-width: 560px) {
+  .free-b { min-height: 38px; }
+  .free-b .fb-k { font-size: 12.5px; }
+  .free-b .fb-s { font-size: 10px; }
+}
 .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; padding-bottom: 20px; }
 .cat { text-align: left; padding: 14px; min-height: 168px; border: 1px solid var(--edge); background: var(--plate); cursor: pointer; display: flex; flex-direction: column; gap: 6px; touch-action: manipulation; min-width: 0; }
 .cat:hover, .cat:focus-visible { border-color: var(--cyan); }
@@ -419,6 +459,8 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
   
   /* 首頁按鈕縮小 */
   .ghost { min-height: 28px; padding: 0 8px; font-size: 10px; margin-left: 4px; }
+  #btnTheme { padding: 0 7px; gap: 5px; }
+  .th-art { width: 26px; height: 26px; }
   
   /* 進度條變細 */
   .timebar { margin: 0 -10px; height: 2px; }
@@ -859,17 +901,17 @@ input[type=range]:focus-visible, .step:focus-visible, button:focus-visible { out
 }
 @media (max-width: 620px) {
   .adv-banner { grid-template-columns: 1fr; padding: 12px 14px; gap: 8px; }
-  .ab-right { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .ab-right { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
   .ab-title { font-size: 22px; }
   .ab-title em { display: inline; margin: 0 0 0 8px; font-size: 12.5px; }
-  .ab-sub { display: none; }              /* 手機不顯示長句（同一段話已放在按鈕的 aria-label） */
+  .ab-sub { font-size: 11px; line-height: 1.55; }   /* 手機也保留這行說明（不砍內容，只縮字級） */
   .ab-chips { gap: 5px; margin-top: 1px; }
   .ab-chips i { font-size: 9.5px; padding: 1px 7px; }
 }
 @media (max-width: 560px) {
   .adv-banner { padding: 11px 13px; }
-  .ab-eyebrow { display: none; }          /* 與標題「進階專區」重複，手機省略 */
-  .ab-chips { display: none; }            /* 六個 IP 縮寫只是裝飾，手機省略換取乾淨版面 */
+  .ab-eyebrow { font-size: 9.5px; letter-spacing: .18em; }
+  .ab-sub { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .adv-banner::after { animation: none; opacity: 0; } .ab-chips i.new { animation: none; } }
 
@@ -993,6 +1035,12 @@ html[data-theme="shark"] .shark-hero .shark-art {
 @media (max-width: 420px) {
   html[data-theme="shark"] .shark-hero .shark-art { width: 38px; height: 38px; }
   html[data-theme="shark"] .shark-mini { width: 42px; height: 42px; }
+}
+/* 大螢幕：立繪移到首頁右上角空白處（和「排行榜」同一高度帶），血量卡回到乾淨的一行 */
+@media (min-width: 760px) {
+  #home { position: relative; }
+  html[data-theme="shark"] .plate-right .shark-hero { position: absolute; top: 0; right: 0; }
+  html[data-theme="shark"] .plate-right .shark-hero .shark-art { width: 96px; height: 96px; }
 }
 
 /* ---------- DeepSeek-大肥魚：藍白配色（藍白鯨魚女僕）+ 圓角 ---------- */
@@ -1135,7 +1183,7 @@ html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(
       <div class="stat"><span class="k">TIME</span><span class="v num" id="time">00:30</span></div>
       <div class="stat" id="statLives"><span class="k">LIVES</span><span class="pips" id="lives" aria-label="血量"></span></div>
       <div class="stat" id="statScore"><span class="k">SCORE</span><span class="v num score" id="score">0</span></div>
-      <button class="ghost js-theme" id="btnTheme" type="button" title="切換 UI 風格">🎨 風格</button>
+      <button class="ghost js-theme" id="btnTheme" type="button" title="切換 UI 風格"><span class="th-art"><img src="img/mascot/whale_maid_face.png" alt="" data-mascot="face" onerror="this.remove()"><svg viewBox="0 0 120 136" aria-hidden="true"><use href="#sharkMaid"/></svg></span><span class="th-txt">🎨 風格</span></button>
       <button class="ghost" id="btnHome" type="button">首頁</button>
     </div>
     <div class="timebar"><i id="timebar"></i></div>
@@ -1181,6 +1229,7 @@ html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(
         </span>
       </div>
       <div class="seg" id="livesSeg"></div>
+      <div class="seg-free" id="freeSeg"></div>
     </div>
 
     <div class="cats" id="cats"></div>
@@ -1194,6 +1243,22 @@ html[data-theme="shark"] #advView .lesson-doc > h1 { text-shadow: 0 0 26px rgba(
       </summary>
       <div class="notice" id="notice"></div>
       <p class="nf-credit">形象：DeepSeek 娘（藍白鯨魚女僕）非官方二創 · 版權歸原作者所有</p>
+      <p class="nf-credit">內容：教學文字為作者自行整理撰寫、電路圖由作者以 schemdraw／Python 重繪，未轉貼任何課程講義原文或圖片；轉載或課堂使用請保留本行聲明。</p>
+      <p class="nf-credit">版權：© 2026 OTA Tuner 作者保留一切權利。未經書面同意，請勿複製、修改、改作或再散布本頁的文字、電路圖、圖表與程式碼；個人學習與課堂引用請註明出處並保留本聲明。</p>
+      <details class="refs">
+        <summary>參考文獻（公開教科書 / 論文，非課程講義）</summary>
+        <ol>
+          <li>B. Razavi, <i>Design of Analog CMOS Integrated Circuits</i>, 2nd ed., McGraw-Hill.</li>
+          <li>W. Sansen, <i>Analog Design Essentials</i>, Springer.</li>
+          <li>P. Jespers, B. Murmann, <i>Systematic Design of Analog CMOS Circuits</i>, Cambridge Univ. Press.</li>
+          <li>P. Gray, P. Hurst, S. Lewis, R. Meyer, <i>Analysis and Design of Analog Integrated Circuits</i>, Wiley.</li>
+          <li>D. Johns, K. Martin, <i>Analog Integrated Circuit Design</i>, Wiley.</li>
+          <li>B. Boser, B. Wooley, "The design of sigma-delta modulation analog-to-digital converters," <i>IEEE JSSC</i>, 1988.</li>
+          <li>R. Schreier, G. Temes, <i>Understanding Delta-Sigma Data Converters</i>, Wiley-IEEE Press.</li>
+          <li>F. Gardner, <i>Phaselock Techniques</i>; R. Best, <i>Phase-Locked Loops</i>.</li>
+          <li>J. Rabaey, A. Chandrakasan, B. Nikolić, <i>Digital Integrated Circuits</i>, Pearson.</li>
+        </ol>
+      </details>
     </details>
   </section>
 
@@ -1751,6 +1816,8 @@ if (false) module.exports = { MODS, MOD_ORDER, genLevel, decode, attemptScore, e
 const $ = id => document.getElementById(id);
 const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const STORE = 'ota-tuner:v2';
+/* 每篇知識／教學頁尾端的版權聲明（只在頁尾，不影響版面） */
+const LEGAL_FOOT = '<p class="kb-legal">© 2026 OTA Tuner 作者 · 本文為作者自行整理撰寫、圖表為作者自行繪製，未轉貼任何課程講義；未經同意請勿複製、修改或再散布。</p>';
 const LEVEL_TIME = 30, SPRINT_TIME = 60, SPRINT_BONUS = 5, SPRINT_REF = 20, PENALTY = 200, NLEV = 8, STEP = 6;
 const CATS = [
   { id: 'opa', name: 'OPA', sub: '5T OTA', desc: MODS.opa.blurb },
@@ -1767,7 +1834,7 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify(prog)); } cat
 
 /* ---------- state ---------- */
 const S = {
-  view: 'home', cat: null, sprint: false, tutorial: false, lives0: prog.lives || 3, livesLeft: 3, fails: 0,
+  view: 'home', cat: null, sprint: false, tutorial: false, free: !!prog.free, lives0: prog.lives || 3, livesLeft: 3, fails: 0,
   idx: 0, levels: [], lv: null, mod: null, pos: {}, tog: {}, res: null,
   time: LEVEL_TIME, running: false, levelStart: 0, bests: [], weights: [], curBest: 0, sprintN: 0, ended: false,
   skipCount: 0 // <-- 新增這個
@@ -2084,12 +2151,12 @@ function renderHud() {
   $('lives').innerHTML = Array.from({ length: L }, (_, i) => `<span class="pip ${i < S.livesLeft ? '' : 'off'}"></span>`).join('');
   $('score').textContent = totals().net;
   $('statLives').hidden = tut; $('statScore').hidden = tut;
-  $('sheetLabel').textContent = tut ? '新手專區 · OPA 教學（不計分）' : S.sprint ? `競速 · 第 ${S.sprintN} 關 · ${['簡單', '中等', '困難'][sprintTier(S.sprintN)]}` : `${S.cat === 'rand' ? '隨機' : MODS[S.cat].name} · 第 ${S.idx + 1} / ${NLEV} 關`;
+  $('sheetLabel').textContent = tut ? '新手專區 · OPA 教學（不計分）' : S.sprint ? `競速 · 第 ${S.sprintN} 關 · ${['簡單', '中等', '困難'][sprintTier(S.sprintN)]}` : `${S.cat === 'rand' ? '隨機' : MODS[S.cat].name} · 第 ${S.idx + 1} / ${NLEV} 關${S.free ? ' · 無限時間（不計分）' : ''}`;
   renderTime();
 }
 function renderTime() {
   const t = $('time'), b = $('timebar'), tot = S.sprint ? SPRINT_TIME : LEVEL_TIME;
-  if (S.tutorial) {
+  if (S.tutorial || S.free) {
     t.textContent = '∞';
     t.classList.remove('warn');
     b.classList.remove('warn');
@@ -2945,7 +3012,7 @@ ro = 1 / (λ·Id)，λ ∝ 1/L　（L 越長，ro 越大）
 單級增益 Av ≈ gm × ro　（5T OTA 的輸出阻抗其實是 ro2 ∥ ro4，gm 用輸入對的 gm1）</div>
 <p>這條式子解釋了整個遊戲：<b>gm 是「推得多用力」，ro 是「輸出撐得多穩」</b>，兩個一起決定增益。而 gm 又決定頻寬（GBW ≈ gm / 2πCL），所以「快」和「省電」天生衝突。</p>
 <div class="callout warn"><b>沒有白吃的午餐</b>：加長 L 讓 ro 變大、增益變高，但面積以 L² 成長，而且閘極電容變大、鏡像極點下降，PM 會變差。</div>
-<div class="callout">這些公式對真實元件只是近似。<b>第 4 課</b>有一張可以直接點的 gm/ID、gm·ro、fT、ID/W 圖表（SIM180 模擬模型：0.18 µm 級、1.8 V），可以看到弱／中／強反轉的完整曲線。</div>
+<div class="callout">這些公式對真實元件只是近似。<b>第 4 課</b>有一張可以直接點的 gm/ID、gm·ro、fT、ID/W 圖表（SIM180 教學模型），可以看到弱／中／強反轉的完整曲線。</div>
 <h2>三個旋鈕各自在幹嘛</h2>
 <table>
 <thead><tr><th>你調的</th><th>對電晶體做了什麼</th></tr></thead>
@@ -2979,17 +3046,14 @@ ro = 1 / (λ·Id)，λ ∝ 1/L　（L 越長，ro 越大）
   {
     id: 'gmid', tag: '設計圖表', min: '8 分鐘',
     t: 'SIM180 元件關係圖：gm/ID、gm·ro、fT',
-    s: 'SIM180（教學用 0.18 µm 級、1.8 V 模擬模型）的曲線怎麼看？拉一條 Vov 就能查出 gm/ID、gm/W、gm·ro、fT、ID/W、FOM 與 Vdsat。',
+    s: 'SIM180（教學用示範模型）的曲線怎麼看？拉一條 Vov 就能查出 gm/ID、gm/W、gm·ro、fT、ID/W、FOM 與 Vdsat。',
     body: `
-<p>前幾課講的是公式，真正下線前工程師看的是<b>曲線</b>。把 <b>SIM180（模擬元件模型：0.18 µm 級、1.8 V）</b>的 NMOS / PMOS 掃一遍，把 <b>gm/ID、gm/W、gm·ro、fT、ID/W、FOM、Vdsat</b> 畫在同一組座標上，設計就變成「在圖上挑一個點」——這就是 <b>gm/ID 設計法</b>（Jespers / Murmann 那一套）。</p>
-<div class="callout warn"><b>SIM180 是什麼</b>：這是<b>教學用的模擬模型</b>（0.18 µm 級、1.8 V），曲線由 AI 依公開文獻的<b>量級</b>整理成連續模型即時算出，<b>不是任何晶圓廠的 PDK，也不是實測資料</b>。真實製程的曲線請自己跑模擬（HSPICE / Spectre 掃 <code>.dc</code>、<code>.sw0</code>）或拿自己的 PDK 對照。</div>
-<div class="fx">這張圖表用的 SIM180 模擬參數
-Vth0：NMOS +0.45 V、PMOS −0.45 V（1.8 V 元件）
-µCox：NMOS 320 µA/V²、PMOS 80 µA/V²
-Cox ≈ 8.6 fF/µm²（t_ox ≈ 4 nm）、重疊電容 ≈ 0.12 fF/µm
-L 選項：0.18 / 0.36 / 0.72 / 1.44 µm，W 以 10 µm 換算 ID/W
-模型：EKV 連續式（弱 → 中 → 強反轉）＋ 速度飽和 ＋ CLM
-資料性質：AI 依公開文獻量級自建的示意曲線，非真實製程資料</div>
+<p>前幾課講的是公式，真正下線前工程師看的是<b>曲線</b>。把 <b>SIM180（教學用示範模型）</b>的 NMOS / PMOS 掃一遍，把 <b>gm/ID、gm/W、gm·ro、fT、ID/W、FOM、Vdsat</b> 畫在同一組座標上，設計就變成「在圖上挑一個點」——這就是 <b>gm/ID 設計法</b>（Jespers / Murmann 那一套）。</p>
+<div class="callout warn"><b>SIM180 是什麼</b>：這是<b>教學用的示範模型</b>（1.8 V 級），曲線由連續方程式即時算出，<b>不是任何晶圓廠的 PDK，也不是實測資料</b>，元件級參數也不公開。真實製程的曲線請自己跑模擬（HSPICE / Spectre 掃 <code>.dc</code>、<code>.sw0</code>）或拿自己的 PDK 對照。</div>
+<div class="fx">教學用連續模型（只公開「形狀」，不公開元件參數）
+t_ox、Cox、µ、Vth0、λ、vsat 等元件級數值一律不列出，也不抄任何晶圓廠的 PDK
+橫軸是歸一化的 Vov、縱軸只看相對趨勢；L 只列 0.18 / 0.36 / 0.72 / 1.44 µm 當四條曲線
+要絕對值請用你自己的 Spectre / HSPICE 掃 .dc、.sw0 對照</div>
 <div class="panel" id="gmPanel" style="margin-top:14px">
   <div class="panel-h">SIM180 元件圖表 · 可互動</div>
   <div class="dseg" id="gmCharts" style="margin-bottom:6px">
@@ -3037,7 +3101,7 @@ L 選項：0.18 / 0.36 / 0.72 / 1.44 µm，W 以 10 µm 換算 ID/W
 </ul>
 <div class="callout"><b>延伸閱讀</b>：<b>進階專區 → AIC 知識區 → 「gm/ID 設計法與反轉程度」</b> 有完整的設計流程（指定 gm → 選 gm/ID → 算 Id → 查 W/L），這一課的圖表就是那篇文章的「數據版」。</div>
 <div class="callout"><b>跟遊戲對照</b>：遊戲用平方律，gm = 2·Id / (Vov + 0.073)、ro = 1/(λ·Id)，所以「輸入對 W/L↑ → Vov↓ → gm/ID↑」；你在遊戲裡把 W/L 往上推，其實就是在這張圖上往<b>左上</b>移動。</div>
-<div class="callout warn"><b>資料性質</b>：曲線是用上表參數建立的<b>教學用連續模型</b>（EKV + 速度飽和 + CLM），趨勢與真實 0.18 µm 級元件的掃描一致，但絕對值有落差。參考值：L = 0.18 µm、Vov = 0.2 V 時，本模型給 gm/ID ≈ 8.3、gm·ro ≈ 21（26 dB）、fT ≈ 21 GHz、ID/W ≈ 23 µA/µm；真實 0.18 µm 級元件（公開文獻量級）的 fT 約 30–45 GHz、ID/W 約 20–30 µA/µm，所以 <b>fT 這一項請只看趨勢</b>。真正下線請用 HSPICE / Spectre 掃 <code>.dc</code> 或 <code>.sw0</code>，把 gm、Id、gmbs、gds 抓出來自己畫一份。</div>
+<div class="callout warn"><b>資料性質</b>：曲線是用<b>教學用連續模型</b>（EKV + 速度飽和 + CLM）即時算的，趨勢（gm/ID↓、fT↑、ID/W↑、gm·ro↑）與真實掃描一致，但<b>絕對值有落差</b>；本頁只給趨勢與相對大小，<b>不列元件級參數、也不宣稱任何真實節點的規格</b>。真正下線請用 HSPICE / Spectre 掃 <code>.dc</code> 或 <code>.sw0</code>，把 gm、Id、gmbs、gds 抓出來自己畫一份。</div>
 <div class="quiz">
   <div class="qk">小試身手 1 / 2</div>
   <p class="q">同一個 L、同一條 Id，把 Vov 從 0.4 V 降到 0.1 V，gm/ID 與 fT 分別怎麼變？</p>
@@ -3943,6 +4007,7 @@ function openLesson(i) {
   hideStudy(); $('lessonView').hidden = false;
   $('lessonCrumb').textContent = `第 ${i + 1} / ${TUT_LESSONS.length} 課 · ${l.tag}`;
   $('lessonDoc').innerHTML = `<div class="hub-eyebrow">${l.tag} · 閱讀 ${l.min}</div><h1>${l.t}</h1><p class="lead">${l.s}</p>${l.body}`;
+  $('lessonDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
   if (l.id === 'gmid') initGmChart();
   $('lessonPrev').disabled = i === 0;
   $('lessonNext').disabled = i === TUT_LESSONS.length - 1;
@@ -3961,6 +4026,7 @@ function openLab(id) {
   const meta = LABS.find(l => l.id === id);
   $('labCrumb').textContent = meta ? `${meta.tag} · ${meta.t}` : '';
   fn($('labDoc'));
+  $('labDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
   window.scrollTo(0, 0);
 }
 
@@ -4287,9 +4353,9 @@ Settling ≈ t_slew + n·τ</div>
   {
     id: 'kbproc', tag: '模型與參數', min: '10 分鐘', st: 'ready',
     t: '模型參數與假設',
-    s: '這款遊戲用了哪兩個模型、每一個常數是多少、五道進階習題的滑桿範圍從哪來——全部攤在這裡，方便跟真實元件或你自己的 Spectre 結果對照。',
+    s: '這款遊戲用了哪些模型、公開的常數是多少、六道進階習題的滑桿範圍從哪來——全部攤在這裡，方便跟真實元件或你自己的 Spectre 結果對照。',
     body: `
-<p>被問過「這些數字哪來的」——合理。這頁把遊戲裡所有用到的模型與常數一次寫清楚：<b>主遊戲的平方律模型</b>、<b>基礎區 SIM180 元件圖表的連續模型</b>、<b>五道進階習題的參數範圍</b>，最後一段誠實說「哪裡是簡化、哪裡該自己驗」。</p>
+<p>被問過「這些數字哪來的」——合理。這頁把遊戲裡所有用到的模型與常數一次寫清楚：<b>主遊戲的平方律模型</b>、<b>基礎區元件圖表的連續模型（只公開結構）</b>、<b>六道進階習題的參數範圍</b>，最後一段誠實說「哪裡是簡化、哪裡該自己驗」。</p>
 
 <h2>1. 主遊戲（OPA / Two-stage / 電流源 / LDO 關卡）</h2>
 <div class="fx">Vov = VGS − Vth
@@ -4310,33 +4376,19 @@ ro  = 1 / (λ · Id)                    λn = 0.02 / L 、 λp = 0.025 / L（L �
 <tr><td>AVT</td><td class="num">5 mV·µm</td><td>失配 σ、current error 的隨機項</td></tr>
 <tr><td>規格目標</td><td class="num">每關隨機</td><td>由關卡產生器依難度在範圍內抽樣，所以同一種電路每局目標不同</td></tr>
 </tbody></table>
-<div class="callout"><b>為什麼 Vth 用 0.5 V、不是 SIM180 的 0.45 V？</b>主遊戲刻意選對稱、好算的整數，讓「headroom 預算」可以在腦中估：例如 cascode 最低輸出 = 0.5 + 2×0.2 = 0.9 V。基礎區的 SIM180 圖表才用 0.45 V 與 mobility 差（µn ≫ µp）。</div>
+<div class="callout"><b>為什麼 Vth 用 0.5 V？</b>主遊戲刻意選對稱、好算的整數，讓「headroom 預算」可以在腦中估：例如 cascode 最低輸出 = 0.5 + 2×0.2 = 0.9 V。基礎區那組圖表另用教學參數，只公開趨勢、不公開元件級數值。</div>
 
 <h2>2. 基礎區：SIM180 元件關係圖的連續模型</h2>
-<p>「SIM180 元件關係圖」那七張圖不是查表，而是用下面這組參數即時算出來的<b>教學用連續模型</b>（EKV 式弱∼強反轉 + 速度飽和 + CLM），目的是讓趨勢（gm/ID↓、fT↑、ID/W↑）跟真實掃描一致。</p>
-<table>
-<thead><tr><th>參數</th><th>NMOS</th><th>PMOS</th><th>說明</th></tr></thead>
-<tbody>
-<tr><td>Vth</td><td class="num">0.45 V</td><td class="num">0.45 V</td><td>1.8 V 元件</td></tr>
-<tr><td>µ</td><td class="num">3.72e-2 m²/Vs</td><td class="num">9.30e-3 m²/Vs</td><td>µn ≈ 4 µp</td></tr>
-<tr><td>Cox</td><td class="num">8.6e-3 F/m²</td><td class="num">8.6e-3 F/m²</td><td>≈ 8.6 fF/µm²</td></tr>
-<tr><td>Coxu</td><td class="num">8.6e-15 F/µm</td><td class="num">8.6e-15 F/µm</td><td>單位寬度閘氧</td></tr>
-<tr><td>Cov</td><td class="num">0.12 fF</td><td class="num">0.14 fF</td><td>重疊電容 / 每邊</td></tr>
-<tr><td>η（subthreshold slope）</td><td class="num">1.25</td><td class="num">1.35</td><td>弱反轉斜率</td></tr>
-<tr><td>θ（垂直場退化）</td><td class="num">0.06 1/V</td><td class="num">0.10 1/V</td><td>µeff = µCox/(1 + θ·Vov)</td></tr>
-<tr><td>vsat</td><td class="num">1.5e5 m/s</td><td class="num">1.0e5 m/s</td><td>速度飽和</td></tr>
-<tr><td>VA0 / VA1</td><td class="num">2.5 V / 14 V·µm⁻¹</td><td class="num">3.5 V / 16 V·µm⁻¹</td><td>ro·ID = VA0 + VA1·(L − 0.18)</td></tr>
-<tr><td>L 選項</td><td class="num" colspan="2">0.18 / 0.36 / 0.72 / 1.44 µm</td><td>圖上的四條曲線</td></tr>
-<tr><td>VT</td><td class="num" colspan="2">25.85 mV（≈ 300 K）</td><td>kT/q</td></tr>
-</tbody></table>
-<div class="fx">x     = ln(1 + exp(Vov / (2ηVT)))              ← 弱反轉平滑過渡
-µeff  = µ·Cox / (1 + θ·Vov)
+<p>「SIM180 元件關係圖」那七張圖不是查表，而是用一組<b>教學用連續模型</b>（EKV 式弱∼強反轉 + 速度飽和 + CLM）即時算出來的，目的是讓趨勢（gm/ID↓、fT↑、ID/W↑）跟真實掃描一致。<b>元件級參數（t<sub>ox</sub>、C<sub>ox</sub>、µ、V<sub>th0</sub>、λ、v<sub>sat</sub>…）不在本頁公開</b>，也不對應任何晶圓廠的 PDK 或實測資料；要絕對值請自己跑 Spectre / HSPICE 掃描。</p>
+<div class="fx">模型的「結構」公開、參數不公開：
+x     = ln(1 + exp(Vov / (2ηVT)))              弱反轉平滑過渡
+µeff  = µ / (1 + θ·Vov)
 Ecr   = vsat · L · (1 + θ·Vov) / µ
 Id    = 2·η·µeff·VT² · x² / (1 + Vov/Ecr)
 Cgg   = (2/3)·L·Coxu + 2·Cov
 fT    = 1 / ( 2π · ( Cgg/(gm/L) + 0.7·L/vsat ) )
 FOM   = fT · (gm/ID)</div>
-<div class="callout warn"><b>已知落差</b>：這個模型給的 fT（L = 0.18 µm、Vov = 0.2 V 時約 21 GHz）明顯低於真實 0.18 µm 級元件的 30–45 GHz，因為它只有一階速度飽和、沒有考慮 source/drain 擴散電容等元件細節。所以 <b>fT 只看趨勢</b>，絕對值請以你自己的模擬結果為準。</div>
+<div class="callout warn"><b>已知落差</b>：這個模型只有一階速度飽和、沒有考慮 source/drain 擴散電容等元件細節，fT 的絕對值會偏低，所以 <b>fT 只看趨勢</b>；實際數字請以你自己的模擬結果為準。</div>
 
 <h2>3. 進階習題的參數範圍（滑桿 ←→ 數值）</h2>
 <p>五道練習題的滑桿都是「對數刻度」：位置 0–1000 線性映射到下面這個範圍，所以每一格都是等比例變化，不是等差值。</p>
@@ -4371,7 +4423,7 @@ FOM   = fT · (gm/ID)</div>
 <li><b>進階習題是「行為模型」</b>：LDO 的 droop 用 ΔI·ESR + ΔI·τ/C 估、PLL 用二階近似的 ωn/ζ、CP 用理想電荷搬移公式。真實電路會有非線性、slew 限制與寄生，數字會更醜。</li>
 <li><b>怎麼自己驗</b>：Spectre / HSPICE 掃 <code>.dc</code>（gm、Id、gds、Vth）、<code>.ac</code>（增益、PM、PSRR）、<code>.noise</code>（輸入參考雜訊）、<code>.tran</code>（LDO 負載步階、CP 漣波、PLL 鎖定）、<code>.sw0</code> / <code>.sw1</code>（fT、gm/ID 掃描）。把掃出來的 gm、Id 丟進同樣的公式，兩邊應該只差一階效應。</li>
 </ul>
-<div class="callout"><b>哪裡找這些數字</b>：主遊戲常數在程式碼 <code>VDD / KN / KP / WI / LAMN / LAMP / VTH</code>；SIM180 參數表在 <code>C18P</code>；每道習題的範圍就是它 <code>lmap(...)</code> 的上下限。想改參數就改這三處，其他全部是推導出來的。</div>
+<div class="callout"><b>哪裡找這些數字</b>：主遊戲常數在程式碼 <code>VDD / KN / KP / WI / LAMN / LAMP / VTH</code>；SIM180 的曲線由示範模型 <code>C18P</code> <b>即時算出（教學用、非真實製程、不代表任何晶圓廠的 PDK）</b>；每道習題的範圍就是它 <code>lmap(...)</code> 的上下限。這些都是為了讓遊戲跑起來而設的示範值，要真實數字請自己跑模擬。</div>
 `
   },
 ];
@@ -4432,14 +4484,14 @@ const ADV_IP = [
 <div class="fx">Vref = VBE + K · ΔVBE ,  K = R2/R1
      = VBE + K · VT · ln(N)        VT = kT/q
 ↑ CTAT（−1.8 ~ −2.2 mV/°C）   ↑ PTAT（+0.085 mV/°C × ln N）</div>
-<div class="callout"><b>但這是「原理版」的畫法，實作要改成 grounded-collector 版</b>：標準 CMOS 只有寄生的 vertical PNP，它的 collector 被基板綁在 GND，所以真正的電路是把<b>電阻搬到射極側</b>——Q1/Q2 的 base 與 collector 一起接地、射極朝上接電阻，OPA 的兩個輸入直接接射極側的節點（講義裡叫 non-resistive loading）。節點方程式與上圖完全相同（V<sub>X</sub>=V<sub>EB1</sub>、V<sub>Y</sub>=V<sub>EB2</sub>+I·R1），好處是 OPA 輸入端不再被 R2 造成電阻性負載，代價是 base current 會偷走一部分射極電流（native PNP 的 β 很小）→ 需要 base-current 補償；而且 I=0 仍然是穩定解 → 一定要有 start-up。</div>
+<div class="callout"><b>但這是「原理版」的畫法，實作要改成 grounded-collector 版</b>：標準 CMOS 只有寄生的 vertical PNP，它的 collector 被基板綁在 GND，所以真正的電路是把<b>電阻搬到射極側</b>——Q1/Q2 的 base 與 collector 一起接地、射極朝上接電阻，OPA 的兩個輸入直接接射極側的節點（文獻上稱 non-resistive loading）。節點方程式與上圖完全相同（V<sub>X</sub>=V<sub>EB1</sub>、V<sub>Y</sub>=V<sub>EB2</sub>+I·R1），好處是 OPA 輸入端不再被 R2 造成電阻性負載，代價是 base current 會偷走一部分射極電流（native PNP 的 β 很小）→ 需要 base-current 補償；而且 I=0 仍然是穩定解 → 一定要有 start-up。</div>
 <h2>實作版長什麼樣子</h2>
 <p>把上面 callout 講的三件事直接畫出來就是下面這張：Q1／Q2 的 base 與 collector 一起接地、射極朝上；R1 搬到 Q2 的射極側（介於 B 點與射極之間），R2 留在 MP1 的汲極側；OPA 的兩個輸入直接接在射極側的 A、B 兩點。這樣 R2 的壓降不會變成 OPA 的輸入誤差，節點方程式與原理版完全相同。</p>
 <figure class="fig">
 <!-- FIG:bgr_impl -->
 <svg data-sd="1" role="img" aria-label="實作版帶隙參考電壓：PMOS 匹配對共用閘極、OPA 虛短、vertical PNP 的 base 與 collector 接地、R1 在 Q2 射極側" style="color:var(--ink);max-width:440px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" height="367.72pt" width="333.58700000000005pt" viewBox="1.2410000000000005 -32.32 333.58700000000005 367.72"><circle cx="106.2" cy="27" r="4.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="253.8" cy="27" r="4.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 36.0,-0.0 L 180,-0 L 324,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,280.8 L 180,280.8 L 324,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,280.8 L 180,295.2 L 171,295.2 L 189,295.2 M 173.7,299.52 L 186.3,299.52 M 178.2,303.84 L 181.8,303.84" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-0.0 L 72,15 L 96,15 L 96,39 L 72,39 L 72,54" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 101.99999999999999,14.999999999999998 L 102,39" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 110.39999999999999,27.0 L 121.2,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,54.0 L 288,39 L 264,39 L 264,15 L 288,15 L 288,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 258.0,39.0 L 258,15" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 238.79999999999998,27.0 L 249.6,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 121.2,27.0 L 180,27 L 238.8,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,54.0 L 72,66.6 L 72,79.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,79.2 L 46.8,79.2 L 30.6,79.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 23.6 79.2 L 30.6 76.5 L 30.6 81.9 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 72.0,79.2 L 72,104.4 L 81,107.4 L 63,113.4 L 81,119.4 L 63,125.4 L 81,131.4 L 63,137.4 L 72,140.4 L 72,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,54.0 L 288,66.6 L 288,79.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,79.2 L 288,104.4 L 297,107.4 L 279,113.4 L 297,119.4 L 279,125.4 L 297,131.4 L 279,137.4 L 288,140.4 L 288,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 45.0,190.79999999999998 L 58.2,190.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 58.2,177.60000000000002 L 58.2,204" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 58.2,184.2 L 72.06,172.32 L 72.06,165.72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 58.2,197.4 L 72.06,209.28 L 72.06,215.88" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.05999999999999,172.32 L 65.033,178.343" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 59.719 182.898 L 62.69 175.61 L 67.376 181.076 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 72.05999999999999,215.88 L 72.03,248.34 L 72,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 45.0,190.79999999999998 L 39.6,190.8 L 34.2,190.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 34.199999999999996,190.79999999999998 L 34.2,205.2 L 34.2,219.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 34.199999999999996,219.6 L 53.1,219.6 L 72,219.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 261.0,190.79999999999998 L 274.2,190.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 274.2,177.60000000000002 L 274.2,204" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 274.2,184.2 L 288.06,172.32 L 288.06,165.72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 274.2,197.4 L 288.06,209.28 L 288.06,215.88" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.06,172.32 L 281.033,178.343" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 275.719 182.898 L 278.69 175.61 L 283.376 181.076 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 288.06,215.88 L 288.03,248.34 L 288,280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 261.0,190.79999999999998 L 255.6,190.8 L 250.2,190.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 250.20000000000002,190.79999999999998 L 250.2,205.2 L 250.2,219.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 250.20000000000002,219.6 L 269.1,219.6 L 288,219.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,223.20000000000002 L 135,223.2 L 180,145.258 L 225,223.2 L 180,223.2 M 180,145.258" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,165.6 L 98.1,165.6 L 124.2,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 124.2,165.6 L 124.2,201.6 L 124.2,237.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 124.2,237.6 L 140.85,237.6 L 157.5,237.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 157.5,237.6 L 157.5,230.4 L 157.5,223.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,79.2 L 262.8,79.2 L 237.6,79.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,79.2 L 237.6,158.4 L 237.6,237.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,237.6 L 220.05,237.6 L 202.5,237.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 202.5,237.6 L 202.5,230.4 L 202.5,223.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 180.0,145.25771365940054 L 180,86.129 L 180,27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="90.0" y="231.4" dominant-baseline="central" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="start"><tspan x="90.0" dy="8">Q1 1x</tspan></text><text x="306.0" y="231.4" dominant-baseline="central" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="start"><tspan x="306.0" dy="8">Q2 Nx</tspan></text><text x="52.199999999999996" y="0.9999999999999982" dominant-baseline="ideographic" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="52.199999999999996" dy="8">MP1</tspan></text><text x="300.59999999999997" y="0.9999999999999982" dominant-baseline="hanging" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="300.59999999999997" dy="8">MP2</tspan></text><text x="53.28" y="110.80000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="53.28" dy="8">R2</tspan></text><text x="269.28000000000003" y="110.80000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="269.28000000000003" dy="8">R1</tspan></text><text x="79.19999999999999" y="145.08" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="79.19999999999999" dy="9">A</tspan></text><text x="295.20000000000005" y="58.68000000000001" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="295.20000000000005" dy="9">B</tspan></text><text x="14.4" y="55.08" dominant-baseline="hanging" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="14.4" dy="9">Vref</tspan></text><text x="176.4" y="175.60000000000002" dominant-baseline="central" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="176.4" dy="8">OPA</tspan></text><text x="160.20000000000002" y="201.52" dominant-baseline="central" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="160.20000000000002" dy="8">V-</tspan></text><text x="192.60000000000002" y="201.52" dominant-baseline="central" fill="currentColor" font-size="8" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="192.60000000000002" dy="8">V+</tspan></text><text x="320.40000000000003" y="-27.72" dominant-baseline="ideographic" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="320.40000000000003" dy="9">VDD</tspan></text><text x="320.40000000000003" y="284.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="9" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="320.40000000000003" dy="9">GND</tspan></text><text x="176.4" y="315.8" dominant-baseline="central" fill="currentColor" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,monospace" text-anchor="middle"><tspan x="176.4" dy="10">Vref = VEB1 + (R2/R1) * VT * ln(N)</tspan></text><circle cx="72" cy="219.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="288" cy="219.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="180" cy="27" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="72" cy="79.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="288" cy="79.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="72" cy="165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="288" cy="165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 <!-- /FIG:bgr_impl -->
-<figcaption>實作版（grounded-collector，講義稱 non-resistive loading）：<b>A</b> = V<sub>EB1</sub>、<b>B</b> = V<sub>EB2</sub> + I·R1，OPA 用虛短把兩點壓成等電位 ⇒ I = V<sub>T</sub>·ln N / R1（PTAT）。這股電流由 MP1 複製到第一條支路，流過 R2 疊在 V<sub>EB1</sub> 上，所以 <b>V<sub>ref</sub> = V<sub>EB1</sub> + (R2/R1)·V<sub>T</sub>·ln N</b>。三個實作陷阱都畫在圖上：(1) OPA 輸入接<b>射極側</b>、不接電阻上方，R2 才不會變成 OPA 的電阻性負載；(2) native PNP 的 β 很小，base current 會從射極電流偷一份 ⇒ 要 base-current 補償；(3) I = 0 仍然是穩定解 ⇒ 一定要 startup。</figcaption>
+<figcaption>實作版（grounded-collector，文獻稱 non-resistive loading）：<b>A</b> = V<sub>EB1</sub>、<b>B</b> = V<sub>EB2</sub> + I·R1，OPA 用虛短把兩點壓成等電位 ⇒ I = V<sub>T</sub>·ln N / R1（PTAT）。這股電流由 MP1 複製到第一條支路，流過 R2 疊在 V<sub>EB1</sub> 上，所以 <b>V<sub>ref</sub> = V<sub>EB1</sub> + (R2/R1)·V<sub>T</sub>·ln N</b>。三個實作陷阱都畫在圖上：(1) OPA 輸入接<b>射極側</b>、不接電阻上方，R2 才不會變成 OPA 的電阻性負載；(2) native PNP 的 β 很小，base current 會從射極電流偷一份 ⇒ 要 base-current 補償；(3) I = 0 仍然是穩定解 ⇒ 一定要 startup。</figcaption>
 </figure>
 <h2>三支路的實作版本（論文 Fig. 1 的畫法）</h2>
 <p>上一張只畫到原理。真正下線的版本會多一支由<b>同一組閘極電壓</b>驅動的 MP3：它把 PTAT 電流複製到第三條支路，再讓這股電流流過 R2、疊在 Q3 的 V<sub>BE</sub> 上。<b>OPA 只看 A、B 兩點</b>（那裡才是決定溫度係數的地方），輸出節點 V<sub>bg</sub> 另外拉出來。</p>
@@ -7040,6 +7092,7 @@ function adlOpen(id, diff) {
   const meta = ADV_LABS.find(a => a.lab === id);
   $('advCrumb').textContent = `題目練習區 · ${meta ? meta.t : ''} · ${ADL_DIFF[cur]}`;
   fn($('advDoc'), cur);
+  $('advDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
   adlMobileSpec($('advDoc'));
   adlHud(id, cur, meta);
   window.scrollTo(0, 0);
@@ -7171,6 +7224,7 @@ function advPage(a) {
       <span class="sp"></span><span class="pgn">${i + 1} / ${n}</span>
     </div>`;
   bindAdvDoc(a);
+  $('advDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
 }
 
 function openAdv(id, subId, pg) {
@@ -7191,6 +7245,7 @@ function openAdv(id, subId, pg) {
       <p class="lead">${sub.s}</p>${sub.body || '<div class="callout">這一頁還在製作中。</div>'}
       <div class="pager"><button class="cta alt" type="button" data-back="${a.id}">◂ 回到 ${a.t}</button></div>`;
     bindAdvDoc(a);
+    $('advDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
     window.scrollTo(0, 0);
     return;
   }
@@ -7199,6 +7254,7 @@ function openAdv(id, subId, pg) {
 
   $('advCrumb').textContent = `${a.tag} · ${a.t}`;
   $('advDoc').innerHTML = `<div class="hub-eyebrow">進階專區 · ${a.tag}</div><h1>${a.t}</h1><p class="lead">${a.s}</p>${a.body || ''}`;
+  $('advDoc').insertAdjacentHTML('beforeend', LEGAL_FOOT);
   bindAdvDoc(a);
   window.scrollTo(0, 0);
 }
@@ -7214,8 +7270,14 @@ function showHome() {
   
   $('livesSeg').innerHTML = [3, 5, 7].map(n => `<button type="button" class="seg-b ${n === L ? 'on' : ''}" data-n="${n}" aria-pressed="${n === L}"><b>${n} 點血</b><span>總分 ×${Math.round(LIFE_MULT[n] * 100)}%</span></button>`).join('');
   document.querySelectorAll('.seg-b').forEach(b => b.addEventListener('click', () => { prog.lives = +b.dataset.n; save(); showHome(); }));
+
+  // 無限時間（練習模式）開關：不計分、不扣血，專門用來慢慢玩波德圖
+  const F = !!prog.free;
+  $('freeSeg').innerHTML = `<button type="button" class="free-b ${F ? 'on' : ''}" aria-pressed="${F}"><span class="fb-k">∞ 無限時間</span><span class="fb-s">${F ? '已開啟 · 不計分不扣血' : '不計分不扣血'}</span></button>`;
+  const fb = $('freeSeg').querySelector('.free-b');
+  if (fb) fb.addEventListener('click', () => { prog.free = !prog.free; save(); showHome(); });
   
-  $('notice').innerHTML = `<b>血量</b>　3 點 ×100% / 5 點 ×90% / 7 點 ×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--cyan)">V6 新增</b>　① <b>SerDes 高速連結</b>：進階專區多了第六道習題「SerDes 眼圖與等化」（4 種難度），拉 TX 振幅 / FFE / CTLE / DFE / CDR 頻寬，即時看眼圖、BER、眼高、眼寬、抖動與功耗；難度越高開放越多旋鈕、越要顧功耗。<br>② <b>SerDes 教學 5 頁 + 4 個 sub-block</b>：lane 的組成與 NRZ / PAM4、通道損耗與反射、FFE / CTLE / DFE 三種等化的取捨、CDR 頻寬與抖動分類、眼圖 / bathtub / BER 與本作模型的公式；最後一頁多了四張 sub-block 卡（TX FFE、CTLE、DFE、CDR），每張都有<b>電晶體級電路圖</b>；練習頁的方塊圖下面也補了 TX CML FFE 與 RX CTLE 的實際電路。<br>③ 習題總數改為 <b>6 道 × 4 難度 = 24 顆星</b>（舊紀錄照樣保留）。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「6 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：六道進階習題（LDO / BGR / ADC / PLL / CP / SerDes）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 24 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲裡每一個數字（Vth、Kn′、λ、gm 公式、SIM180 參數表、六道習題的滑桿範圍）與驗證方法寫清楚。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>DeepSeek-大肥魚立繪</b>：藍白主題那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。`;
+  $('notice').innerHTML = `<b>血量</b>　3 點 ×100% / 5 點 ×90% / 7 點 ×80%。每次按 Check 若 5 項沒有全過，就扣 1 點血，結算時每用掉 1 點血再扣 ${PENALTY} 分。血歸零後一般模式仍可繼續（每次失敗照扣），競速模式會直接結束。<br><b style="color:var(--cyan)">V6 新增</b>　① <b>SerDes 高速連結</b>：進階專區多了第六道習題「SerDes 眼圖與等化」（4 種難度），拉 TX 振幅 / FFE / CTLE / DFE / CDR 頻寬，即時看眼圖、BER、眼高、眼寬、抖動與功耗；難度越高開放越多旋鈕、越要顧功耗。<br>② <b>SerDes 教學 5 頁 + 4 個 sub-block</b>：lane 的組成與 NRZ / PAM4、通道損耗與反射、FFE / CTLE / DFE 三種等化的取捨、CDR 頻寬與抖動分類、眼圖 / bathtub / BER 與本作模型的公式；最後一頁多了四張 sub-block 卡（TX FFE、CTLE、DFE、CDR），每張都有<b>電晶體級電路圖</b>；練習頁的方塊圖下面也補了 TX CML FFE 與 RX CTLE 的實際電路。<br>③ 習題總數改為 <b>6 道 × 4 難度 = 24 顆星</b>（舊紀錄照樣保留）。<br><b style="color:var(--amber)">V5 新增</b>　① <b>進階專區改版</b>：首頁換成獨立橫幅（跟新手專區、競速同一排等級的亮度），橫幅直接寫「6 道習題 × 4 難度」並顯示通關進度。<br>② <b>習題通關星星</b>：六道進階習題（LDO / BGR / ADC / PLL / CP / SerDes）每道四種難度，達標當下立刻記一顆 ★（本機保存，共 24 顆），題目頁頂端有 EXERCISE 編號 + 通關進度條。<br>③ <b>模型參數頁</b>：進階專區 → AIC 知識區 → 「模型參數與假設」，把遊戲用到的公式（gm、ro、Kn′、λ 的關係）、六道習題的滑桿範圍與驗證方法寫清楚；<b>元件級參數與晶圓廠 PDK 一律不公開</b>，只保留模型「結構」與相對趨勢。<br>④ Charge Pump 知識頁補上 schemdraw 的 Dickson 完整電路圖。<br>⑤ <b>DeepSeek-大肥魚立繪</b>：藍白主題那隻角色改成<b>三張隨機</b>（每次開站隨機挑一張：<b>你看又急</b>／<b>鯨打細算</b>／<b>Q 版立繪</b>，檔名 <code>img/mascot/whale_maid_1..3.png</code>；換圖跑 <code>py mascot_prep.py 來源圖 --suffix 1</code>）。圖為非官方同人二創、版權歸原作者所有，抓不到圖會自動退回原本的 SVG。⑥ <b>排行榜分榜</b>：競速跟一般模式分開排名（競速 / OPA / Two-stage / 電流源 / LDO / 隨機各一張榜），每筆記下血數與失敗次數，同一張榜同名只留最高分，前三名有獎牌、自己剛存的紀錄會亮成琥珀色；「匯出／匯入成績碼」可以離線跟朋友比，舊紀錄與舊成績碼都還能用。<br>⑦ <b>V4</b>　① 部分關卡會<b>鎖定一根滑桿</b>或<b>收緊一項規格</b>（開場彈窗會標示「本關限制」）。② 進階專區：AIC 知識區、熱門類比 IP、題目練習區。③ 電路圖電流方向、M6 飽和提示、跳過扣分時機已修正。<br><b style="color:var(--cyan)">練習模式</b>　血量區下方的「∞ 無限時間」開關：開啟後關卡不倒數、不扣血，可以慢慢拉波德圖，但<b>不計分、不寫排行榜、也不更新個人最佳</b>；競速模式不受影響。`;
   
   // 生成分類按鈕
     // 生成分類按鈕
@@ -7248,6 +7310,7 @@ function startRun(cat) {
   S.tutorial = false; $('btnCheck').textContent = 'Check'; $('pTut').hidden = true;
   $('statLives').hidden = false; $('statScore').hidden = false;
   S.sprint = cat === 'sprint'; S.cat = cat; S.lives0 = prog.lives || 3; S.livesLeft = S.lives0; S.fails = 0; S.idx = 0; S.bests = []; S.weights = []; S.ended = false; S.sprintN = 0;
+  S.free = !S.sprint && !!prog.free;   /* 無限時間只在非競速模式生效 */
   S.skipCount = 0; // <-- 新增這行，每次開局歸零
   S.levels = [];
   
@@ -7290,7 +7353,7 @@ function nextSprintLevel(first) {
 function showIntro() {
   const lv = S.lv, m = S.mod;
   show(`<div class="eyebrow">${S.sprint ? '競速模式' : `第 ${S.idx + 1} / ${S.cat === 'test' ? '1' : NLEV} 關`} · ${m.name}</div><h2>${S.sprint ? '60 秒倒數' : m.full}</h2>
-    <p>${S.sprint ? `五項全過按 Check 才會計分並 +${SPRINT_BONUS} 秒；沒全過扣 1 點血。可以按「跳過」換題，但每跳過 1 關結算會扣 30 分。` : `每關 ${LEVEL_TIME} 秒。調整滑桿讓 5 項規格達標後按 Check；沒有全過會扣 1 點血，但會進入下一關。`}</p>
+    <p>${S.sprint ? `五項全過按 Check 才會計分並 +${SPRINT_BONUS} 秒；沒全過扣 1 點血。可以按「跳過」換題，但每跳過 1 關結算會扣 30 分。` : S.free ? `無限時間（練習模式）：不倒數、不扣血，慢慢把 5 項規格調到全過再按 Check。這局不計分、不寫排行榜。` : `每關 ${LEVEL_TIME} 秒。調整滑桿讓 5 項規格達標後按 Check；沒有全過會扣 1 點血，但會進入下一關。`}</p>
     ${lv.lock ? `<div class="callout"><b>本關限制</b>：<b class="num">${lv.lock.name}</b> 已固定在 ${sigf(lv.lock.val)} ${lv.lock.unit}，不能調整——換一條路湊規格。</div>` : ''}
     ${specList(lv)}<div class="btns"><button class="cta" id="btnGo" type="button">開始</button></div>`);
   bind('btnGo', () => { hide(); S.running = true; S.levelStart = S.time; });
@@ -7312,9 +7375,20 @@ function doCheck() {
     return; 
   }
 
+  // 無限時間（練習模式）：不扣血、不計分，只給提示，可原地再試
+  if (S.free) {
+    renderHud();
+    show(`<div class="eyebrow">${S.sprint ? '競速模式' : `第 ${S.idx + 1} / ${NLEV} 關`} · 練習</div><h2>未達標</h2>
+    <p>僅有 <b>${a.n} / 5</b> 項達標。無限時間模式：<b>不扣血、不計分</b>，可以看一下波德圖再調。</p>
+    <div class="btns"><button class="cta alt" id="btnRetry" type="button">再試一次</button><button class="cta" id="btnNext" type="button">${S.idx === NLEV - 1 ? '看結果' : '下一關'}</button></div>`);
+    bind('btnRetry', () => { hide(); S.running = true; });
+    bind('btnNext', () => { hide(); if (S.idx === NLEV - 1) endRun('完成所有關卡'); else loadLevel(S.idx + 1); });
+    return;
+  }
+
   // 如果沒有全過，扣除生命值與懲罰分
-  S.fails++; 
-  S.livesLeft = Math.max(0, S.livesLeft - 1); 
+  S.fails++;
+  S.livesLeft = Math.max(0, S.livesLeft - 1);
   renderHud();
 
   // 彈出失敗視窗
@@ -7408,19 +7482,19 @@ function endRun(why) {
   const skipPen = S.skipCount * 30;
   t.net = Math.max(0, t.net - skipPen);
   const cleared = S.sprint ? Math.max(0, S.sprintN - (why === '血量歸零' || why === '時間到' ? 1 : 0)) : S.bests.filter(b => b >= 500).length;
-  const newBest = t.net > (prog.best[key] || 0);
+  const newBest = !S.free && t.net > (prog.best[key] || 0);
   
   if (newBest) prog.best[key] = t.net;
   if (!S.sprint) prog.cleared[key] = Math.max(prog.cleared[key] || 0, cleared); else prog.cleared.sprint = Math.max(prog.cleared.sprint || 0, cleared);
   
   save(); renderHud();
 
-  // 檢查成就
-  checkAchievements();
+  // 檢查成就（練習模式不發成就）
+  if (!S.free) checkAchievements();
 
   // 顯示結算畫面 (包含輸入名字與儲存按鈕)
-  show(`<div class="eyebrow">${why}</div><h2>${S.sprint ? '競速結算' : '總成績'}</h2>
-    <div class="bigscore num">${t.net}</div>${newBest ? '<p class="pb">個人新紀錄</p>' : ''}
+  show(`<div class="eyebrow">${why}</div><h2>${S.free ? '練習結果（不計分）' : S.sprint ? '競速結算' : '總成績'}</h2>
+    <div class="bigscore num">${S.free ? '∞' : t.net}</div>${newBest ? '<p class="pb">個人新紀錄</p>' : ''}${S.free ? '<p class="pb">無限時間 · 不計分、不寫排行榜</p>' : ''}
     <ul class="spec-list">
       <li><span>各關加權總分</span><span class="num">${Math.round(t.gross)}</span></li>
       <li><span>血量加成（${S.lives0} 點血）</span><span class="num">× ${Math.round(t.mult * 100)}%</span></li>
@@ -7429,11 +7503,11 @@ function endRun(why) {
       <li><span>全過關卡</span><span class="num">${cleared} / ${S.sprint ? S.bests.length : NLEV}</span></li>
     </ul>
     
-    <div style="margin-top: 15px; border-top: 1px solid var(--rule); padding-top: 10px;">
+    ${S.free ? `<div class="callout" style="margin-top:14px"><b>練習模式</b>：這局不計分、不寫排行榜，也不會更新個人最佳與成就。想留下成績，回首頁把「∞ 無限時間」關掉再玩一次。</div>` : `<div style="margin-top: 15px; border-top: 1px solid var(--rule); padding-top: 10px;">
       <p style="font-size: 12px; margin-bottom: 6px;">是否將此成績存進排行榜？<span style="color: var(--ink-dim);">（同一張榜、同名只保留最高分${lbCloudOn() ? '；會一起上傳到雲端榜' : ''}）</span></p>
       <input type="text" id="playerName" maxlength="16" value="${lbEsc(lbName())}" placeholder="輸入你的名字（預設：無名工程師）" style="width:100%; padding: 8px; background: var(--paper-2); border: 1px solid var(--edge); color: var(--ink); font-family: var(--font-mono); margin-bottom: 10px;">
       <button class="cta alt" style="width:100%; min-height:40px; font-size:14px;" id="btnSaveScore" type="button">儲存至排行榜</button>
-    </div>
+    </div>`}
 
     <div class="btns"><button class="cta" id="again" type="button">再玩一次</button><button class="cta alt" id="home2" type="button">回首頁</button></div>`);
 
@@ -7478,7 +7552,7 @@ function askHome() {
 let last = performance.now();
 function tick(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (S.running && !S.tutorial) {
+  if (S.running && !S.tutorial && !S.free) {
     S.time -= dt;
     if (S.time <= 0) { S.time = 0; renderTime(); timeUp(); } else renderTime();
   }
@@ -7536,8 +7610,11 @@ function paintTheme() {
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   document.querySelectorAll('.js-theme').forEach(b => {
-    b.textContent = theme === 'shark' ? '🐋 大肥魚' : '🎨 風格';
+    const label = theme === 'shark' ? '🐋 大肥魚' : '🎨 風格';
+    const txt = b.querySelector('.th-txt');
+    if (txt) txt.textContent = label; else b.textContent = label;   // 題目頁那顆鈕左邊有頭像，只換文字
     b.title = '目前風格：' + THEMES[theme].name + '（點一下切換）';
+    b.setAttribute('aria-label', '切換 UI 風格（目前：' + THEMES[theme].name + '）');
   });
 }
 function setTheme(t) {
@@ -7570,6 +7647,16 @@ function paintMascot() {
   });
 }
 paintMascot();
+
+/* ---------- 防護：複製長段內容時自動附上出處（不擋複製，只補來源） ---------- */
+document.addEventListener('copy', e => {
+  try {
+    const sel = String(window.getSelection() || '');
+    if (sel.length < 40 || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', sel + '\n\n—— 出自《OTA Tuner》類比 IC 設計謎題 · © 2026 作者 · 未經同意請勿修改或再散布');
+    e.preventDefault();
+  } catch (err) {}
+});
 
 showHome();
 requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
